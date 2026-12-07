@@ -1,0 +1,97 @@
+import {useEffect,useRef} from 'react';
+import {Map as LibreMap,Marker,NavigationControl,LngLatBounds,type GeoJSONSource} from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import type {Atlas,Position} from '../../lib/footprints/model';
+
+type Props={data:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
+const maxZoom=16;
+export default function AtlasMap(props:Props) {
+  const host=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),latest=useRef(props);
+  latest.current=props;
+  useEffect(()=>{
+    if(!host.current)return;
+    const {data}=props;
+    const byPlace=new Map(data.places.map(p=>[p.id,p]));
+    const photoSource={type:'FeatureCollection' as const,features:data.photos.map((p,rank)=>({type:'Feature' as const,
+      properties:{rank},geometry:{type:'Point' as const,coordinates:p.position}}))};
+    const placeSource={type:'FeatureCollection' as const,features:data.places.flatMap(p=>p.position?[{type:'Feature' as const,
+      properties:{id:p.id},geometry:{type:'Point' as const,coordinates:p.position}}]:[])};
+    let map:LibreMap;
+    try {
+      map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,
+        style:{version:8,sources:{land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
+          layers:[{id:'water',type:'background',paint:{'background-color':'#cfdee0'}},
+            {id:'land',type:'fill',source:'land',paint:{'fill-color':'#ecebe1','fill-outline-color':'#9eafaa'}}]}});
+    } catch {latest.current.onError();return;}
+    mapRef.current=map;
+    const markers=new Map<string,Marker>();
+    let alive=true, action=0;
+    const extent=new LngLatBounds();
+    for(const f of [...photoSource.features,...placeSource.features]) extent.extend(f.geometry.coordinates);
+    if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
+    map.addControl(new NavigationControl({showCompass:false}),'top-right');
+    const report=()=>{if(alive)latest.current.onError();};
+    map.on('error',report);
+    async function expand(id:number,point:Position,count:number) {
+      const seq=++action,source=map.getSource<GeoJSONSource>('photos')!;
+      if(map.getZoom()<maxZoom) {
+        const z=await source.getClusterExpansionZoom(id);
+        if(alive && seq===action)map.easeTo({center:point,zoom:Math.min(maxZoom,Math.max(map.getZoom()+1,z)),duration:250});
+      } else {
+        const leaves=await source.getClusterLeaves(id,count,0);
+        if(alive && seq===action)latest.current.onLeaves(leaves.map(l=>Number(l.properties!.rank)).sort((a,b)=>a-b).map(i=>data.photos[i].id));
+      }
+    }
+    function sync() {
+      const visible=new Set<string>();
+      for(const kind of ['places','photos']) {
+        if(!map.getSource(kind)||!map.isSourceLoaded(kind))return;
+        for(const f of map.querySourceFeatures(kind)) {
+          if(f.geometry.type!=='Point')continue;
+          const attr=f.properties,cluster=!!attr.cluster,isPlace=kind==='places';
+          const photo=isPlace?null:data.photos[Number(cluster?attr.first:attr.rank)];
+          const place=isPlace?byPlace.get(attr.id):null;
+          const pos=cluster?f.geometry.coordinates as Position:(place?.position??photo!.position);
+          if(!map.getBounds().contains(pos))continue;
+          const key=isPlace?'place:'+place!.id:cluster?'cluster:'+attr.cluster_id:'photo:'+photo!.id;
+          visible.add(key);
+          if(markers.has(key))continue;
+          const el=document.createElement('button');
+          el.className=isPlace?'atlas-dot':'atlas-pin';
+          el.ariaLabel=isPlace?'地点 '+place!.name:cluster?'聚合 '+attr.point_count+' 张':'照片 '+photo!.title;
+          if(!isPlace) {
+            const img=document.createElement('img');img.src=photo!.thumb;img.alt='';el.append(img);
+            el.dataset.count=String(attr.point_count??1);
+            if(cluster){const n=document.createElement('span');n.textContent=String(attr.point_count);el.append(n);}
+          }
+          el.onclick=e=>{e.stopPropagation();++action;
+            if(isPlace)latest.current.onPlace(place!.id);
+            else if(cluster)void expand(attr.cluster_id,pos,attr.point_count).catch(report);
+            else latest.current.onPhoto(photo!.id);
+          };
+          markers.set(key,new Marker({element:el,anchor:isPlace?'center':'bottom',offset:isPlace?[0,0]:[0,-23]}).setLngLat(pos).addTo(map));
+        }
+      }
+      for(const [key,m] of markers)if(!visible.has(key)){m.remove();markers.delete(key);}
+    }
+    function settled(){sync();if(host.current){host.current.dataset.zoom=String(map.getZoom());host.current.dataset.center=map.getCenter().toArray().join(',');}}
+    map.on('load',()=>{
+      map.addSource('places',{type:'geojson',data:placeSource});
+      map.addSource('photos',{type:'geojson',data:photoSource,cluster:true,clusterRadius:48,clusterMaxZoom:maxZoom,maxzoom:maxZoom+1,
+        clusterProperties:{first:['min',['get','rank']]}});
+      for(const source of ['places','photos']) map.addLayer({id:source,type:'circle',source,paint:{'circle-opacity':0}});
+      map.on('idle',settled);
+    });
+    const resize=new ResizeObserver(()=>map.resize());resize.observe(host.current);
+    return ()=>{alive=false;resize.disconnect();map.off('idle',settled);for(const m of markers.values())m.remove();map.remove();mapRef.current=null;};
+  },[props.data]);
+  useEffect(()=>{
+    const map=mapRef.current,target=props.target;
+    if(!map||!target)return;
+    const ring=document.createElement('i');ring.className='atlas-highlight';ring.ariaHidden='true';
+    const marker=new Marker({element:ring}).setLngLat(target.position).addTo(map);
+    map.easeTo({center:target.position,zoom:Math.max(map.getZoom(),9),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
+    return ()=>{marker.remove();};
+  },[props.target]);
+  return <div ref={host} className="atlas-map" aria-label="足迹地图"/>;
+}

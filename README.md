@@ -1,6 +1,6 @@
 # 第零页 · 一切的开始
 
-**当前进度（2026-12-07）**：Phase 03 摄影页与共享照片详情待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。摄影入口为 `/photography/`，无公开档案时显示空状态。[Phase 03 验收与截图](docs/PHASE-03.md)
+**当前进度（2026-12-07）**：Phase 04 寻迹核心待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。足迹入口为 `/footprints/`，无公开档案时显示空状态。[Phase 04 验收与截图](docs/PHASE-04.md)
 
 [开发进度](docs/PROGRESS.md) · [Phase 01 验收](docs/PHASE-01.md) · [档案操作手册](docs/ARCHIVE.md) · [Phase 00 实验](docs/PHASE-00.md)
 

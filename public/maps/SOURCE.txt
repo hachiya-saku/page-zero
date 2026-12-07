@@ -1,0 +1,4 @@
+Natural Earth 1:50m land polygons, version 5.1.2. Public domain.
+Source: https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_land.geojson
+Terms: https://www.naturalearthdata.com/about/terms-of-use/
+Attributes removed and coordinates rounded to four decimal places for this local map.

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from 'lucide-react';
 import { type GalleryPhoto } from '../../lib/photo/gallery';
 import { PhotoDetails, shape } from './PhotoDetails';
 
-export default function PhotoDialog({photos,initial,onClose}: {photos:GalleryPhoto[]; initial:number; onClose:()=>void}) {
+export default function PhotoDialog({photos,initial,onClose,visitAction}: {photos:GalleryPhoto[]; initial:number; onClose:()=>void; visitAction?:(photo:GalleryPhoto)=>(()=>void)|null}) {
   const [index,setIndex]=useState(initial);
   const [immersive,setImmersive]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
@@ -51,6 +51,6 @@ export default function PhotoDialog({photos,initial,onClose}: {photos:GalleryPho
       <button aria-label="关闭" title="关闭" ref={close} onClick={onClose}><X/></button>
     </div>
     <div className="photo-spread"><div className="photo-plate"><img src={immersive?photo.large:photo.medium} alt={photo.alt} width={photo.width} height={photo.height}/></div>
-    {!immersive && <PhotoDetails photo={photo}/>}</div>
+    {!immersive && <PhotoDetails photo={photo} onVisit={visitAction?.(photo)}/>}</div>
   </dialog>;
 }
