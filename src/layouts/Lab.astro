@@ -1,0 +1,13 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>{title} · 第零页实验</title></head>
+<body><main><slot /></main></body></html>
+<style is:global>
+:root { color: #252522; background: #f5f2eb; font-family: system-ui, sans-serif; }
+body { margin: 0; } main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font: 2rem/1.35 Georgia, "Songti SC", SimSun, serif; }
+a { color: #245b53; } button { cursor: pointer; } :focus-visible { outline: 3px solid #2370a5; }
+</style>

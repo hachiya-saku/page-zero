@@ -1,0 +1,24 @@
+[
+  {
+    "schemaVersion": 1,
+    "status": "published",
+    "createdAt": "2026-12-07T10:00:00+09:00",
+    "updatedAt": "2026-12-07T10:00:00+09:00",
+    "id": "visit_example_001",
+    "placeId": "place_example_001",
+    "visitedOn": "2026-12-04",
+    "endedOn": null,
+    "note": null
+  },
+  {
+    "schemaVersion": 1,
+    "status": "published",
+    "createdAt": "2026-12-07T10:00:00+09:00",
+    "updatedAt": "2026-12-07T10:00:00+09:00",
+    "id": "visit_example_002",
+    "placeId": "place_example_001",
+    "visitedOn": "2026-08-01",
+    "endedOn": null,
+    "note": null
+  }
+]

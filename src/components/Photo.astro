@@ -1,0 +1,6 @@
+---
+import { study } from '../lib/fixtures';
+interface Props { id: string }
+if (Astro.props.id !== study.id) throw new Error('Unknown experiment photo: ' + Astro.props.id);
+---
+<img src={study.src} width="160" height="100" alt={study.alt} />

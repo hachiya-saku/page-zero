@@ -1,0 +1,149 @@
+[
+  {
+    "schemaVersion": 1,
+    "status": "published",
+    "createdAt": "2026-12-07T10:00:00+09:00",
+    "updatedAt": "2026-12-07T10:00:00+09:00",
+    "id": "photo_example_001",
+    "title": "秋意（示例）",
+    "quote": "秋日的光。",
+    "alt": "示例枫叶照片",
+    "tags": [
+      "秋季"
+    ],
+    "takenAt": "2026-12-04T14:32:00+09:00",
+    "takenAtLocal": "2026-12-04T14:32:00",
+    "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "showOnHomepage": true,
+    "placeId": "place_example_001",
+    "visitId": "visit_example_001",
+    "location": {
+      "name": "示例地点 A（虚构）",
+      "countryCode": "JP",
+      "city": "示例城市",
+      "coordinates": {
+        "latitude": 35.0,
+        "longitude": 138.0
+      },
+      "source": "manual",
+      "locationVisibility": "exact",
+      "publicCoordinates": null
+    },
+    "image": {
+      "width": 6000,
+      "height": 4000,
+      "variants": {
+        "thumbnail": {
+          "path": "photos/photo_example_001/thumbnail.webp",
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        "medium": {
+          "path": "photos/photo_example_001/medium.webp",
+          "width": 1280,
+          "height": 853,
+          "format": "webp"
+        },
+        "large": {
+          "path": "photos/photo_example_001/large.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp"
+        }
+      },
+      "original": {
+        "path": "archive/photo_example_001.jpg",
+        "width": 6000,
+        "height": 4000,
+        "format": "jpeg"
+      },
+      "focus": {
+        "x": 0.65,
+        "y": 0.5
+      }
+    },
+    "exif": {
+      "manufacturer": "Nikon",
+      "camera": "Nikon Z50",
+      "lens": "示例镜头",
+      "aperture": 5.6,
+      "exposureSeconds": 0.004,
+      "iso": 100,
+      "focalLengthMm": 35,
+      "exposureCompensationEv": 0
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "status": "published",
+    "createdAt": "2026-12-07T10:00:00+09:00",
+    "updatedAt": "2026-12-07T10:00:00+09:00",
+    "id": "photo_example_002",
+    "title": "无公开坐标（示例）",
+    "quote": "秋日的光。",
+    "alt": "示例枫叶照片",
+    "tags": [
+      "秋季"
+    ],
+    "takenAt": null,
+    "takenAtLocal": null,
+    "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "showOnHomepage": false,
+    "placeId": null,
+    "visitId": null,
+    "location": {
+      "name": null,
+      "countryCode": "JP",
+      "city": null,
+      "coordinates": null,
+      "source": "unknown",
+      "locationVisibility": "hidden",
+      "publicCoordinates": null
+    },
+    "image": {
+      "width": 6000,
+      "height": 4000,
+      "variants": {
+        "thumbnail": {
+          "path": "photos/photo_example_002/thumbnail.webp",
+          "width": 320,
+          "height": 213,
+          "format": "webp"
+        },
+        "medium": {
+          "path": "photos/photo_example_002/medium.webp",
+          "width": 1280,
+          "height": 853,
+          "format": "webp"
+        },
+        "large": {
+          "path": "photos/photo_example_002/large.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp"
+        }
+      },
+      "original": {
+        "path": "archive/photo_example_002.jpg",
+        "width": 6000,
+        "height": 4000,
+        "format": "jpeg"
+      },
+      "focus": {
+        "x": 0.65,
+        "y": 0.5
+      }
+    },
+    "exif": {
+      "manufacturer": null,
+      "camera": null,
+      "lens": null,
+      "aperture": null,
+      "exposureSeconds": null,
+      "iso": null,
+      "focalLengthMm": null,
+      "exposureCompensationEv": null
+    }
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "schemaVersion": 1,
+    "status": "published",
+    "createdAt": "2026-12-07T10:00:00+09:00",
+    "updatedAt": "2026-12-07T10:00:00+09:00",
+    "id": "place_example_001",
+    "name": "示例地点 A（虚构）",
+    "countryCode": "JP",
+    "city": "示例城市",
+    "coordinates": {
+      "latitude": 35.0,
+      "longitude": 138.0
+    },
+    "locationVisibility": "exact",
+    "publicCoordinates": null
+  }
+]

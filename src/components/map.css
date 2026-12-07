@@ -1,0 +1,8 @@
+.map { height: min(52vh, 440px); min-height: 230px; border: 1px solid #b4bcb7; }
+.map button.place-dot, .map button.photo-pin { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; }
+.place-dot::before { content: ''; display: block; margin: auto; width: 12px; height: 12px; border-radius: 50%; background: #293a39; }
+.photo-pin img { display: block; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+.photo-pin::after { content: ''; position: absolute; top: 100%; left: 16px; border: solid transparent; border-width: 22px 6px 0; border-top-color: #657d75; pointer-events: none; }
+.photo-pin span { position: absolute; inset: auto 0 0 auto; color: white; background: #273c36; border-radius: 12px; padding: 1px 5px; }
+.leaf-list { max-height: 10rem; overflow-y: auto; }
+.leaf-list button { min-height: 32px; }
