@@ -1,9 +1,8 @@
 import path from 'node:path';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import exifr from 'exifr';
 import sharp from 'sharp';
-import { inspectPhoto, derivatives } from '../../src/lib/photo-probe.mjs';
+import { inspectPhoto, derivatives, readPhotoTags } from '../../src/lib/photo-probe.mjs';
 import { hash, writeObject } from './files.mjs';
 
 const editable = new Set(['title','quote','alt','tags','takenAt','takenAtLocal','placeId','visitId','status','showOnHomepage','location','exif','focus']);
@@ -23,8 +22,8 @@ export async function ingestOne(catalog, vault, file, patch) {
   if (existing) return { id: existing.id, duplicate: true };
   const meta = await sharp(bytes).metadata();
   if (!['jpeg','png','webp','tiff'].includes(meta.format)) throw Error('Unsupported original format: ' + meta.format);
-  const extracted = await inspectPhoto(bytes);
-  const tags = await exifr.parse(bytes, { reviveValues: false }) ?? {};
+  const tags = await readPhotoTags(bytes, meta);
+  const extracted = await inspectPhoto(bytes, tags);
   // Reserve a random public ID independently of the private original checksum.
   const reservations = path.join(path.dirname(vault), 'reserved-ids');
   await mkdir(reservations, { recursive: true });

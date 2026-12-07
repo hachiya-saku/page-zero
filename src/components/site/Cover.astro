@@ -1,0 +1,54 @@
+---
+interface Photo { src: string; title: string; place: string | null; focus: { x: number; y: number } }
+interface Props { pool: Photo[] }
+const { pool } = Astro.props;
+const fallback = '/covers/maple.webp';
+const first = pool[0];
+---
+<div class="cover-surface" data-fallback={fallback} data-pool={JSON.stringify(pool)}>
+  <div class="cover-media" aria-hidden="true">
+    {pool.length === 0 ? <img src={fallback} alt="" fetchpriority="high" /> :
+      <noscript><img src={first.src} alt="" style={{objectPosition: first.focus.x * 100 + '% ' + first.focus.y * 100 + '%'}} /></noscript>}
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <section class="cover-line">
+    <p class="chapter-mark" lang="en">00 — PROLOGUE</p>
+    <h1>时间不断向前，<br />而我偶尔按下暂停。</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="signature" lang="en">FRAGMENTS OF TIME</p>
+  </section>
+  <div class="cover-foot">
+    <div class="credit"><i class="frame" aria-hidden="true"></i><div class="credit-text" hidden><p></p><small></small></div>
+    {first && <noscript><div class="credit-text"><p>{first.title}</p>{first.place && <small>{first.place}</small>}</div></noscript>}</div>
+    <a class="enter" href="/blog/">进入博客<span aria-hidden="true">⟶</span></a>
+  </div>
+</div>
+<script>
+  const surface = document.querySelector<HTMLElement>('.cover-surface')!;
+  type Choice = { src: string; title: string; place: string | null; focus: { x: number; y: number } };
+  const pool: Choice[] = JSON.parse(surface.dataset.pool!);
+  if (pool.length) {
+    const choice = pool[Math.floor(Math.random() * pool.length)];
+    const img = new Image();
+    img.alt = '';
+    img.fetchPriority = 'high';
+    img.style.objectPosition = choice.focus.x * 100 + '% ' + choice.focus.y * 100 + '%';
+    const credit = surface.querySelector<HTMLElement>('.credit-text')!;
+    img.onload = () => {
+      credit.querySelector('p')!.textContent = choice.title;
+      const place = credit.querySelector('small')!;
+      place.textContent = choice.place ?? '';
+      place.hidden = !choice.place;
+      credit.hidden = false;
+    };
+    img.onerror = () => {
+      img.onload = null;
+      img.onerror = null;
+      credit.hidden = true;
+      img.style.objectPosition = 'center';
+      img.src = surface.dataset.fallback!;
+    };
+    surface.querySelector('.cover-media')!.append(img);
+    img.src = choice.src;
+  }
+</script>

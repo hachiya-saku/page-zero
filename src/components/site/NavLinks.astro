@@ -1,0 +1,7 @@
+---
+import { chapters } from '../../lib/chapters';
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+<nav aria-label="主导航"><ul>
+  {chapters.map(c => <li><a href={c.path} aria-current={current === c.path.replace(/\/$/, '') ? 'page' : undefined}>{c.title}</a></li>)}
+</ul></nav>

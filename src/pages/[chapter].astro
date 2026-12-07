@@ -1,0 +1,9 @@
+---
+import { chapters } from '../lib/chapters';
+import PaperLayout from '../layouts/PaperLayout.astro';
+export function getStaticPaths() {
+  return chapters.slice(1).map(chapter => ({ params: { chapter: chapter.path.split('/')[1] }, props: { chapter } }));
+}
+const { chapter } = Astro.props;
+---
+<PaperLayout chapter={chapter}><p class="pending">本章筹备中。</p></PaperLayout>

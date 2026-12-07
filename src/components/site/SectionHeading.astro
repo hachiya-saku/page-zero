@@ -1,0 +1,6 @@
+---
+import type { Chapter } from '../../lib/chapters';
+interface Props { chapter: Chapter }
+const { chapter } = Astro.props;
+---
+<header class="section-heading"><p lang="en">{chapter.number} — {chapter.en}</p><h1>{chapter.title}</h1></header>

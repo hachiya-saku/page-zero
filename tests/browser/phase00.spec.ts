@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-test('static home and MDX photo work with JavaScript disabled', async ({ browser, baseURL }) => {
+test('lab index and MDX photo work with JavaScript disabled', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/lab/');
   await page.getByRole('link', { name: 'MDX 照片引用' }).click();
   await expect(page.getByRole('heading', { name: 'MDX 照片引用' })).toBeVisible();
   await expect(page.locator('img')).toHaveJSProperty('naturalWidth', 160);

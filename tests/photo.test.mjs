@@ -7,6 +7,13 @@ function synthetic(width, height) {
   return sharp({ create: { width, height, channels: 3, background: '#617677' } });
 }
 
+test('WebP with and without embedded EXIF', async () => {
+  const bare = await synthetic(40, 20).webp().toBuffer();
+  assert.equal((await inspectPhoto(bare)).local, null);
+  const tagged = await synthetic(20, 40).withExif({ IFD2: { DateTimeOriginal: '2026:02:03 04:05:06' } }).webp().toBuffer();
+  assert.equal((await inspectPhoto(tagged)).local, '2026-02-03T04:05:06');
+});
+
 test('Orientation 6, signed GPS, local time and metadata-free WebP', async () => {
   const input = await synthetic(3000, 1500).withMetadata({ orientation: 6 }).withExif({
     IFD2: { DateTimeOriginal: '2026:01:01 00:05:00', ExposureTime: '1/250' },

@@ -1,6 +1,6 @@
 # 第零页 · 一切的开始
 
-**当前进度（2026-12-07）**：Phase 00 已验收，Phase 01 数据层和本地入库工具已完成，等待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。照片入库及恢复从本地命令行操作。
+**当前进度（2026-12-07）**：Phase 02 设计系统、导航与摄影首页待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。首页为 `/`，原技术实验位于 `/lab/`。[Phase 02 验收与截图](docs/PHASE-02.md)
 
 [开发进度](docs/PROGRESS.md) · [Phase 01 验收](docs/PHASE-01.md) · [档案操作手册](docs/ARCHIVE.md) · [Phase 00 实验](docs/PHASE-00.md)
 

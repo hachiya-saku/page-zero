@@ -1,6 +1,7 @@
 ---
-import Lab from '../layouts/Lab.astro';
+import CoverLayout from '../layouts/CoverLayout.astro';
+import Cover from '../components/site/Cover.astro';
+import { readCovers } from '../lib/content/covers.mjs';
+const pool = await readCovers(import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400');
 ---
-<Lab title="Phase 00"><h1>第零页 · 技术验证</h1>
-<nav aria-label="实验入口"><ul><li><a href="/lab/article/">MDX 照片引用</a></li><li><a href="/lab/map/">地图交互实验</a></li></ul></nav>
-</Lab>
+<CoverLayout><Cover pool={pool} /></CoverLayout>

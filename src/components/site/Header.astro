@@ -1,0 +1,21 @@
+---
+import NavLinks from './NavLinks.astro';
+---
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+  <a class="brand" href="/" aria-label="第零页，一切的开始，首页"><strong>第零页</strong><small>一切的开始</small></a>
+  <div class="desktop-nav"><NavLinks /></div>
+  <details class="mobile-nav"><summary>目录</summary><NavLinks /></details>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+  });
+</script>
