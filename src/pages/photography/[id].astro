@@ -1,0 +1,14 @@
+---
+import PaperLayout from '../../layouts/PaperLayout.astro';
+import { chapters } from '../../lib/chapters';
+import { readGallery } from '../../lib/content/gallery.mjs';
+import { PhotoDetails, shape } from '../../components/photo/PhotoDetails';
+export async function getStaticPaths() {
+  const photos=await readGallery(import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400');
+  return photos.map(photo => ({ params:{id:photo.id},props:{photo} }));
+}
+const {photo}=Astro.props;
+---
+<PaperLayout chapter={chapters[2]} title={photo.title}><div class:list={['photo-share',shape(photo)]}>
+  <div class="photo-spread"><a class="photo-plate" href={photo.large} aria-label="打开大图"><img src={photo.medium} alt={photo.alt} width={photo.width} height={photo.height}/></a>
+    <PhotoDetails photo={photo} share={false}/></div></div><a class="photo-return" href="/photography/">返回摄影</a></PaperLayout>

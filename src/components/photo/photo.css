@@ -1,0 +1,42 @@
+.gallery-filters { display:flex; gap:.3rem 1.4rem; align-items:start; flex-wrap:wrap; border-bottom:1px solid var(--rule); margin-bottom:1.5rem; padding-block:.45rem; font: .9rem var(--sans); }
+.gallery-filters details { position:relative; }
+.gallery-filters summary,.gallery-filters button { min-height:44px; cursor:pointer; align-content:center; }
+.gallery-filters fieldset { position:absolute; inset:100% auto auto 0; z-index:2; min-width:10rem; max-width:min(19rem,80vw); max-height:17rem; overflow:auto; margin:0; padding:.6rem .8rem; background:var(--paper); border:1px solid var(--rule); }
+.gallery-filters fieldset legend { position:absolute; clip-path:inset(50%); }
+.gallery-filters label { display:flex; align-items:center; gap:.5rem; min-height:36px; overflow-wrap:anywhere; }
+.gallery-filters small { margin-left:auto; }
+.gallery-filters button,.photo-tools button { background:none; color:inherit; border:0; cursor:pointer; }
+.gallery-filters button:disabled,.photo-tools button:disabled { opacity:.35; cursor:default; }
+.gallery-filters output { margin-left:auto; align-self:center; color:var(--muted); }
+.masonry { position:relative; columns:3; column-gap:12px; }
+.masonry a { display:block; break-inside:avoid; } .masonry img,.inline-photo img { width:100%; height:auto; display:block; }
+.inline-photo { display:inline-block; max-width:100%; }
+.photo-dialog { background:var(--paper,#f5f2eb); color:var(--ink,#252522); border:1px solid var(--rule,#c9c5bb); padding:0; width:min(94vw,75rem); max-width:96vw; max-height:92dvh; overflow:auto; }
+.photo-dialog::backdrop { background:rgb(14 16 15 / .72); }
+.photo-tools { display:flex; align-items:center; justify-content:end; padding:0 .6rem; border-bottom:1px solid var(--rule); background:inherit; position:sticky; top:0; z-index:1; }
+.photo-tools span { margin-right:auto; padding-inline:.7rem; font: .85rem var(--sans); }
+.photo-tools button { display:grid; place-items:center; width:44px; height:44px; }
+.photo-tools svg { width:18px; }
+.photo-spread { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,3fr); }
+.square .photo-spread { grid-template-columns:3fr 2fr; }
+.tall .photo-spread { grid-template-columns:1fr 1fr; }
+.photo-dialog.tall { width:min(94vw,60rem); }
+.photo-plate { display:grid; place-items:center; min-width:0; background:rgb(128 128 118 / .07); }
+.photo-plate img { display:block; width:100%; height:100%; max-height:75dvh; object-fit:contain; }
+.photo-details { padding:1.7rem; min-width:0; overflow-wrap:anywhere; }
+.photo-details h2 { font:normal 1.65rem/1.5 var(--serif); margin:0; }
+.photo-quote { line-height:1.7; color:var(--muted); }
+.photo-details dl { margin:1.4rem 0; font:.9rem/1.6 var(--sans); }
+.photo-details dl div { display:grid; grid-template-columns:5em 1fr; gap:.3rem; padding:.4rem 0; border-top:1px solid var(--rule); }
+.photo-details dt { color:var(--muted); } .photo-details dd { margin:0; }
+.photo-links { display:flex; flex-wrap:wrap; gap:1rem; } .photo-links a { display:inline-flex; align-items:center; gap:.35rem; font-size:.9rem; text-decoration:underline; text-underline-offset:.3em; }
+.photo-dialog.immersive { position:fixed; inset:0; margin:auto; width:100vw; max-width:none; height:100dvh; max-height:none; }
+.photo-dialog.immersive .photo-spread { display:block; } .immersive .photo-plate img { height:calc(100dvh - 46px); max-height:none; }
+.photo-share { margin-top:1.5rem; } .photo-return { display:inline-block; margin-top:1.5rem; text-decoration:underline; }
+.public-location { display:none; } .public-location:target { display:block; padding-block:2rem; } main:has(.public-location:target) .pending { display:none; }
+@media(max-width:45rem) {
+  .masonry { columns:2; } .gallery-filters { position:relative; column-gap:1rem; }
+  .gallery-filters details { position:static; } .gallery-filters fieldset { max-width:100%; width:100%; }
+  .photo-dialog .photo-spread,.photo-share .photo-spread { grid-template-columns:1fr; }
+  .photo-dialog { width:95vw; } .photo-details { padding:1rem; } .photo-plate img { height:auto; max-height:52dvh; }
+}

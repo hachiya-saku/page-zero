@@ -2,7 +2,7 @@
 import { chapters } from '../lib/chapters';
 import PaperLayout from '../layouts/PaperLayout.astro';
 export function getStaticPaths() {
-  return chapters.slice(1).map(chapter => ({ params: { chapter: chapter.path.split('/')[1] }, props: { chapter } }));
+  return chapters.slice(1).filter(c => c.path !== '/photography/' && c.path !== '/footprints/').map(chapter => ({ params: { chapter: chapter.path.split('/')[1] }, props: { chapter } }));
 }
 const { chapter } = Astro.props;
 ---

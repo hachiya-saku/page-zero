@@ -1,10 +1,13 @@
 ---
 import { study } from '../lib/fixtures';
 import { readPublic } from '../lib/content/public-reader.mjs';
-import { photoAsset } from '../lib/content/projection.mjs';
+import { galleryPhoto } from '../lib/content/gallery.mjs';
+import InlinePhoto from './photo/InlinePhoto';
 interface Props { id: string }
 const { id } = Astro.props;
-const photo = id === study.id ? { ...study, width: 160, height: 100 }
-  : photoAsset((await readPublic()).view, id, import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400');
+const view = id === study.id ? null : (await readPublic()).view;
+const record = view?.photos.find((p: {id:string}) => p.id === id);
+if (view && !record) throw Error('Unknown public photo: ' + id);
+const photo = record && galleryPhoto(record, view.places, import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400');
 ---
-<img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} />
+{photo ? <InlinePhoto client:visible photo={photo}/> : <img src={study.src} width="160" height="100" alt={study.alt}/>}

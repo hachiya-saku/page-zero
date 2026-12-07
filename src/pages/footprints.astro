@@ -1,0 +1,12 @@
+---
+import PaperLayout from '../layouts/PaperLayout.astro';
+import { chapters } from '../lib/chapters';
+import { readGallery } from '../lib/content/gallery.mjs';
+import { photoPath } from '../lib/photo/gallery';
+import '../components/photo/photo.css';
+const photos=(await readGallery(import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400')).filter(p=>p.coordinates);
+---
+<PaperLayout chapter={chapters[3]}><p class="pending">本章筹备中。</p>
+  {photos.map(p=><section class="public-location" id={'photo-'+p.id}><h2>{p.title}</h2>
+    {p.place && <p>{p.place}</p>}<p>公开位置　{p.coordinates!.latitude}, {p.coordinates!.longitude}</p>
+    <a href={photoPath(p.id)}>返回照片</a></section>)}</PaperLayout>
