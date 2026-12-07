@@ -1,8 +1,8 @@
 # 第零页 · 一切的开始
 
-**当前进度（2026-12-07）**：Phase 00 本地实验已完成，等待作者验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`，打开终端显示的本地地址。`/lab/article/` 与 `/lab/map/` 分别是静态 MDX 与交互地图实验。
+**当前进度（2026-12-07）**：Phase 00 已验收，Phase 01 数据层和本地入库工具已完成，等待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。照片入库及恢复从本地命令行操作。
 
-[开发进度](docs/PROGRESS.md) · [验收报告与复测命令](docs/PHASE-00.md) · [技术决策草案](docs/ADR-phase-00.md)
+[开发进度](docs/PROGRESS.md) · [Phase 01 验收](docs/PHASE-01.md) · [档案操作手册](docs/ARCHIVE.md) · [Phase 00 实验](docs/PHASE-00.md)
 
 以下保留 V1.0 设计包原文。需求增补及阶段流程见 [AGENTS.md](AGENTS.md)。
 

@@ -3,6 +3,6 @@ dist/
 .astro/
 test-results/
 playwright-report/
-content/
+/content/
 .env
 .env.*
