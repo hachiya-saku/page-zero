@@ -1,1 +1,7 @@
-<footer class="paper-footer"><a href="/">第零页</a><span>一切的开始</span></footer>
+---
+import {chapters} from '../../lib/chapters';
+---
+<footer class="paper-footer"><div><a href="/">第零页</a><small>一切的开始</small></div><nav aria-label="页脚导航">{chapters.map(c=><a href={c.path}>{c.title}</a>)}</nav></footer>
+<style>
+.paper-footer{flex-wrap:wrap}.paper-footer small{display:block}.paper-footer nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap}.paper-footer nav a{padding:.35rem 0}
+</style>

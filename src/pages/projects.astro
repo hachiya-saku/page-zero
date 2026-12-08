@@ -1,0 +1,17 @@
+---
+import PaperLayout from '../layouts/PaperLayout.astro';
+import {chapters} from '../lib/chapters';
+import {chapterView,projectRows} from '../lib/content/chapters';
+import {imageBase} from '../lib/blog/journal.mjs';
+import '../styles/closing.css';
+const rows=projectRows(await chapterView(),imageBase());
+---
+<PaperLayout chapter={chapters[4]} description="第零页的作品、制作记录和相关开发日志。">
+{rows.length?rows.map(p=><article class:list={['project-row',{'with-cover':p.cover}]} id={'project-'+p.id}>
+{p.cover && <img class="project-cover" loading="lazy" {...p.cover}/>}
+<div><div class="closing-meta">{p.startedOn && <time datetime={p.startedOn}>{p.startedOn}</time>}{p.stage && <span>{p.stage}</span>}</div>
+<h2>{p.title}</h2>{p.summary && <p class="project-lead">{p.summary}</p>}{p.description && <p class="project-description">{p.description}</p>}
+{p.techStack.length>0 && <p class="closing-meta">{p.techStack.join(' · ')}</p>}
+{(p.repositoryUrl||p.demoUrl) && <div class="project-links">{p.repositoryUrl && <a href={p.repositoryUrl} target="_blank" rel="noopener noreferrer">代码仓库 ↗</a>}{p.demoUrl && <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">在线体验 ↗</a>}</div>}
+{p.logs.length>0 && <section class="project-logs"><h3>相关日志</h3>{p.logs.map(a=><a href={'/blog/'+a.slug+'/'}>{a.title}</a>)}</section>}</div></article>):<p class="pending">暂无公开作品。</p>}
+</PaperLayout>

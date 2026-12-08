@@ -22,8 +22,8 @@ test('cover layout, navigation, paper theme and keyboard', async ({ page, hasTou
   await page.getByRole('checkbox',{name:'深色'}).check();
   for (const name of ['摄影','足迹','作品','友链','关于']) {
     if (hasTouch) await page.locator('summary').click();
-    await page.getByRole('link',{name,exact:true}).click();
-    await expect(page.getByRole('heading',{name})).toBeVisible();
+    await page.locator('header').getByRole('link',{name,exact:true}).click();
+    await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   }
   await page.screenshot({path:'docs/evidence/phase02/' + info.project.name + '-paper-dark.jpg',quality:86});
@@ -39,6 +39,6 @@ test('cover and navigation remain usable without JavaScript', async ({ browser,b
   await expect(page.locator('.cover-media img')).toBeVisible();
   if (hasTouch) await page.locator('summary').click();
   await page.getByRole('link',{name:'友链',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'友链'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'友链',exact:true})).toBeVisible();
   await ctx.close();
 });

@@ -1,6 +1,6 @@
 # 第零页 · 一切的开始
 
-**当前进度（2026-12-08）**：Phase 06 博客与文章资源引用待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。博客入口为 `/blog/`，足迹入口为 `/footprints/`，无公开档案时显示空状态。[Phase 06 验收与截图](docs/PHASE-06.md)
+**当前进度（2026-12-08）**：Phase 07 作品、友链与关于待验收。使用 Node 24.11.1 和 npm，在项目根目录运行 `npm ci`、`npm run dev`。博客入口为 `/blog/`，足迹入口为 `/footprints/`，无公开档案时显示空状态。[Phase 07 验收与截图](docs/PHASE-07.md)
 
 [开发进度](docs/PROGRESS.md) · [Phase 01 验收](docs/PHASE-01.md) · [档案操作手册](docs/ARCHIVE.md) · [Phase 00 实验](docs/PHASE-00.md)
 

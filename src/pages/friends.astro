@@ -1,0 +1,31 @@
+---
+import PaperLayout from '../layouts/PaperLayout.astro';
+import {chapters} from '../lib/chapters';
+import {chapterView,friendGroups,publicProfile} from '../lib/content/chapters';
+import {siteOrigin} from '../lib/blog/journal.mjs';
+import {Copy} from 'lucide-react';
+import '../styles/closing.css';
+const groups=friendGroups((await chapterView()).friends),profile=await publicProfile(),site=siteOrigin();
+const fields=[['名称','第零页'],['简介','一切的开始'],['网址',site],['头像',profile.avatar]].filter((row):row is [string,string]=>!!row[1]);
+---
+<PaperLayout chapter={chapters[5]} description="第零页的友链目录与本站信息。">
+{groups.length?groups.map(([name,rows])=><section class="friend-group"><h2>{name}</h2><ul>
+{rows.map(f=><li><a href={f.url} target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="friend-avatar">{Array.from(f.name.trim())[0]??'·'}{f.avatar && <img src={f.avatar} loading="lazy" alt="" referrerpolicy="no-referrer"/>}</span><span><strong>{f.name}</strong>{f.description && <small>{f.description}</small>}</span></a></li>)}</ul></section>):<p class="pending">暂无公开友链。</p>}
+<section class="exchange"><h2>本站友链信息</h2><dl>{fields.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+<button hidden type="button" id="copy-site" data-text={fields.map(([k,v])=>k+'：'+v).join('\n')}><Copy size={15}/>复制友链信息</button><output aria-live="polite"></output></section>
+</PaperLayout>
+<script>
+for(const img of document.querySelectorAll<HTMLImageElement>('.friend-avatar img')){
+  const hide=()=>{img.hidden=true;};img.addEventListener('error',hide);if(img.complete&&!img.naturalWidth)hide();
+}
+const button=document.querySelector<HTMLButtonElement>('#copy-site')!,output=document.querySelector('output')!;
+button.hidden=false;
+button.onclick=async()=>{
+  const text=button.dataset.text!;
+  try{
+    if(navigator.clipboard)await navigator.clipboard.writeText(text);
+    else {const el=document.createElement('textarea');el.value=text;button.after(el);el.select();let copied=false;try{copied=document.execCommand('copy');}finally{el.remove();button.focus();}if(!copied)throw Error();}
+    output.textContent='已复制';
+  }catch{const range=document.createRange();range.selectNodeContents(document.querySelector('.exchange dl')!);window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(range);output.textContent='请手动复制所选文字';}
+};
+</script>
