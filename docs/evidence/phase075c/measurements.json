@@ -1,0 +1,482 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "B",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 97.625,
+      "y": 371.6875,
+      "width": 1290.546875,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "B",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 97.625,
+      "y": 371.6875,
+      "width": 1290.546875,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "B",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 97.625,
+      "y": 371.6875,
+      "width": 1290.546875,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "B",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 97.625,
+      "y": 371.6875,
+      "width": 1290.546875,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "B",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 97.625,
+      "y": 371.6875,
+      "width": 1290.546875,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "湖面日出"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "C",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 106.1875,
+      "y": 335.46875,
+      "width": 522,
+      "height": 160.0625
+    },
+    "size": "58px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "C",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 106.1875,
+      "y": 335.46875,
+      "width": 522,
+      "height": 160.0625
+    },
+    "size": "58px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "C",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 106.1875,
+      "y": 335.46875,
+      "width": 522,
+      "height": 160.0625
+    },
+    "size": "58px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "C",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 106.1875,
+      "y": 335.46875,
+      "width": 522,
+      "height": 160.0625
+    },
+    "size": "58px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "version": "C",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 106.1875,
+      "y": 335.46875,
+      "width": 522,
+      "height": 160.0625
+    },
+    "size": "58px",
+    "title": "湖面日出"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "B",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 109.796875,
+      "y": 461.6875,
+      "width": 1746.203125,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "B",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 109.796875,
+      "y": 461.6875,
+      "width": 1746.203125,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "B",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 109.796875,
+      "y": 461.6875,
+      "width": 1746.203125,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "B",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 109.796875,
+      "y": 461.6875,
+      "width": 1746.203125,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "B",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 109.796875,
+      "y": 461.6875,
+      "width": 1746.203125,
+      "height": 151.8125
+    },
+    "size": "52px",
+    "title": "湖面日出"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "C",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 136.59375,
+      "y": 409.03125,
+      "width": 594,
+      "height": 182.15625
+    },
+    "size": "66px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "C",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 136.59375,
+      "y": 409.03125,
+      "width": 594,
+      "height": 182.15625
+    },
+    "size": "66px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "C",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 136.59375,
+      "y": 409.03125,
+      "width": 594,
+      "height": 182.15625
+    },
+    "size": "66px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "C",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 136.59375,
+      "y": 409.03125,
+      "width": 594,
+      "height": 182.15625
+    },
+    "size": "66px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "version": "C",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 136.59375,
+      "y": 409.03125,
+      "width": 594,
+      "height": 182.15625
+    },
+    "size": "66px",
+    "title": "湖面日出"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "B",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 45.796875,
+      "y": 369.796875,
+      "width": 324.203125,
+      "height": 98.59375
+    },
+    "size": "31.2px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "B",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 45.796875,
+      "y": 369.796875,
+      "width": 324.203125,
+      "height": 98.59375
+    },
+    "size": "31.2px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "B",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 45.796875,
+      "y": 369.796875,
+      "width": 324.203125,
+      "height": 98.59375
+    },
+    "size": "31.2px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "B",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 45.796875,
+      "y": 369.796875,
+      "width": 324.203125,
+      "height": 98.59375
+    },
+    "size": "31.2px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "B",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 45.796875,
+      "y": 369.796875,
+      "width": 324.203125,
+      "height": 98.59375
+    },
+    "size": "31.2px",
+    "title": "湖面日出"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "C",
+    "i": 0,
+    "photo": "/objects/photos/photo_d8b04e7f-d6c7-f832-df2f-0083d9e2ae5c/large-7765ba20df281db4aa77.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 42.359375,
+      "y": 346.125,
+      "width": 306,
+      "height": 102
+    },
+    "size": "34px",
+    "title": "洞窟天光"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "C",
+    "i": 1,
+    "photo": "/objects/photos/photo_b68a6792-7858-ebfa-49e1-a5ee42bf9b75/large-11c23d17302cbe8e686e.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 42.359375,
+      "y": 346.125,
+      "width": 306,
+      "height": 102
+    },
+    "size": "34px",
+    "title": "雨后虹光"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "C",
+    "i": 2,
+    "photo": "/objects/photos/photo_e096f317-612b-5ebb-bb07-1cbb73ac58d8/large-c2f232a77c7720e44acd.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 42.359375,
+      "y": 346.125,
+      "width": 306,
+      "height": 102
+    },
+    "size": "34px",
+    "title": "峡湾暮色"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "C",
+    "i": 3,
+    "photo": "/objects/photos/photo_ee2a9f65-80c1-a968-12b2-6700cafe2eae/large-d7d341856a8bdf7e429c.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 42.359375,
+      "y": 346.125,
+      "width": 306,
+      "height": 102
+    },
+    "size": "34px",
+    "title": "雪后湖岸"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "version": "C",
+    "i": 4,
+    "photo": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/large-a3c5eb7838cc12d3ca38.webp",
+    "focus": "50% 50%",
+    "rect": {
+      "x": 42.359375,
+      "y": 346.125,
+      "width": 306,
+      "height": 102
+    },
+    "size": "34px",
+    "title": "湖面日出"
+  }
+]

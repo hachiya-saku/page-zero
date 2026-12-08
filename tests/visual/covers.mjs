@@ -76,6 +76,29 @@ try {
   }
   await check(0,'touch',{js:false});
   await check(1,'desktop',{broken:true});
+  await ingest(root,{schemaVersion:1,edits:[
+    {id:ids[0],edit:{location:{name:null}}},
+    {id:ids[1],edit:{title:' '}},
+    {id:ids[2],edit:{title:' ',location:{name:null}}}
+  ]},fixtures);
+  await rebuild();
+  for(const [i,hasTitle,hasPlace] of [[0,true,false],[1,false,true],[2,false,false]]){
+    const ctx=await browser.newContext();
+    try{
+      const page=await ctx.newPage();
+      await page.addInitScript(n=>{Math.random=()=>n;},(i+.25)/4);
+      const {site}=await readPublic(root);
+      await page.route('http://phase02.test/**',r=>{
+        const pathname=new URL(r.request().url()).pathname;
+        return r.fulfill({path:pathname.startsWith('/objects/')?path.join(site,pathname.slice(9)):path.join(dist,pathname==='/'?'index.html':pathname.slice(1))});
+      });
+      await page.goto('http://phase02.test/');
+      await page.locator('.cover-media img').evaluate(el=>el.decode());
+      await expect(page.locator('.credit .frame:visible')).toHaveCount(Number(hasTitle||hasPlace));
+      await expect(page.locator('.credit-text p:visible')).toHaveCount(Number(hasTitle));
+      await expect(page.locator('.credit-text small:visible')).toHaveCount(Number(hasPlace));
+    }finally{await ctx.close();}
+  }
   console.log('PASS: eligibility, single, four choices × two viewports, no JS, missing image, captions, focus and network.');
 } finally {
   await browser.close();
