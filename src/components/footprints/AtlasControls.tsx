@@ -10,12 +10,13 @@ export function AtlasControls({all,view,period,onPeriod,onPlace}:{all:Atlas;view
   const results=searchPlaces(view.places,query);
   const ambiguous=(p:Place)=>results.some(v=>v.id!==p.id && v.name===p.name && region(v)===region(p));
   const counts=statistics(view);
-  return <><div className="atlas-controls">
+  const scope=period.mode!=='all'?'筛选结果':all.visits.length||all.photos.length||all.places.length?'全部记录':'暂无公开记录';
+  return <div className="atlas-toolbar"><div className="atlas-controls">
     <div className="place-search"><label><Search size={15}/><input type="search" aria-label="搜索地点" placeholder="搜索地点" value={query} onChange={e=>setQuery(e.target.value)}/></label>
       {query && <><button title="清除搜索" aria-label="清除搜索" onClick={()=>setQuery('')}><X size={15}/></button>
       <div className="place-results">{results.length?results.map(p=><button key={p.id} onClick={()=>{setQuery('');onPlace(p.id);}}>{p.name}<small>{region(p)}{ambiguous(p)?' · '+p.id:''}</small></button>):<p>没有匹配地点。</p>}</div></>}
     </div>
-    <label>日期 <select aria-label="日期范围" value={period.mode} onChange={e=>onPeriod({...allDates,mode:e.target.value as Period['mode'],year:years[0]??'',month:months[0]??''})}>
+    <label><select aria-label="日期范围" value={period.mode} onChange={e=>onPeriod({...allDates,mode:e.target.value as Period['mode'],year:years[0]??'',month:months[0]??''})}>
       <option value="all">全部日期</option><option value="year">按年</option><option value="month">按月</option><option value="range">自定义</option></select></label>
     {period.mode==='year' && <select aria-label="年份" value={period.year} onChange={e=>onPeriod({...period,year:e.target.value})}>{years.map(y=><option key={y}>{y}</option>)}</select>}
     {period.mode==='month' && <select aria-label="月份" value={period.month} onChange={e=>onPeriod({...period,month:e.target.value})}>{months.map(m=><option key={m}>{m}</option>)}</select>}
@@ -23,8 +24,8 @@ export function AtlasControls({all,view,period,onPeriod,onPlace}:{all:Atlas;view
       <label>至 <input type="date" aria-label="结束日期" value={period.end} onChange={e=>onPeriod({...period,end:e.target.value})}/></label>
       {period.start && period.end && period.start>period.end && <span role="status">结束日期早于开始日期。</span>}</>}
     {period.mode!=='all' && <button onClick={()=>onPeriod(allDates)}>重置日期</button>}
-    </div><section className="atlas-stats" aria-label="足迹统计"><span>{period.mode==='all'?'全部记录':'筛选结果'}</span><dl>
-      {Object.entries(counts).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{n}</dd></div>)}</dl></section></>;
+    </div><section className="atlas-stats" aria-label="足迹统计"><span>{scope}</span><dl>
+      {Object.entries(counts).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{n}</dd></div>)}</dl></section></div>;
 }
 export function DrawerHandle({height,onHeight}:{height:number;onHeight:(n:number)=>void}) {
   return <div className="drawer-handle"><span aria-hidden="true" onPointerDown={e=>{

@@ -1,0 +1,842 @@
+[
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "recent",
+    "file": "D-1440-light-recent.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "D-1440-light-timeline.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.6,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "D-1440-light-filtered.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "recent",
+    "file": "E-1440-light-recent.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "E-1440-light-timeline.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.667,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "E-1440-light-filtered.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "empty",
+    "width": 1440,
+    "height": 900,
+    "scheme": "light",
+    "state": "empty",
+    "file": "empty-1440-light-empty.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "recent",
+    "file": "D-1920-light-recent.jpg",
+    "m": {
+      "top": 323,
+      "height": 712,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 712,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "D-1920-light-timeline.jpg",
+    "m": {
+      "top": 323,
+      "height": 712,
+      "fraction": 0.6,
+      "sideTop": 323,
+      "sideHeight": 712,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "D-1920-light-filtered.jpg",
+    "m": {
+      "top": 323,
+      "height": 712,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 712,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "recent",
+    "file": "E-1920-light-recent.jpg",
+    "m": {
+      "top": 225,
+      "height": 838,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 838,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "E-1920-light-timeline.jpg",
+    "m": {
+      "top": 225,
+      "height": 838,
+      "fraction": 0.667,
+      "sideTop": 225,
+      "sideHeight": 838,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "E-1920-light-filtered.jpg",
+    "m": {
+      "top": 225,
+      "height": 838,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 838,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "empty",
+    "width": 1920,
+    "height": 1080,
+    "scheme": "light",
+    "state": "empty",
+    "file": "empty-1920-light-empty.jpg",
+    "m": {
+      "top": 225,
+      "height": 838,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 838,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "recent",
+    "file": "D-390-light-recent.jpg",
+    "m": {
+      "top": 386,
+      "height": 456,
+      "fraction": 1,
+      "sideTop": 842,
+      "sideHeight": 235,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "D-390-light-timeline.jpg",
+    "m": {
+      "top": 386,
+      "height": 401,
+      "fraction": 1,
+      "sideTop": 787,
+      "sideHeight": 290,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "D-390-light-filtered.jpg",
+    "m": {
+      "top": 412,
+      "height": 401,
+      "fraction": 1,
+      "sideTop": 813,
+      "sideHeight": 290,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "recent",
+    "file": "E-390-light-recent.jpg",
+    "m": {
+      "top": 247,
+      "height": 387,
+      "fraction": 1,
+      "sideTop": 634,
+      "sideHeight": 199,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "timeline",
+    "file": "E-390-light-timeline.jpg",
+    "m": {
+      "top": 247,
+      "height": 340,
+      "fraction": 1,
+      "sideTop": 587,
+      "sideHeight": 246,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "filtered",
+    "file": "E-390-light-filtered.jpg",
+    "m": {
+      "top": 343,
+      "height": 340,
+      "fraction": 1,
+      "sideTop": 683,
+      "sideHeight": 246,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "empty",
+    "width": 390,
+    "height": 844,
+    "scheme": "light",
+    "state": "empty",
+    "file": "empty-390-light-empty.jpg",
+    "m": {
+      "top": 247,
+      "height": 586,
+      "fraction": 1,
+      "sideTop": 833,
+      "sideHeight": 0,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "recent",
+    "file": "D-1440-dark-recent.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "timeline",
+    "file": "D-1440-dark-timeline.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.6,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "filtered",
+    "file": "D-1440-dark-filtered.jpg",
+    "m": {
+      "top": 323,
+      "height": 593,
+      "fraction": 0.767,
+      "sideTop": 323,
+      "sideHeight": 593,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "recent",
+    "file": "E-1440-dark-recent.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "timeline",
+    "file": "E-1440-dark-timeline.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.667,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "filtered",
+    "file": "E-1440-dark-filtered.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "empty",
+    "width": 1440,
+    "height": 900,
+    "scheme": "dark",
+    "state": "empty",
+    "file": "empty-1440-dark-empty.jpg",
+    "m": {
+      "top": 225,
+      "height": 658,
+      "fraction": 0.783,
+      "sideTop": 225,
+      "sideHeight": 658,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "recent",
+    "file": "D-390-dark-recent.jpg",
+    "m": {
+      "top": 386,
+      "height": 456,
+      "fraction": 1,
+      "sideTop": 842,
+      "sideHeight": 235,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "timeline",
+    "file": "D-390-dark-timeline.jpg",
+    "m": {
+      "top": 386,
+      "height": 401,
+      "fraction": 1,
+      "sideTop": 787,
+      "sideHeight": 290,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "D",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "filtered",
+    "file": "D-390-dark-filtered.jpg",
+    "m": {
+      "top": 412,
+      "height": 401,
+      "fraction": 1,
+      "sideTop": 813,
+      "sideHeight": 290,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "recent",
+    "file": "E-390-dark-recent.jpg",
+    "m": {
+      "top": 247,
+      "height": 387,
+      "fraction": 1,
+      "sideTop": 634,
+      "sideHeight": 199,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "timeline",
+    "file": "E-390-dark-timeline.jpg",
+    "m": {
+      "top": 247,
+      "height": 340,
+      "fraction": 1,
+      "sideTop": 587,
+      "sideHeight": 246,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "E",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "filtered",
+    "file": "E-390-dark-filtered.jpg",
+    "m": {
+      "top": 343,
+      "height": 340,
+      "fraction": 1,
+      "sideTop": 683,
+      "sideHeight": 246,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  {
+    "version": "empty",
+    "width": 390,
+    "height": 844,
+    "scheme": "dark",
+    "state": "empty",
+    "file": "empty-390-dark-empty.jpg",
+    "m": {
+      "top": 247,
+      "height": 586,
+      "fraction": 1,
+      "sideTop": 833,
+      "sideHeight": 0,
+      "overflow": 0
+    },
+    "fonts": [
+      {
+        "familyName": "Noto Serif SC Medium",
+        "postScriptName": "NotoSerifSC-Medium",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  }
+]

@@ -1,10 +1,14 @@
 import {useEffect,useRef,useState} from 'react';
-import {Map as LibreMap,Marker,NavigationControl,LngLatBounds,type GeoJSONSource} from 'maplibre-gl';
+import {Map as LibreMap,Marker,NavigationControl,ScaleControl,LngLatBounds,type GeoJSONSource} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {Atlas,Position} from '../../lib/footprints/model';
 
 type Props={data:Atlas; initialData:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
 const maxZoom=16;
+const palettes={
+  light:{water:'#c9d8d5',land:'#e8e6d9',shore:'#9fae9e'},
+  dark:{water:'#293b3c',land:'#454a42',shore:'#667568'},
+};
 export default function AtlasMap(props:Props) {
   const host=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),latest=useRef(props);
   latest.current=props;
@@ -15,8 +19,8 @@ export default function AtlasMap(props:Props) {
     try {
       map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,
         style:{version:8,transition:{duration:0,delay:0},sources:{land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
-          layers:[{id:'water',type:'background',paint:{'background-color':'#cfdee0'}},
-            {id:'land',type:'fill',source:'land',paint:{'fill-color':'#ecebe1','fill-outline-color':'#9eafaa'}}]}});
+          layers:[{id:'water',type:'background',paint:{'background-color':palettes.light.water}},
+            {id:'land',type:'fill',source:'land',paint:{'fill-color':palettes.light.land,'fill-outline-color':palettes.light.shore}}]}});
     } catch {latest.current.onError();return;}
     mapRef.current=map;
     let alive=true;
@@ -24,14 +28,16 @@ export default function AtlasMap(props:Props) {
     for(const p of [...props.initialData.photos,...props.initialData.places]) if(p.position)extent.extend(p.position);
     if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
     map.addControl(new NavigationControl({showCompass:false}),'top-right');
+    map.addControl(new ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
     const report=()=>{if(alive)latest.current.onError();};
     map.on('error',report);
     const theme=()=>{
       if(!map.getLayer('land'))return;
       const dark=getComputedStyle(document.documentElement).colorScheme==='dark';
-      map.setPaintProperty('water','background-color',dark?'#273638':'#cfdee0');
-      map.setPaintProperty('land','fill-color',dark?'#42443d':'#ecebe1');
-      map.setPaintProperty('land','fill-outline-color',dark?'#59645b':'#9eafaa');
+      const palette=dark?palettes.dark:palettes.light;
+      map.setPaintProperty('water','background-color',palette.water);
+      map.setPaintProperty('land','fill-color',palette.land);
+      map.setPaintProperty('land','fill-outline-color',palette.shore);
       if(host.current)host.current.dataset.theme=dark?'dark':'light';
     };
     const observer=new MutationObserver(theme),scheme=matchMedia('(prefers-color-scheme: dark)');

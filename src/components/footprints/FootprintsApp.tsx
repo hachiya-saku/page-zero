@@ -89,10 +89,10 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
     <div ref={panel} className={'atlas'+(place?' has-place':'')} style={{'--drawer':(hasRecords?drawer:0)+'%'} as CSSProperties}>
       <div className="atlas-stage"><AtlasMap data={mapped} initialData={all} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
         onLeaves={ids=>setStack(ids.map(id=>photoById.get(id)!))} onError={()=>setFailed(true)}/>
-        <fieldset className="atlas-legend"><legend>图例</legend>
-          <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/>地点圆点</label>
-          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/>照片气泡</label>
-          <small>数字为照片数</small></fieldset>
+        <fieldset className="atlas-legend"><legend>凡例</legend>
+          <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/><i className="key-dot" aria-hidden="true"/>地点圆点</label>
+          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/><i className="key-pin" aria-hidden="true"/>照片气泡</label>
+          <small>气泡数字为照片数</small></fieldset>
         {failed && <p className="atlas-error" role="status">{hasRecords?'地图暂不可用，可从记录列表浏览。':'地图暂不可用。'}</p>}
         {stack.length>0 && <section className="atlas-stack" aria-label="聚合照片"><header><strong>此处照片 · {stack.length}</strong>
           <button aria-label="收起照片列表" title="收起照片列表" onClick={()=>setStack([])}><X size={17}/></button></header>{thumbnails(stack)}</section>}

@@ -1,0 +1,64 @@
+{
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "ramGiB": 16,
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "renderer": "SwiftShader",
+  "samples": [
+    {
+      "size": 100,
+      "initialMs": 1985,
+      "initialMarkers": 53,
+      "filterMs": 485,
+      "filteredMarkers": 51,
+      "zoomMs": 591,
+      "zoomMarkers": 22,
+      "requests": {
+        "document": 1,
+        "stylesheet": 4,
+        "image": 85,
+        "font": 1,
+        "script": 7,
+        "fetch": 1
+      }
+    },
+    {
+      "size": 1000,
+      "initialMs": 1577,
+      "initialMarkers": 94,
+      "filterMs": 448,
+      "filteredMarkers": 103,
+      "zoomMs": 1002,
+      "zoomMarkers": 117,
+      "requests": {
+        "document": 1,
+        "stylesheet": 4,
+        "image": 257,
+        "font": 1,
+        "script": 7,
+        "fetch": 1
+      }
+    },
+    {
+      "size": 5000,
+      "initialMs": 1649,
+      "initialMarkers": 94,
+      "filterMs": 463,
+      "filteredMarkers": 97,
+      "zoomMs": 636,
+      "zoomMarkers": 179,
+      "requests": {
+        "document": 1,
+        "stylesheet": 4,
+        "image": 305,
+        "font": 1,
+        "script": 7,
+        "fetch": 1
+      }
+    }
+  ]
+}
