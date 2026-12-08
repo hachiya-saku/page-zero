@@ -1,0 +1,1498 @@
+[
+  {
+    "edition": "C",
+    "scene": "fuji",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.40300302173944,
+        35.21397617501205
+      ],
+      [
+        139.09299697826566,
+        35.55765775171898
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 598,
+        "bottom": 230,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 598,
+        "bottom": 185,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "fuji",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.40300302173944,
+        35.21397617501205
+      ],
+      [
+        139.09299697826566,
+        35.55765775171898
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 598,
+        "bottom": 230,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 598,
+        "bottom": 185,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "fuji",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.40300302173944,
+        35.21397617501205
+      ],
+      [
+        139.09299697826566,
+        35.55765775171898
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 598,
+        "bottom": 230,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 598,
+        "bottom": 185,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "fuji",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.40300302173944,
+        35.21397617501205
+      ],
+      [
+        139.09299697826566,
+        35.55765775171898
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 598,
+        "bottom": 230,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 598,
+        "bottom": 185,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "hakone",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.9118876888336,
+        35.15704348592523
+      ],
+      [
+        139.19211231116253,
+        35.296896252146425
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 736,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 736,
+        "bottom": 275,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "hakone",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.9118876888336,
+        35.15704348592523
+      ],
+      [
+        139.19211231116253,
+        35.296896252146425
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 736,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 736,
+        "bottom": 275,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "hakone",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.9118876888336,
+        35.15704348592523
+      ],
+      [
+        139.19211231116253,
+        35.296896252146425
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 736,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 736,
+        "bottom": 275,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "hakone",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.9118876888336,
+        35.15704348592523
+      ],
+      [
+        139.19211231116253,
+        35.296896252146425
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 736,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 736,
+        "bottom": 275,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "shizuoka",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.1117548853283,
+        34.82804207940798
+      ],
+      [
+        138.77824511467554,
+        35.1616180198026
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 579,
+        "bottom": 361,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 579,
+        "bottom": 316,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "shizuoka",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.1117548853283,
+        34.82804207940798
+      ],
+      [
+        138.77824511467554,
+        35.1616180198026
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 579,
+        "bottom": 361,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 579,
+        "bottom": 316,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "shizuoka",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.1117548853283,
+        34.82804207940798
+      ],
+      [
+        138.77824511467554,
+        35.1616180198026
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 579,
+        "bottom": 361,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 579,
+        "bottom": 316,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "shizuoka",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.1117548853283,
+        34.82804207940798
+      ],
+      [
+        138.77824511467554,
+        35.1616180198026
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 579,
+        "bottom": 361,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 579,
+        "bottom": 316,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "tokyoBay",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.3016417140666,
+        35.276437527605495
+      ],
+      [
+        140.38435828593532,
+        35.81465935688466
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 457,
+        "bottom": 187,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 457,
+        "bottom": 142,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "tokyoBay",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.3016417140666,
+        35.276437527605495
+      ],
+      [
+        140.38435828593532,
+        35.81465935688466
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 457,
+        "bottom": 187,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 457,
+        "bottom": 142,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "tokyoBay",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.3016417140666,
+        35.276437527605495
+      ],
+      [
+        140.38435828593532,
+        35.81465935688466
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 457,
+        "bottom": 187,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 457,
+        "bottom": 142,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "tokyoBay",
+    "width": 1440,
+    "height": 900,
+    "container": [
+      31.6875,
+      225.1875,
+      1077.34375,
+      658
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.3016417140666,
+        35.276437527605495
+      ],
+      [
+        140.38435828593532,
+        35.81465935688466
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 457,
+        "bottom": 187,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 457,
+        "bottom": 142,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "fuji",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.28672270315968,
+        35.166854319542296
+      ],
+      [
+        139.209277296842,
+        35.604551930823504
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 779,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 1275,
+        "bottom": 733,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 1275,
+        "bottom": 688,
+        "diameter": 52
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 779,
+        "bottom": 275,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "fuji",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.28672270315968,
+        35.166854319542296
+      ],
+      [
+        139.209277296842,
+        35.604551930823504
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 779,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 1275,
+        "bottom": 733,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 1275,
+        "bottom": 688,
+        "diameter": 61
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 779,
+        "bottom": 275,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "fuji",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.28672270315968,
+        35.166854319542296
+      ],
+      [
+        139.209277296842,
+        35.604551930823504
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 779,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 1275,
+        "bottom": 733,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 1275,
+        "bottom": 688,
+        "diameter": 61
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 779,
+        "bottom": 275,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "fuji",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.748,
+      35.386
+    ],
+    "zoom": 10.1,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.28672270315968,
+        35.166854319542296
+      ],
+      [
+        139.209277296842,
+        35.604551930823504
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 富士山麓",
+        "x": 779,
+        "bottom": 320,
+        "diameter": 44
+      },
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 1275,
+        "bottom": 733,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 1275,
+        "bottom": 688,
+        "diameter": 61
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_f6fdcb88-a653-2715-c61a-115ade777363/thumbnail-901d581d46a67bde8dd5.webp",
+        "count": "3",
+        "x": 779,
+        "bottom": 275,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "hakone",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.8646632051283,
+        35.137895955207895
+      ],
+      [
+        139.2393367948717,
+        35.31600630326352
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 918,
+        "bottom": 410,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 918,
+        "bottom": 365,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "hakone",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.8646632051283,
+        35.137895955207895
+      ],
+      [
+        139.2393367948717,
+        35.31600630326352
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 918,
+        "bottom": 410,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 918,
+        "bottom": 365,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "hakone",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.8646632051283,
+        35.137895955207895
+      ],
+      [
+        139.2393367948717,
+        35.31600630326352
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 918,
+        "bottom": 410,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 918,
+        "bottom": 365,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "hakone",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.052,
+      35.227
+    ],
+    "zoom": 11.4,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        138.8646632051283,
+        35.137895955207895
+      ],
+      [
+        139.2393367948717,
+        35.31600630326352
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 箱根汤本",
+        "x": 918,
+        "bottom": 410,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 15 张",
+        "src": "/objects/photos/photo_0a6070cb-4f6a-ff5a-bc61-b2b518914dfd/thumbnail-ae77a015e52d4972129c.webp",
+        "count": "15",
+        "x": 918,
+        "bottom": 365,
+        "diameter": 63
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "shizuoka",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        137.9994355012737,
+        34.78231058670883
+      ],
+      [
+        138.89056449872794,
+        35.207138113837345
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 760,
+        "bottom": 451,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 760,
+        "bottom": 406,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "shizuoka",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        137.9994355012737,
+        34.78231058670883
+      ],
+      [
+        138.89056449872794,
+        35.207138113837345
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 760,
+        "bottom": 451,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 760,
+        "bottom": 406,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "shizuoka",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        137.9994355012737,
+        34.78231058670883
+      ],
+      [
+        138.89056449872794,
+        35.207138113837345
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 760,
+        "bottom": 451,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 760,
+        "bottom": 406,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "shizuoka",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      138.445,
+      34.995
+    ],
+    "zoom": 10.15,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        137.9994355012737,
+        34.78231058670883
+      ],
+      [
+        138.89056449872794,
+        35.207138113837345
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 静冈海岸",
+        "x": 760,
+        "bottom": 451,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_76932df2-8351-b7a1-8904-bbc96b4ea1b2/thumbnail-c122f580cd5fe3353bb5.webp",
+        "count": "3",
+        "x": 760,
+        "bottom": 406,
+        "diameter": 62
+      }
+    ]
+  },
+  {
+    "edition": "C",
+    "scene": "tokyoBay",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.11917833635243,
+        35.20254010316792
+      ],
+      [
+        140.5668216636418,
+        35.88799510023962
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 638,
+        "bottom": 277,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 638,
+        "bottom": 232,
+        "diameter": 52
+      }
+    ]
+  },
+  {
+    "edition": "C1",
+    "scene": "tokyoBay",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.11917833635243,
+        35.20254010316792
+      ],
+      [
+        140.5668216636418,
+        35.88799510023962
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 638,
+        "bottom": 277,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 638,
+        "bottom": 232,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C2",
+    "scene": "tokyoBay",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.11917833635243,
+        35.20254010316792
+      ],
+      [
+        140.5668216636418,
+        35.88799510023962
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 638,
+        "bottom": 277,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 638,
+        "bottom": 232,
+        "diameter": 61
+      }
+    ]
+  },
+  {
+    "edition": "C3",
+    "scene": "tokyoBay",
+    "width": 1920,
+    "height": 1080,
+    "container": [
+      40,
+      225.1875,
+      1440,
+      838
+    ],
+    "center": [
+      139.843,
+      35.546
+    ],
+    "zoom": 9.45,
+    "bearing": 0,
+    "pitch": 0,
+    "bounds": [
+      [
+        139.11917833635243,
+        35.20254010316792
+      ],
+      [
+        140.5668216636418,
+        35.88799510023962
+      ]
+    ],
+    "pins": [
+      {
+        "name": "地点 样点 · 东京",
+        "x": 638,
+        "bottom": 277,
+        "diameter": 44
+      },
+      {
+        "name": "聚合 3 张",
+        "src": "/objects/photos/photo_50874bb4-976a-d8af-28ce-ee6ccc3e9759/thumbnail-2f5be4f271f2a85e94c9.webp",
+        "count": "3",
+        "x": 638,
+        "bottom": 232,
+        "diameter": 61
+      }
+    ]
+  }
+]

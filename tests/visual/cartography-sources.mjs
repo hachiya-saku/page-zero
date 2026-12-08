@@ -5,7 +5,7 @@ import {chromium,expect} from '@playwright/test';
 import Pbf from 'pbf';
 import {paperStyle} from '../../src/lib/footprints/cartography/styles.mjs';
 
-const [baseURL,output]=process.argv.slice(2);
+const [baseURL,output,editionUnderTest]=process.argv.slice(2);
 const require=createRequire(import.meta.url);
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
 const evidence={labels:[],glyphs:[],fallbacks:[]};
@@ -21,7 +21,7 @@ try{
         await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Glyph map timed out')),60000);map.once('idle',()=>{clearTimeout(timer);resolve();});});
         return [...new Set(map.queryRenderedFeatures().filter(f=>f.layer.type==='symbol').map(f=>f.properties.name).filter(Boolean))];
       }finally{map.remove();}
-    },{style:paperStyle('B',false),center});
+    },{style:paperStyle(editionUnderTest??'B',false),center});
     assert.ok(labels.some(s=>new RegExp(regex).test(s)),city+' rendered names');
     evidence.labels.push({city,labels:labels.filter(s=>new RegExp(regex).test(s)).slice(0,15)});
   }
@@ -39,7 +39,7 @@ try{
     assert.ok(ids.includes(id),'Missing glyph '+ch);evidence.glyphs.push(ch);
   }
   await page.close();
-  for(const [edition,pattern,text] of [['C','**/terrarium/**','高程暂不可用'],['B','**/planet','在线底图暂不可用']]){
+  for(const [edition,pattern,text] of [[editionUnderTest??'C','**/terrarium/**','高程暂不可用'],[editionUnderTest??'B','**/planet','在线底图暂不可用']]){
     const page=await browser.newPage({baseURL});
     await page.route(pattern,route=>route.abort());
     await page.goto('/footprints/?atlas='+edition);

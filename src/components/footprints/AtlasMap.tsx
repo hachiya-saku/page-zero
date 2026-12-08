@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Map as LibreMap,Marker,NavigationControl,ScaleControl,LngLatBounds,type GeoJSONSource,type StyleSpecification} from 'maplibre-gl';
 import {editions,scenes,paperStyle} from '../../lib/footprints/cartography/styles.mjs';
+import {refinements} from '../../lib/footprints/cartography/refinements.mjs';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {Atlas,Position} from '../../lib/footprints/model';
 
@@ -25,7 +26,7 @@ export default function AtlasMap(props:Props) {
   }
   function selectScene(next:Scene) {
     setScene(next);const camera=scenes[next];
-    mapRef.current?.jumpTo({center:camera.center as Position,zoom:camera.zoom});
+    mapRef.current?.jumpTo({center:camera.center as Position,zoom:camera.zoom,bearing:0,pitch:0});
   }
   useEffect(()=>{
     if(!host.current)return;
@@ -45,7 +46,7 @@ export default function AtlasMap(props:Props) {
     const report=(event:{sourceId?:string;error:Error})=>{
       if(!alive)return;
       if(editionRef.current && (event.sourceId==='elevation'||event.error.message.includes('terrarium'))){
-        if(editionRef.current==='C'){editionRef.current='B';setDegraded('高程暂不可用，显示无晕渲版本。');restyle.current();}
+        if(editionRef.current==='C'||Object.hasOwn(refinements,editionRef.current)){editionRef.current='B';setDegraded('高程暂不可用，显示无晕渲版本。');restyle.current();}
       } else if(editionRef.current){
         editionRef.current=null;setDegraded('在线底图暂不可用，显示离线海岸线。');restyle.current();latest.current.onError();
       } else latest.current.onError();
@@ -124,7 +125,23 @@ export default function AtlasMap(props:Props) {
       }
       for(const [key,m] of markers)if(!visible.has(key)){m.remove();markers.delete(key);}
     }
-    function settled(){sync();if(host.current){host.current.dataset.photos=String(data.photos.length);host.current.dataset.zoom=String(map.getZoom());host.current.dataset.center=map.getCenter().toArray().join(',');}}
+    function settled(){
+      sync();
+      const el=host.current;
+      if(!el)return;
+      el.dataset.photos=String(data.photos.length);
+      el.dataset.zoom=String(map.getZoom());
+      el.dataset.center=map.getCenter().toArray().join(',');
+      if(editionRef.current){
+        el.dataset.renderedStyle=map.getStyle().name;
+        el.dataset.bearing=String(map.getBearing());
+        el.dataset.pitch=String(map.getPitch());
+        el.dataset.bounds=JSON.stringify(map.getBounds().toArray());
+        const density=markers.size/Math.max(1,el.clientWidth*el.clientHeight/100000);
+        const diameter=Math.round(Math.max(48,Math.min(64,52+map.getZoom()-density*2)));
+        el.style.setProperty('--proof-pin',diameter+'px');
+      }
+    }
       map.addSource('places',{type:'geojson',data:placeSource});
       map.addSource('photos',{type:'geojson',data:photoSource,cluster:true,clusterRadius:48,clusterMaxZoom:maxZoom,maxzoom:maxZoom+1,
         clusterProperties:{first:['min',['get','rank']]}});
@@ -144,7 +161,7 @@ export default function AtlasMap(props:Props) {
     map.easeTo({center:target.position,zoom:Math.max(map.getZoom(),9),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
     return ()=>{marker.remove();};
   },[props.target]);
-  return <><div ref={host} className="atlas-map" aria-label="足迹地图"/>
+  return <><div ref={host} className="atlas-map" data-refined={edition!==null && Object.hasOwn(refinements,edition)} aria-label="足迹地图"/>
     {edition && <div className="atlas-editions"><select aria-label="候选地图" value={edition} onChange={e=>selectEdition(e.target.value as Edition)}>
       {Object.entries(editions).map(([id,name])=><option key={id} value={id}>{id} · {name}</option>)}</select>
       <select aria-label="地图视角" value={scene} onChange={e=>selectScene(e.target.value as Scene)}>

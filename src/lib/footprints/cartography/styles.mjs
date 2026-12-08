@@ -1,7 +1,9 @@
 import liberty from './liberty.json' with {type:'json'};
+import {refinements,proofScenes,refineLayers} from './refinements.mjs';
 
-export const editions={A:'Paper Atlas',B:'Detailed Cartography',C:'Shaded Relief Atlas'};
+export const editions={A:'Paper Atlas',B:'Detailed Cartography',C:'Shaded Relief Atlas',C1:refinements.C1.name,C2:refinements.C2.name,C3:refinements.C3.name};
 export const scenes={
+  ...proofScenes,
   japan:{name:'日本全境',center:[137.6,37.8],zoom:4.1},
   region:{name:'富士山与关东',center:[138.98,35.42],zoom:8.1},
   city:{name:'箱根',center:[139.043,35.236],zoom:12.4},
@@ -18,6 +20,7 @@ const dem={type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-pr
   tileSize:256,maxzoom:13,encoding:'terrarium',attribution:'Terrain © <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen &amp; elevation data contributors</a>'};
 
 export function paperStyle(edition,dark) {
+  if(Object.hasOwn(refinements,edition))return refineLayers(paperStyle('C',dark),edition,dark);
   const p=dark?night:light;
   if(!editions[edition]) return {version:8,glyphs:liberty.glyphs,transition:{duration:0,delay:0},sources:{
     land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},

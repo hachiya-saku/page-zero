@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寻迹 · C 系列地图校样</title>
+<style>
+*{box-sizing:border-box}body{max-width:1680px;margin:auto;padding:20px clamp(12px,2vw,32px);background:#faf8f1;color:#354238;font:16px/1.5 system-ui}h1{font:500 30px/1.3 Georgia,serif;margin:0 0 12px}nav,form{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #c9cbbc}a{color:inherit;text-underline-offset:4px}select{font:inherit;padding:6px;color:inherit;background:#fffdf5;border:1px solid #abae9c}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}figcaption{padding:12px 0 4px}img{display:block;width:100%;height:auto}footer{margin:16px 0;font-size:13px}@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<h1>寻迹 · C 系列地图校样</h1>
+<form><label>地区 <select id="scene"><option value="fuji">富士山</option><option value="hakone">箱根</option><option value="shizuoka">静冈</option><option value="tokyoBay">东京湾</option></select></label>
+<label>视口 <select id="size"><option>1440</option><option>1920</option></select></label>
+<label>显示 <select id="mode"><option value="base">纯底图</option><option value="photos">带照片标记</option></select></label></form>
+<nav aria-label="交互地图"></nav><main></main>
+<footer>OpenFreeMap · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen 地形来源</a> · <a href="camera.json">相机实测</a></footer>
+<script>
+const entries=[['C','旧版'],['C1','清透纸感'],['C2','自然地图册'],['C3','精细印刷地图']];
+function render(){
+  const scene=document.querySelector('#scene').value,size=document.querySelector('#size').value,mode=document.querySelector('#mode').value;
+  document.querySelector('nav').innerHTML='交互预览 '+entries.map(([key])=>'<a href="/footprints/?atlas='+key+'&amp;view='+scene+'">'+key+'</a>').join(' ');
+  document.querySelector('main').innerHTML=entries.map(([key,name])=>{
+    const file=[scene,size,key,mode].join('-')+'.jpg';
+    return '<figure><figcaption>'+key+' · '+name+'</figcaption><a href="'+file+'"><img src="'+file+'" alt="'+name+'地图原尺寸图"></a></figure>';
+  }).join('');
+}
+document.querySelector('form').addEventListener('change',render);render();
+</script></html>
