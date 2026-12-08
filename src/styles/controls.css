@@ -1,0 +1,23 @@
+.paper :is(button,input,select,summary,output,time,.closing-meta,.post-meta,.atlas-stats,.photo-details dl){font-family:var(--sans);font-variant-numeric:tabular-nums}
+.paper :is(.post-search,.atlas-controls) :is(input,select,button),.paper :is(.post-pages,.exchange) button,.paper .copy-code {
+  border:var(--paper-line);border-radius:2px;background-color:var(--raised);color:var(--ink);min-height:var(--control);padding:8px 12px;font:14px/1.45 var(--sans)
+}
+.paper :is(.post-search,.atlas-controls) select{appearance:none;padding-inline-end:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23878379' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.paper .place-search{border:var(--paper-line);border-radius:2px;padding-inline:10px;background:var(--raised)}.paper .place-search input,.paper .place-search>button{border:0;padding-inline:3px}
+.paper :is(.gallery-filters,.atlas-controls){align-items:center;gap:8px 16px;font:14px/1.5 var(--sans)}
+.paper .gallery-filters summary,.paper :is(.journal-tools,.reading-toc) summary {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;list-style:none;cursor:pointer}
+.paper summary::-webkit-details-marker{display:none}
+.paper :is(.gallery-filters,.journal-tools,.reading-toc) summary::after{content:'';width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);margin-inline:3px}
+.paper :is(.gallery-filters,.journal-tools,.reading-toc) details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.paper .gallery-filters fieldset,.paper .place-results{border:var(--paper-line);background:var(--raised);padding:8px;z-index:4}
+.paper :is(.atlas-legend,.gallery-filters) label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.paper .gallery-filters label{display:flex;min-height:40px}
+.paper :is(.atlas-legend,.gallery-filters) input[type=checkbox]{appearance:none;display:inline-grid;place-content:center;flex:none;width:16px;height:16px;border:1px solid var(--muted);border-radius:2px;margin:0;color:var(--paper);background:var(--raised);cursor:pointer}
+.paper :is(.atlas-legend,.gallery-filters) input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+.paper :is(.atlas-legend,.gallery-filters) input[type=checkbox]:checked::after{content:'';width:7px;height:4px;border-left:2px solid;border-bottom:2px solid;transform:translateY(-1px) rotate(-45deg)}
+.paper :is(.gallery-filters>button,.photo-tools button,.drawer-handle button){min-width:44px;min-height:44px}
+.paper :is(.gallery-filters>button,.photo-tools button,.drawer-handle button,.post-pages button,.copy-code,.exchange button,.post-search button):hover:enabled{background:var(--hover)}
+.paper button:disabled{opacity:.46;cursor:default}
+.paper .photo-tools{gap:2px;background:var(--raised)}.paper .photo-tools span{color:var(--muted)}
+.paper :is(input,select,button,summary,a):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.mast a,.mast button,.paper :is(input,button,select,summary){transition:background-color 160ms,color 160ms,border-color 160ms}}
+@media(forced-colors:active){.paper :is(.atlas-legend,.gallery-filters) input[type=checkbox]{appearance:auto}.paper :is(.atlas-controls,.post-search) select{appearance:auto}}

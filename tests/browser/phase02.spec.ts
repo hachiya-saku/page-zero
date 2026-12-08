@@ -19,7 +19,7 @@ test('cover layout, navigation, paper theme and keyboard', async ({ page, hasTou
   await expect(page.getByRole('heading',{name:'博客'})).toBeVisible();
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
   await page.screenshot({path:'docs/evidence/phase02/' + info.project.name + '-paper-light.jpg',quality:86});
-  await page.getByRole('checkbox',{name:'深色'}).check();
+  await page.getByRole('button',{name:'深色主题'}).click();
   for (const name of ['摄影','足迹','作品','友链','关于']) {
     if (hasTouch) await page.locator('summary').click();
     await page.locator('header').getByRole('link',{name,exact:true}).click();
@@ -27,7 +27,7 @@ test('cover layout, navigation, paper theme and keyboard', async ({ page, hasTou
     await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   }
   await page.screenshot({path:'docs/evidence/phase02/' + info.project.name + '-paper-dark.jpg',quality:86});
-  await page.getByRole('checkbox',{name:'深色'}).uncheck();
+  await page.getByRole('button',{name:'深色主题'}).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
 });

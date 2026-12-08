@@ -65,7 +65,7 @@ try {
       await page.locator('.place-results button').filter({hasText:'南岸'}).click();
       await expect(page.locator('.atlas-timeline')).toContainText('2025-12-31');
       await expect(map).toHaveAttribute('data-zoom','9');const center=await map.getAttribute('data-center');
-      await page.getByLabel('深色').check();await expect(map).toHaveAttribute('data-theme','dark');
+      await page.getByRole('button',{name:'深色主题'}).click();await expect(map).toHaveAttribute('data-theme','dark');
       await expect(map).toHaveAttribute('data-center',center);await expect(map).toHaveAttribute('data-zoom','9');
       await expect(page.locator('.atlas-side h2')).toHaveText('河岸');
       await page.locator('.atlas').scrollIntoViewIfNeeded();

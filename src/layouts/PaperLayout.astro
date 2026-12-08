@@ -1,5 +1,7 @@
 ---
 import Header from '../components/site/Header.astro';
+import ThemeInit from '../components/site/ThemeInit.astro';
+import '../styles/controls.css';
 import Footer from '../components/site/Footer.astro';
 import SectionHeading from '../components/site/SectionHeading.astro';
 import type { Chapter } from '../lib/chapters';
@@ -11,26 +13,7 @@ const { chapter, title = chapter.title, description } = Astro.props;
 <html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 {description && <meta name="description" content={description}/>}
 <title>{title} · 第零页</title>
-<script is:inline>
-  try {
-    const theme = localStorage.getItem('page-zero-theme');
-    if (['light','dark'].includes(theme)) document.documentElement.dataset.theme = theme;
-  } catch {}
-</script></head>
-<body class="paper"><Header />
-<main id="main" tabindex="-1"><div class="section-top"><SectionHeading chapter={chapter} />
-<label class="theme" hidden><input type="checkbox" />深色</label></div><slot /></main>
-<Footer />
-<script>
-  const toggle = document.querySelector<HTMLInputElement>('.theme input')!;
-  const root = document.documentElement;
-  const preference = matchMedia('(prefers-color-scheme: dark)');
-  const sync = () => { toggle.checked = root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches; };
-  sync();
-  toggle.parentElement!.hidden = false;
-  preference.addEventListener('change', sync);
-  toggle.addEventListener('change', () => {
-    root.dataset.theme = toggle.checked ? 'dark' : 'light';
-    try { localStorage.setItem('page-zero-theme', root.dataset.theme); } catch {}
-  });
-</script></body></html>
+<ThemeInit/></head>
+<body class="paper" data-chapter={chapter.en.toLowerCase()}><Header />
+<main id="main" tabindex="-1"><div class="section-top"><SectionHeading chapter={chapter} /></div><slot /></main>
+<Footer /></body></html>

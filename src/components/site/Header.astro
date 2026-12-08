@@ -1,13 +1,28 @@
 ---
+import {Sun,Moon,Menu} from 'lucide-react';
 import NavLinks from './NavLinks.astro';
 ---
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast">
   <a class="brand" href="/" aria-label="第零页，一切的开始，首页"><strong>第零页</strong><small>一切的开始</small></a>
-  <div class="desktop-nav"><NavLinks /></div>
-  <details class="mobile-nav"><summary>目录</summary><NavLinks /></details>
+  <div class="mast-actions"><div class="desktop-nav"><NavLinks /></div>
+  <details class="mobile-nav"><summary aria-label="目录" title="目录"><Menu size={20} aria-hidden="true"/></summary><NavLinks /></details>
+  <button hidden type="button" class="theme-toggle" aria-label="深色主题" aria-pressed="false"><Sun className="sun" size={18} aria-hidden="true"/><Moon className="moon" size={18} aria-hidden="true"/></button></div>
 </header>
 <script>
+  const toggle=document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const root=document.documentElement,system=matchMedia('(prefers-color-scheme: dark)');
+  const sync=()=>{
+    const dark=root.dataset.theme?root.dataset.theme==='dark':system.matches;
+    toggle.setAttribute('aria-pressed',String(dark));
+    toggle.title=dark?'切换到浅色主题':'切换到深色主题';
+  };
+  sync();toggle.hidden=false;system.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>{
+    root.dataset.theme=toggle.getAttribute('aria-pressed')==='true'?'light':'dark';
+    try{localStorage.setItem('page-zero-theme',root.dataset.theme);}catch{}
+    sync();
+  });
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu?.open) {

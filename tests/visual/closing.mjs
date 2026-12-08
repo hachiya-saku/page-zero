@@ -51,8 +51,9 @@ try{
     await page.getByRole('link',{name:project.title,exact:true}).click();await expect(page).toHaveURL(/projects\/#project-project_notes$/);
     for(const section of ['projects','friends','about']){
       await page.goto('/'+section+'/');
-      const footer=page.getByRole('navigation',{name:'页脚导航'});
-      assert.deepEqual(await footer.locator('a').evaluateAll(links=>links.map(a=>a.pathname)),locations);
+      await expect(page.locator('.paper-footer nav')).toHaveCount(0);
+      await expect(page.locator('.paper-footer a[href="/rss.xml"]')).toHaveCount(1);
+      assert.deepEqual(await page.locator('.desktop-nav a').evaluateAll(links=>links.map(a=>a.pathname)),locations);
       if(section==='friends'){
         assert.deepEqual(await page.locator('.friend-group strong').allTextContents(),['沿海书房','山间信箱','小幅影集']);
         await expect(page.locator('.friend-avatar img')).toBeHidden();
