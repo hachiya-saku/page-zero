@@ -1,0 +1,10 @@
+---
+import PaperLayout from '../layouts/PaperLayout.astro';
+import { chapters } from '../lib/chapters';
+import FootprintsApp from '../components/footprints/FootprintsApp';
+import '../components/photo/photo.css';
+import { library } from '../library.mjs';
+export function getStaticPaths(){return [100,1000,5000].map(size=>({params:{size:String(size)},props:{size}}));}
+const data=library(Astro.props.size);
+---
+<PaperLayout chapter={chapters[3]}><p>虚构图库 · {Astro.props.size} 张</p><FootprintsApp data={data} client:only="react"/></PaperLayout>

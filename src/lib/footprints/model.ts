@@ -1,6 +1,6 @@
 import type { GalleryPhoto } from '../photo/gallery';
 export type Position = [number, number];
-export type Place = { id:string; name:string; position:Position|null };
+export type Place = { id:string; name:string; countryCode:string|null; city:string|null; position:Position|null };
 export type Visit = { id:string; placeId:string; visitedOn:string; createdAt:string; note:string|null };
 export type MapPhoto = GalleryPhoto & { thumb:string; position:Position; placeId:string|null; visitId:string|null; createdAt:string };
 export type Atlas = { places:Place[]; visits:Visit[]; photos:MapPhoto[] };

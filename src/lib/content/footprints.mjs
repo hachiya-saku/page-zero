@@ -6,7 +6,7 @@ import { imageUrl } from '../image-url.mjs';
 import { position,newest } from '../footprints/model.ts';
 export function footprintData(view,base) {
   const visited=new Set(view.visits.map(v=>v.placeId));
-  const places=view.places.filter(p=>visited.has(p.id)).map(p=>({id:p.id,name:p.name,position:position(p.coordinates)}));
+  const places=view.places.filter(p=>visited.has(p.id)).map(p=>({id:p.id,name:p.name,countryCode:p.countryCode,city:p.city,position:position(p.coordinates)}));
   const photos=view.photos.flatMap(p=>{
     const point=position(p.coordinates);
     return point ? [{...galleryPhoto(p,view.places,base),position:point,thumb:imageUrl(base,p.image.variants.thumbnail.path),

@@ -1,45 +1,66 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Map as LibreMap,Marker,NavigationControl,LngLatBounds,type GeoJSONSource} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {Atlas,Position} from '../../lib/footprints/model';
 
-type Props={data:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
+type Props={data:Atlas; initialData:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
 const maxZoom=16;
 export default function AtlasMap(props:Props) {
   const host=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),latest=useRef(props);
   latest.current=props;
+  const [ready,setReady]=useState(false);
   useEffect(()=>{
     if(!host.current)return;
+    let map:LibreMap;
+    try {
+      map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,
+        style:{version:8,transition:{duration:0,delay:0},sources:{land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
+          layers:[{id:'water',type:'background',paint:{'background-color':'#cfdee0'}},
+            {id:'land',type:'fill',source:'land',paint:{'fill-color':'#ecebe1','fill-outline-color':'#9eafaa'}}]}});
+    } catch {latest.current.onError();return;}
+    mapRef.current=map;
+    let alive=true;
+    const extent=new LngLatBounds();
+    for(const p of [...props.initialData.photos,...props.initialData.places]) if(p.position)extent.extend(p.position);
+    if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
+    map.addControl(new NavigationControl({showCompass:false}),'top-right');
+    const report=()=>{if(alive)latest.current.onError();};
+    map.on('error',report);
+    const theme=()=>{
+      if(!map.getLayer('land'))return;
+      const dark=getComputedStyle(document.documentElement).colorScheme==='dark';
+      map.setPaintProperty('water','background-color',dark?'#273638':'#cfdee0');
+      map.setPaintProperty('land','fill-color',dark?'#42443d':'#ecebe1');
+      map.setPaintProperty('land','fill-outline-color',dark?'#59645b':'#9eafaa');
+      if(host.current)host.current.dataset.theme=dark?'dark':'light';
+    };
+    const observer=new MutationObserver(theme),scheme=matchMedia('(prefers-color-scheme: dark)');
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    scheme.addEventListener('change',theme);
+    map.on('load',()=>{theme();setReady(true);});
+    const resize=new ResizeObserver(()=>map.resize());resize.observe(host.current);
+    return ()=>{alive=false;resize.disconnect();observer.disconnect();scheme.removeEventListener('change',theme);map.remove();mapRef.current=null;};
+  },[props.initialData]);
+  useEffect(()=>{
+    if(!mapRef.current || !ready)return;
+    const map=mapRef.current;
     const {data}=props;
     const byPlace=new Map(data.places.map(p=>[p.id,p]));
     const photoSource={type:'FeatureCollection' as const,features:data.photos.map((p,rank)=>({type:'Feature' as const,
       properties:{rank},geometry:{type:'Point' as const,coordinates:p.position}}))};
     const placeSource={type:'FeatureCollection' as const,features:data.places.flatMap(p=>p.position?[{type:'Feature' as const,
       properties:{id:p.id},geometry:{type:'Point' as const,coordinates:p.position}}]:[])};
-    let map:LibreMap;
-    try {
-      map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,
-        style:{version:8,sources:{land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
-          layers:[{id:'water',type:'background',paint:{'background-color':'#cfdee0'}},
-            {id:'land',type:'fill',source:'land',paint:{'fill-color':'#ecebe1','fill-outline-color':'#9eafaa'}}]}});
-    } catch {latest.current.onError();return;}
-    mapRef.current=map;
     const markers=new Map<string,Marker>();
-    let alive=true, action=0;
-    const extent=new LngLatBounds();
-    for(const f of [...photoSource.features,...placeSource.features]) extent.extend(f.geometry.coordinates);
-    if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
-    map.addControl(new NavigationControl({showCompass:false}),'top-right');
+    let alive=true,action=0;
     const report=()=>{if(alive)latest.current.onError();};
-    map.on('error',report);
     async function expand(id:number,point:Position,count:number) {
-      const seq=++action,source=map.getSource<GeoJSONSource>('photos')!;
+      const selection=latest.current.target,seq=++action,source=map.getSource<GeoJSONSource>('photos')!;
       if(map.getZoom()<maxZoom) {
         const z=await source.getClusterExpansionZoom(id);
-        if(alive && seq===action)map.easeTo({center:point,zoom:Math.min(maxZoom,Math.max(map.getZoom()+1,z)),duration:250});
+        if(alive && seq===action && latest.current.target===selection)map.easeTo({center:point,zoom:Math.min(maxZoom,Math.max(map.getZoom()+1,z)),duration:250});
       } else {
         const leaves=await source.getClusterLeaves(id,count,0);
-        if(alive && seq===action)latest.current.onLeaves(leaves.map(l=>Number(l.properties!.rank)).sort((a,b)=>a-b).map(i=>data.photos[i].id));
+        if(alive && seq===action && latest.current.target===selection)latest.current.onLeaves(leaves.map(l=>Number(l.properties!.rank)).sort((a,b)=>a-b).map(i=>data.photos[i].id));
       }
     }
     function sync() {
@@ -74,17 +95,18 @@ export default function AtlasMap(props:Props) {
       }
       for(const [key,m] of markers)if(!visible.has(key)){m.remove();markers.delete(key);}
     }
-    function settled(){sync();if(host.current){host.current.dataset.zoom=String(map.getZoom());host.current.dataset.center=map.getCenter().toArray().join(',');}}
-    map.on('load',()=>{
+    function settled(){sync();if(host.current){host.current.dataset.photos=String(data.photos.length);host.current.dataset.zoom=String(map.getZoom());host.current.dataset.center=map.getCenter().toArray().join(',');}}
       map.addSource('places',{type:'geojson',data:placeSource});
       map.addSource('photos',{type:'geojson',data:photoSource,cluster:true,clusterRadius:48,clusterMaxZoom:maxZoom,maxzoom:maxZoom+1,
         clusterProperties:{first:['min',['get','rank']]}});
       for(const source of ['places','photos']) map.addLayer({id:source,type:'circle',source,paint:{'circle-opacity':0}});
       map.on('idle',settled);
-    });
-    const resize=new ResizeObserver(()=>map.resize());resize.observe(host.current);
-    return ()=>{alive=false;resize.disconnect();map.off('idle',settled);for(const m of markers.values())m.remove();map.remove();mapRef.current=null;};
-  },[props.data]);
+    return ()=>{
+      alive=false;map.off('idle',settled);for(const m of markers.values())m.remove();
+      if(!mapRef.current)return;
+      for(const source of ['places','photos']){if(map.getLayer(source))map.removeLayer(source);if(map.getSource(source))map.removeSource(source);}
+    };
+  },[props.data,ready]);
   useEffect(()=>{
     const map=mapRef.current,target=props.target;
     if(!map||!target)return;

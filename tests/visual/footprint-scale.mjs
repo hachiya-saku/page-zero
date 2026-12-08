@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import os from 'node:os';
+import path from 'node:path';
+import {mkdir,mkdtemp,cp,rm,writeFile} from 'node:fs/promises';
+import {build,preview} from 'astro';
+import {chromium,expect} from '@playwright/test';
+
+const evidence=path.resolve('docs/evidence/phase05'),dir=await mkdtemp(path.resolve('.phase05-'));
+const src=path.join(dir,'src'),outDir=path.join(dir,'dist'),pub=path.join(dir,'public');
+let browser,server;
+try {
+  await mkdir(evidence,{recursive:true});
+  await cp('src',src,{recursive:true});
+  await cp('public',pub,{recursive:true});
+  await cp('tests/fixtures/covers',path.join(pub,'samples'),{recursive:true});
+  await cp('tests/fixtures/footprint-library.mjs',path.join(src,'library.mjs'));
+  await cp('tests/fixtures/footprint-scale.astro',path.join(src,'pages','[size].astro'));
+  await build({srcDir:src,publicDir:pub,outDir,cacheDir:path.join(dir,'cache'),logLevel:'silent'});
+  server=await preview({outDir,server:{host:'127.0.0.1',port:0},logLevel:'silent'});
+  browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+  const baseURL='http://127.0.0.1:'+server.port,viewport={width:1440,height:900};
+  const report={os:os.type()+' '+os.release(),cpu:os.cpus()[0].model,ramGiB:Math.round(os.totalmem()/2**30),browser:browser.version(),viewport,renderer:'SwiftShader',samples:[]};
+  const errors=[];
+  const watch=page=>page.on('pageerror',e=>errors.push(e.message));
+  const sum=page=>page.locator('.atlas-pin').evaluateAll(nodes=>nodes.reduce((n,el)=>n+Number(el.dataset.count),0));
+  for(const size of [100,1000,5000]){
+    const page=await browser.newPage({baseURL,viewport,colorScheme:'light',reducedMotion:'reduce'});
+    watch(page);
+    const requests={};
+    page.on('request',r=>{if(r.url().startsWith(baseURL)){const type=r.resourceType();requests[type]=(requests[type]??0)+1;}});
+    const map=page.locator('.atlas-map'),mode=page.getByLabel('日期范围');
+    async function waitCount(n){
+      await page.waitForFunction(n=>document.querySelector('.atlas-map')?.dataset.photos===String(n),n);
+      assert.equal(await sum(page),n);
+    }
+    let start=performance.now();
+    await page.goto('/'+size+'/');
+    await waitCount(size);
+    const row={size,initialMs:Math.round(performance.now()-start),initialMarkers:await map.locator('.atlas-pin,.atlas-dot').count()};
+    start=performance.now();await mode.selectOption('year');await waitCount(size/2);
+    row.filterMs=Math.round(performance.now()-start);
+    row.filteredMarkers=await map.locator('.atlas-pin,.atlas-dot').count();
+    const oldZoom=await map.getAttribute('data-zoom');
+    start=performance.now();await page.locator('.maplibregl-ctrl-zoom-in').click();
+    await page.waitForFunction(z=>Number(document.querySelector('.atlas-map')?.dataset.zoom)>Number(z)+.9,oldZoom);
+    row.zoomMs=Math.round(performance.now()-start);
+    row.zoomMarkers=await map.locator('.atlas-pin,.atlas-dot').count();row.requests={...requests};report.samples.push(row);
+    if(size===100){
+      await page.locator('.atlas').scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(evidence,'desktop-filter.jpg'),quality:85});
+      const stats=page.getByRole('region',{name:'足迹统计'});
+      await expect(stats.locator('div').filter({has:page.getByText('照片',{exact:true})})).toHaveText('照片50');
+      await page.getByLabel('照片气泡').uncheck();await expect(map.locator('.atlas-pin')).toHaveCount(0);
+      await expect(stats).toContainText('照片50');
+      await page.getByLabel('照片气泡').check();
+      await expect(map).toHaveAttribute('data-photos','50');
+      await page.getByLabel('地点圆点').uncheck();await expect(map.locator('.atlas-dot')).toHaveCount(0);
+      await page.getByLabel('地点圆点').check();
+      await mode.selectOption('month');await page.getByLabel('月份').selectOption('2025-12');await expect(map).toHaveAttribute('data-photos','49');
+      await mode.selectOption('range');await page.getByLabel('开始日期').fill('2030-01-01');await expect(stats).toContainText('照片0');
+      await page.getByRole('button',{name:'重置日期'}).click();await expect(map).toHaveAttribute('data-photos','100');
+      const search=page.getByRole('searchbox');await search.fill('不存在');await expect(page.getByText('没有匹配地点。')).toBeVisible();
+      await page.getByLabel('清除搜索').click();await search.fill('河岸');
+      await expect(page.locator('.place-results button')).toHaveCount(2);
+      await page.locator('.place-results button').filter({hasText:'南岸'}).click();
+      await expect(page.locator('.atlas-timeline')).toContainText('2025-12-31');
+      await expect(map).toHaveAttribute('data-zoom','9');const center=await map.getAttribute('data-center');
+      await page.getByLabel('深色').check();await expect(map).toHaveAttribute('data-theme','dark');
+      await expect(map).toHaveAttribute('data-center',center);await expect(map).toHaveAttribute('data-zoom','9');
+      await expect(page.locator('.atlas-side h2')).toHaveText('河岸');
+      await page.locator('.atlas').scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(evidence,'desktop-dark.jpg'),quality:85});
+      await mode.selectOption('year');await expect(page.locator('.atlas-side h2')).toHaveText('最近新增');
+      await expect(page.locator('.atlas-highlight')).toHaveCount(0);
+    }
+    await page.close();
+  }
+  const mobile=await browser.newPage({baseURL,viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+  watch(mobile);await mobile.goto('/100/');await expect(mobile.locator('.atlas-map')).toHaveAttribute('data-photos','100');
+  const side=mobile.locator('.atlas-side'),handle=mobile.locator('.drawer-handle span');
+  const original=(await side.boundingBox()).height;
+  await handle.scrollIntoViewIfNeeded();const box=await handle.boundingBox();
+  const x=box.x+box.width/2,y=box.y+box.height/2;
+  await mobile.mouse.move(x,y);await mobile.mouse.down();await mobile.mouse.move(x,y-90,{steps:6});await mobile.mouse.up();
+  assert.ok((await side.boundingBox()).height>original+65);
+  await mobile.getByLabel('展开抽屉').tap();await mobile.getByLabel('收起抽屉').tap();
+  await mobile.getByRole('searchbox').fill('北岸');await mobile.locator('.place-results button').tap();
+  await expect(mobile.locator('.atlas-timeline')).toContainText('2026-01-01');
+  await mobile.locator('.atlas').scrollIntoViewIfNeeded();await mobile.screenshot({path:path.join(evidence,'mobile-drawer.jpg'),quality:85});
+  await mobile.locator('.atlas-thumbs button').first().tap();await expect(mobile.getByRole('dialog')).toBeVisible();
+  await mobile.getByRole('button',{name:'关闭',exact:true}).tap();
+  await mobile.getByRole('searchbox').focus();await mobile.setViewportSize({width:390,height:520});
+  await expect.poll(async()=>(await mobile.locator('.atlas').boundingBox()).height).toBeLessThan(435);
+  assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),390);
+  await mobile.close();
+  const fallback=await browser.newPage({baseURL,viewport});
+  watch(fallback);await fallback.route('**/maps/land-50m.json',r=>r.abort());await fallback.goto('/100/');
+  await expect(fallback.getByText('地图暂不可用，可从记录列表浏览。')).toBeVisible();
+  await fallback.locator('.atlas-side .atlas-back').first().click();await expect(fallback.locator('.atlas-timeline li')).toHaveCount(1);
+  await fallback.close();assert.deepEqual(errors,[]);
+  await writeFile(path.join(evidence,'performance.json'),JSON.stringify(report,null,2)+'\n');
+  if(process.env.PAGE_ZERO_REVIEW_OUT)await cp(outDir,process.env.PAGE_ZERO_REVIEW_OUT,{recursive:true,errorOnExist:true,force:false});
+  console.log(JSON.stringify(report,null,2));
+} finally {await browser?.close();await server?.stop();await rm(dir,{recursive:true,force:true});}

@@ -66,7 +66,9 @@ try {
     await expect(dialog).toHaveCount(0);
     await click(btn('打开 海岸单图'));
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+    const beforePan=await page.locator('.atlas-map').getAttribute('data-center');
     await page.locator('.maplibregl-canvas').focus();await page.keyboard.press('ArrowRight');
+    await expect(page.locator('.atlas-map')).not.toHaveAttribute('data-center',beforePan);
     await expect(page.locator('.atlas-side h2')).toHaveText('海岸观察点');
     await page.screenshot({path:path.join(evidence,device+'-timeline.jpg'),quality:87});
     const camera=await page.locator('.atlas-map').getAttribute('data-center');

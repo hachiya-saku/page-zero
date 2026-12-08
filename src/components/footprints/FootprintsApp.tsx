@@ -1,11 +1,20 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
 import {ArrowLeft,MapPin,X} from 'lucide-react';
 import PhotoDialog from '../photo/PhotoDialog';
 import AtlasMap from './AtlasMap';
 import {recentItems,timeline,type Atlas,type Position,type MapPhoto} from '../../lib/footprints/model';
+import {AtlasControls,DrawerHandle} from './AtlasControls';
+import {allDates,filterAtlas,type Period} from '../../lib/footprints/filter';
 import './footprints.css';
 
-export default function FootprintsApp({data}:{data:Atlas}) {
+export default function FootprintsApp({data:all}:{data:Atlas}) {
+  const [period,setPeriod]=useState<Period>(allDates);
+  const data=useMemo(()=>filterAtlas(all,period),[all,period]);
+  const [layers,setLayers]=useState({places:true,photos:true});
+  const [drawer,setDrawer]=useState(34);
+  const [limit,setLimit]=useState(40);
+  const mapped=useMemo(()=>({...data,places:layers.places?data.places:[],photos:layers.photos?data.photos:[]}),[data,layers]);
+  const publicById=useMemo(()=>new Map(all.photos.map(p=>[p.id,p])),[all]);
   const [placeId,setPlace]=useState<string|null>(null);
   const [target,setTarget]=useState<{id:string;position:Position}|null>(null);
   const [dialog,setDialog]=useState<{photos:MapPhoto[];index:number}|null>(null);
@@ -16,10 +25,33 @@ export default function FootprintsApp({data}:{data:Atlas}) {
   const photoById=useMemo(()=>new Map(data.photos.map(p=>[p.id,p])),[data]);
   const place=data.places.find(p=>p.id===placeId);
   const history=useMemo(()=>placeId?timeline(data,placeId):null,[data,placeId]);
+  const panel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const viewport=window.visualViewport;
+    const resize=()=>panel.current?.style.setProperty('--visual-height',Math.round((viewport?.height??innerHeight)*.82)+'px');
+    resize();viewport?.addEventListener('resize',resize);
+    return ()=>viewport?.removeEventListener('resize',resize);
+  },[]);
+  function toggleLayer(kind:'photos'|'places',shown:boolean) {
+    setLayers(previous=>({...previous,[kind]:shown}));
+    if(kind==='photos')setStack([]);
+    if(!shown && target && (kind==='photos')===publicById.has(target.id))setTarget(null);
+  }
+  function changePeriod(next:Period) {
+    const visible=filterAtlas(all,next);
+    const url=new URL(location.href);
+    const linked=url.hash.startsWith('#photo-')?url.hash.slice(7):url.searchParams.get('photo');
+    if(linked && !visible.photos.some(p=>p.id===linked)){url.hash='';url.searchParams.delete('photo');}
+    if(url.searchParams.has('place') && !visible.places.some(p=>p.id===url.searchParams.get('place')))url.searchParams.delete('place');
+    if(url.href!==location.href)window.history.replaceState(window.history.state,'',url);
+    setPeriod(next);setLimit(40);setStack([]);setDialog(null);setNotice('');
+    if(placeId && !visible.places.some(p=>p.id===placeId))setPlace(null);
+    if(target && ![...visible.photos,...visible.places,...visible.visits].some(p=>p.id===target.id))setTarget(null);
+  }
   function choosePlace(id:string) {
     const p=data.places.find(p=>p.id===id);
     if(!p)return;
-    setStack([]);setPlace(id);if(p.position)setTarget({id,position:p.position});
+    setStack([]);setPlace(id);setDrawer(42);if(p.position)setTarget({id,position:p.position});
   }
   function choosePhoto(id:string) {
     const p=photoById.get(id);
@@ -30,32 +62,37 @@ export default function FootprintsApp({data}:{data:Atlas}) {
       const url=new URL(location.href);
       const id=url.hash.startsWith('#photo-')?url.hash.slice(7):url.searchParams.get('photo');
       const placeKey=url.searchParams.get('place');
-      setDialog(null);setStack([]);setNotice('');setPlace(null);
+      setDialog(null);setStack([]);setNotice('');setPlace(null);setTarget(null);setPeriod(allDates);
       if(!id && !placeKey)return;
-      const p=id?photoById.get(id):null;
-      const dest=data.places.find(v=>v.id===placeKey);
+      const p=id?publicById.get(id):null;
+      const dest=all.places.find(v=>v.id===placeKey);
       if((id && !p)||(placeKey && !dest)||(p && dest && p.placeId!==dest.id)){setNotice('此位置没有可公开浏览的记录。');return;}
       if(p){setPlace(p.placeId);setTarget({id:p.id,position:p.position});}
       else if(dest){setPlace(dest.id);if(dest.position)setTarget({id:dest.id,position:dest.position});}
     }
     follow();window.addEventListener('hashchange',follow);window.addEventListener('popstate',follow);
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('popstate',follow);};
-  },[data,photoById]);
+  },[all,publicById]);
   function thumbnails(photos:MapPhoto[]) {
     return <div className="atlas-thumbs">{photos.map((p,i)=><button key={p.id} aria-label={'打开 '+p.title} onClick={()=>setDialog({photos,index:i})}>
       <img src={p.thumb} alt={p.alt} loading="lazy"/></button>)}</div>;
   }
   return <>
     {notice && <p role="status">{notice}</p>}
-    {!recent.length && !data.places.length ? <p className="pending">暂无公开足迹。</p> :
-    <div className={'atlas'+(place?' has-place':'')}>
-      <div className="atlas-stage"><AtlasMap data={data} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
+    {!all.photos.length && !all.places.length ? <p className="pending">暂无公开足迹。</p> :
+    <><AtlasControls all={all} view={data} period={period} onPeriod={changePeriod} onPlace={choosePlace}/>
+    <div ref={panel} className={'atlas'+(place?' has-place':'')} style={{'--drawer':drawer+'%'} as CSSProperties}>
+      <div className="atlas-stage"><AtlasMap data={mapped} initialData={all} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
         onLeaves={ids=>setStack(ids.map(id=>photoById.get(id)!))} onError={()=>setFailed(true)}/>
+        <fieldset className="atlas-legend"><legend>图例</legend>
+          <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/>地点圆点</label>
+          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/>照片气泡</label>
+          <small>数字为照片数</small></fieldset>
         {failed && <p className="atlas-error" role="status">地图暂不可用，可从记录列表浏览。</p>}
         {stack.length>0 && <section className="atlas-stack" aria-label="聚合照片"><header><strong>此处照片 · {stack.length}</strong>
           <button aria-label="收起照片列表" title="收起照片列表" onClick={()=>setStack([])}><X size={17}/></button></header>{thumbnails(stack)}</section>}
       </div>
-      <aside className="atlas-side" aria-label="足迹记录">
+      <aside className="atlas-side" aria-label="足迹记录"><DrawerHandle height={drawer} onHeight={setDrawer}/><div className="drawer-body">
         {place && history ? <>
           <button className="atlas-back" onClick={()=>{setPlace(null);setStack([]);}}><ArrowLeft size={16}/>最近新增</button>
           <h2>{place.name}</h2><p className="atlas-count">{history.entries.length} 次到访 · {history.photos.length} 张照片</p>
@@ -63,18 +100,19 @@ export default function FootprintsApp({data}:{data:Atlas}) {
             <div><time>{visit.visitedOn}</time><small>第 {number} 次到访</small></div>
             <div>{visit.note && <p>{visit.note}</p>}{photos.length?thumbnails(photos):<small>此次没有照片</small>}</div>
           </li>)}</ol>
-          {history.photos.some(p=>!p.visitId) && <><h3>其他地点照片</h3>{thumbnails(history.photos.filter(p=>!p.visitId))}</>}
-        </> : <><h2>最近新增</h2><ol className="atlas-recent">{recent.map(r=><li key={r.id}><button onClick={()=>{
-          setStack([]);setPlace(r.placeId);setTarget({id:r.id,position:r.position});
+          {history.photos.some(p=>!history.entries.some(e=>e.visit.id===p.visitId)) && <><h3>其他地点照片</h3>{thumbnails(history.photos.filter(p=>!history.entries.some(e=>e.visit.id===p.visitId)))}</>}
+        </> : <><h2>最近新增</h2><ol className="atlas-recent">{recent.slice(0,limit).map(r=><li key={r.id}><button onClick={()=>{
+          setStack([]);setPlace(data.places.some(p=>p.id===r.placeId)?r.placeId:null);setTarget({id:r.id,position:r.position});
         }}>{r.thumb?<img src={r.thumb} alt="" loading="lazy"/>:<MapPin size={20}/>}
           <span><strong>{r.title}</strong><small>{r.type} · {r.createdAt.slice(0,10)}</small></span></button></li>)}</ol>
+          {recent.length>limit && <button className="atlas-more" onClick={()=>setLimit(n=>n+40)}>显示更多记录</button>}
           {!recent.length && <p>暂无可定位记录。</p>}
           {failed && data.photos.length>0 && <><h3>公开照片</h3>{thumbnails(data.photos)}</>}
           {data.places.some(p=>failed||!p.position) && <><h3>到访地点</h3>{data.places.filter(p=>failed||!p.position).map(p=><button className="atlas-back" key={p.id} onClick={()=>choosePlace(p.id)}>{p.name}</button>)}</>}
         </>}
-      </aside>
-    </div>}
+      </div></aside>
+    </div></>}
     {dialog && <PhotoDialog photos={dialog.photos} initial={dialog.index} onClose={()=>setDialog(null)}
-      visitAction={p=>{const id=photoById.get(p.id)?.placeId;return id?()=>{setDialog(null);choosePlace(id);}:null;}}/>}
+      visitAction={p=>{const id=photoById.get(p.id)?.placeId;return id && data.places.some(v=>v.id===id)?()=>{setDialog(null);choosePlace(id);}:null;}}/>}
   </>;
 }
