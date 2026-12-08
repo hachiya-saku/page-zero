@@ -1,0 +1,31 @@
+---
+import PaperLayout from '../../layouts/PaperLayout.astro';
+import {chapters} from '../../lib/chapters';
+import {journal,imageBase} from '../../lib/blog/journal.mjs';
+import ArticlePhotos from '../../components/photo/ArticlePhotos';
+import 'katex/dist/katex.min.css';
+import '../../styles/blog.css';
+export async function getStaticPaths(){
+  const posts=await journal(imageBase());
+  const link=(p:typeof posts[number])=>p && ({title:p.title,href:'/blog/'+p.slug+'/'});
+  return posts.map((p,i)=>({params:{slug:p.slug},props:{p,newer:link(posts[i-1]),older:link(posts[i+1])}}));
+}
+import type {GalleryPhoto} from '../../lib/photo/gallery';
+type ArticlePart={html?:string;media?:{width:string;align:string;photos?:GalleryPhoto[];src?:string;alt?:string;showTitle:boolean;showQuote:boolean;showExif:boolean}};
+const {p,newer,older}=Astro.props;
+---
+<PaperLayout chapter={chapters[1]} title={p.title}>
+<progress id="reading-progress" aria-label="阅读进度" max="1" value="0"></progress>
+<div class="reading-grid"><article class="reading">
+<a class="return-blog" href="/blog/">← 返回博客</a><header><div class="post-meta"><time>{p.publishedAt.slice(0,10)}</time>{p.category && <span>{p.category}</span>}<span>约 {p.minutes} 分钟</span></div>
+<h1>{p.title}</h1>{p.summary && <p>{p.summary}</p>}</header>
+{p.cover && <img class="reading-cover" src={p.cover.medium} width={p.cover.width} height={p.cover.height} alt={p.cover.alt}/>}
+<div class="prose">{p.parts.map((part:ArticlePart)=>part.media?<div class={'media-block align-'+part.media.align} style={{width:part.media.width}}>
+{part.media.photos?<ArticlePhotos client:visible photos={part.media.photos} showTitle={part.media.showTitle} showQuote={part.media.showQuote} showExif={part.media.showExif}/>:<img src={part.media.src} alt={part.media.alt} loading="lazy"/>}</div>:<Fragment set:html={part.html}/>)}</div>
+{p.tags.length>0 && <nav class="post-tags" aria-label="文章标签">{p.tags.map((t:string)=><a href={'/blog/?tag='+encodeURIComponent(t)}>#{t}</a>)}</nav>}
+{p.related.length>0 && <section><h2>关联记录</h2>{p.related.map((r:{title:string;href:string|null})=><p>{r.href?<a href={r.href}>{r.title}</a>:r.title}</p>)}</section>}
+<nav class="adjacent" aria-label="相邻文章">{newer && <a href={newer.href}>上一篇 · {newer.title}</a>}{older && <a href={older.href}>下一篇 · {older.title}</a>}</nav>
+</article>{p.headings.length>0 && <aside class="reading-toc"><details open><summary>文章目录</summary><nav>{p.headings.map((h:{id:string;text:string;level:number})=><a href={'#'+h.id} style={{paddingInlineStart:(Math.max(0,h.level-2)*.7)+'rem'}}>{h.text}</a>)}</nav></details></aside>}</div>
+<dialog class="external-preview"><button aria-label="关闭图片预览" autofocus>关闭</button><img alt=""/></dialog>
+</PaperLayout>
+<script src="../../lib/blog/reader.ts"></script>

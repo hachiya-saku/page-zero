@@ -23,6 +23,7 @@ export function project(catalog) {
   const articles = published(catalog.articles).map(a => {
     const suppress = [a.coverPhotoId, ...a.photoIds].some(id => restricted.has(id)) || a.relatedProjectIds.some(id => sensitiveProjects.has(id));
     return { ...fields(a, ['id','slug','title','summary','publishedAt','category','tags','pinned','coverPhotoId','photoIds','relatedProjectIds']),
+      ...(a.body===undefined?{}:{body:a.body}),
       relatedPlaceIds: suppress ? [] : a.relatedPlaceIds, relatedVisitIds: suppress ? [] : a.relatedVisitIds };
   });
   return { schemaVersion: 1, photos, places, visits, articles, projects,

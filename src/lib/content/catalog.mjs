@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { idsInBody } from '../blog/markdown.mjs';
 import { imageUrl } from '../image-url.mjs';
 
 export const entities = { photos: 'photo', places: 'place', visits: 'visit', articles: 'article', projects: 'project', friends: 'friend' };
@@ -48,6 +49,9 @@ export function validate(catalog) {
         slugs.add(key);
       }
       if (kind === 'articles' && row.status === 'published' && !row.publishedAt) fail('missing publishedAt');
+      if(kind==='articles' && row.body!==undefined){
+        for(const id of idsInBody(row.body))if(!row.photoIds.includes(id))fail('untracked body photo: '+id);
+      }
       if (kind === 'photos') {
         if (hashes.has(row.checksum)) fail('duplicate checksum');
         hashes.add(row.checksum);

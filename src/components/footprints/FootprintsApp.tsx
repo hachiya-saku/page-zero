@@ -16,6 +16,7 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
   const mapped=useMemo(()=>({...data,places:layers.places?data.places:[],photos:layers.photos?data.photos:[]}),[data,layers]);
   const publicById=useMemo(()=>new Map(all.photos.map(p=>[p.id,p])),[all]);
   const [placeId,setPlace]=useState<string|null>(null);
+  const [linkedVisit,setLinkedVisit]=useState<string|null>(null);
   const [target,setTarget]=useState<{id:string;position:Position}|null>(null);
   const [dialog,setDialog]=useState<{photos:MapPhoto[];index:number}|null>(null);
   const [stack,setStack]=useState<MapPhoto[]>([]);
@@ -61,18 +62,22 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
     function follow() {
       const url=new URL(location.href);
       const id=url.hash.startsWith('#photo-')?url.hash.slice(7):url.searchParams.get('photo');
-      const placeKey=url.searchParams.get('place');
+      const placeKey=url.searchParams.get('place'),visitKey=url.searchParams.get('visit');
+      setLinkedVisit(null);
       setDialog(null);setStack([]);setNotice('');setPlace(null);setTarget(null);setPeriod(allDates);
       if(!id && !placeKey)return;
       const p=id?publicById.get(id):null;
       const dest=all.places.find(v=>v.id===placeKey);
-      if((id && !p)||(placeKey && !dest)||(p && dest && p.placeId!==dest.id)){setNotice('此位置没有可公开浏览的记录。');return;}
+      if((visitKey && !all.visits.some(v=>v.id===visitKey && v.placeId===placeKey))||(id && !p)||(placeKey && !dest)||(p && dest && p.placeId!==dest.id)){setNotice('此位置没有可公开浏览的记录。');return;}
       if(p){setPlace(p.placeId);setTarget({id:p.id,position:p.position});}
-      else if(dest){setPlace(dest.id);if(dest.position)setTarget({id:dest.id,position:dest.position});}
+      else if(dest){setPlace(dest.id);setLinkedVisit(visitKey);if(dest.position)setTarget({id:dest.id,position:dest.position});}
     }
     follow();window.addEventListener('hashchange',follow);window.addEventListener('popstate',follow);
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('popstate',follow);};
   },[all,publicById]);
+  useEffect(()=>{
+    if(linkedVisit && placeId)document.getElementById('visit-'+linkedVisit)?.scrollIntoView({block:'nearest'});
+  },[linkedVisit,placeId]);
   function thumbnails(photos:MapPhoto[]) {
     return <div className="atlas-thumbs">{photos.map((p,i)=><button key={p.id} aria-label={'打开 '+p.title} onClick={()=>setDialog({photos,index:i})}>
       <img src={p.thumb} alt={p.alt} loading="lazy"/></button>)}</div>;
@@ -96,7 +101,7 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
         {place && history ? <>
           <button className="atlas-back" onClick={()=>{setPlace(null);setStack([]);}}><ArrowLeft size={16}/>最近新增</button>
           <h2>{place.name}</h2><p className="atlas-count">{history.entries.length} 次到访 · {history.photos.length} 张照片</p>
-          <ol className="atlas-timeline">{history.entries.map(({visit,number,photos})=><li key={visit.id}>
+          <ol className="atlas-timeline">{history.entries.map(({visit,number,photos})=><li id={'visit-'+visit.id} key={visit.id} aria-current={visit.id===linkedVisit?'location':undefined}>
             <div><time>{visit.visitedOn}</time><small>第 {number} 次到访</small></div>
             <div>{visit.note && <p>{visit.note}</p>}{photos.length?thumbnails(photos):<small>此次没有照片</small>}</div>
           </li>)}</ol>
