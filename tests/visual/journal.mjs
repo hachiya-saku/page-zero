@@ -54,7 +54,13 @@ try{
     await page.getByRole('button',{name:'下一页'}).click();await expect(page.locator('.post-row:visible')).toHaveCount(1);
     await page.goBack();await expect(page.locator('.post-row:visible')).toHaveCount(8);
     if(device==='mobile')await page.getByText('检索与归档',{exact:true}).click();
-    await page.getByRole('searchbox').fill('水位标尺');await page.getByLabel('标签',{exact:true}).selectOption('海岸');await expect(page.locator('.post-row:visible')).toHaveCount(1);
+    await page.getByRole('searchbox').fill('水位标尺');await page.getByRole('button',{name:'#海岸',exact:true}).click();await expect(page.locator('.post-row:visible')).toHaveCount(1);
+    await expect(page.getByRole('button',{name:'#海岸'})).toHaveAttribute('aria-pressed','true');
+    await page.locator('.month-index summary').click();await page.locator('[data-facet="month"][value="2026-12"]').click();
+    await page.locator('[data-facet="category"][value="游记"]').click();
+    await page.reload();await expect(page.locator('.post-row:visible')).toHaveCount(1);
+    if(device==='mobile')await page.getByText('检索与归档',{exact:true}).click();
+    await expect(page.locator('[data-facet="category"][value="游记"]')).toHaveAttribute('aria-pressed','true');
     await page.getByRole('searchbox').fill('不存在');await expect(page.getByText('没有符合条件的文章。')).toBeVisible();
     await page.getByRole('button',{name:'清除条件'}).click();await expect(page.locator('.post-row:visible')).toHaveCount(8);
     await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(evidence,device+'-list.jpg'),quality:85});

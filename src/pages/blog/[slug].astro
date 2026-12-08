@@ -14,18 +14,19 @@ import type {GalleryPhoto} from '../../lib/photo/gallery';
 type ArticlePart={html?:string;media?:{width:string;align:string;photos?:GalleryPhoto[];src?:string;alt?:string;showTitle:boolean;showQuote:boolean;showExif:boolean}};
 const {p,newer,older}=Astro.props;
 ---
-<PaperLayout chapter={chapters[1]} title={p.title}>
+<PaperLayout chapter={chapters[1]} title={p.title} description={p.summary ?? undefined} showSectionHeading={false}>
 <progress id="reading-progress" aria-label="阅读进度" max="1" value="0"></progress>
+<div class="reading-shell"><a class="return-blog" href="/blog/">← 返回博客</a>
 <div class="reading-grid"><article class="reading">
-<a class="return-blog" href="/blog/">← 返回博客</a><header><div class="post-meta"><time>{p.publishedAt.slice(0,10)}</time>{p.category && <span>{p.category}</span>}<span>约 {p.minutes} 分钟</span></div>
+<header><div class="post-meta"><time datetime={p.publishedAt}>{p.publishedAt.slice(0,10)}</time>{p.category && <a href={'/blog/?category='+encodeURIComponent(p.category)}>{p.category}</a>}<span>约 {p.minutes} 分钟</span></div>
 <h1>{p.title}</h1>{p.summary && <p>{p.summary}</p>}</header>
 {p.cover && <img class="reading-cover" src={p.cover.medium} width={p.cover.width} height={p.cover.height} alt={p.cover.alt}/>}
 <div class="prose">{p.parts.map((part:ArticlePart)=>part.media?<div class={'media-block align-'+part.media.align} style={{width:part.media.width}}>
 {part.media.photos?<ArticlePhotos client:visible photos={part.media.photos} showTitle={part.media.showTitle} showQuote={part.media.showQuote} showExif={part.media.showExif}/>:<img src={part.media.src} alt={part.media.alt} loading="lazy"/>}</div>:<Fragment set:html={part.html}/>)}</div>
 {p.tags.length>0 && <nav class="post-tags" aria-label="文章标签">{p.tags.map((t:string)=><a href={'/blog/?tag='+encodeURIComponent(t)}>#{t}</a>)}</nav>}
 {p.related.length>0 && <section><h2>关联记录</h2>{p.related.map((r:{title:string;href:string|null})=><p>{r.href?<a href={r.href}>{r.title}</a>:r.title}</p>)}</section>}
-<nav class="adjacent" aria-label="相邻文章">{newer && <a href={newer.href}>上一篇 · {newer.title}</a>}{older && <a href={older.href}>下一篇 · {older.title}</a>}</nav>
-</article>{p.headings.length>0 && <aside class="reading-toc"><details open><summary>文章目录</summary><nav>{p.headings.map((h:{id:string;text:string;level:number})=><a href={'#'+h.id} style={{paddingInlineStart:(Math.max(0,h.level-2)*.7)+'rem'}}>{h.text}</a>)}</nav></details></aside>}</div>
+<nav class="adjacent" aria-label="相邻文章">{newer && <a href={newer.href}><small>← 上一篇</small>{newer.title}</a>}{older && <a href={older.href}><small>下一篇 →</small>{older.title}</a>}</nav>
+</article>{p.headings.length>0 && <aside class="reading-toc"><details open><summary>文章目录</summary><nav aria-label="本篇章节">{p.headings.map((h:{id:string;text:string;level:number})=><a href={'#'+h.id} style={{'--depth':Math.max(0,h.level-2)}}>{h.text}</a>)}</nav></details></aside>}</div></div>
 <dialog class="external-preview"><button aria-label="关闭图片预览" autofocus>关闭</button><img alt=""/></dialog>
 </PaperLayout>
 <script src="../../lib/blog/reader.ts"></script>

@@ -6,8 +6,8 @@ import Footer from '../components/site/Footer.astro';
 import SectionHeading from '../components/site/SectionHeading.astro';
 import type { Chapter } from '../lib/chapters';
 import '../styles/site.css';
-interface Props { chapter: Chapter; title?: string; description?:string }
-const { chapter, title = chapter.title, description } = Astro.props;
+interface Props { chapter: Chapter; title?: string; description?:string; showSectionHeading?: boolean }
+const { chapter, title = chapter.title, description, showSectionHeading = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,5 +15,5 @@ const { chapter, title = chapter.title, description } = Astro.props;
 <title>{title} · 第零页</title>
 <ThemeInit/></head>
 <body class="paper" data-chapter={chapter.en.toLowerCase()}><Header />
-<main id="main" tabindex="-1"><div class="section-top"><SectionHeading chapter={chapter} /></div><slot /></main>
+<main id="main" tabindex="-1">{showSectionHeading && <div class="section-top"><SectionHeading chapter={chapter} /></div>}<slot /></main>
 <Footer /></body></html>

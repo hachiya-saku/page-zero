@@ -1,66 +1,59 @@
 ---
 import PaperLayout from '../../layouts/PaperLayout.astro';
 import {chapters} from '../../lib/chapters';
-import {journal,imageBase,siteOrigin} from '../../lib/blog/journal.mjs';
+import {journal, imageBase, siteOrigin} from '../../lib/blog/journal.mjs';
+import {ArrowRight, Search} from 'lucide-react';
 import '../../styles/blog.css';
-const posts=await journal(imageBase());
-function options(values:string[]){
-  const counts=new Map<string,number>();
-  for(const v of values)if(v)counts.set(v,(counts.get(v)??0)+1);
-  return [...counts].sort(([a],[b])=>a.localeCompare(b,'zh-CN'));
+
+const posts = await journal(imageBase());
+function counts(values: string[]) {
+  const items = new Map<string, number>();
+  for (const value of values) if (value) items.set(value, (items.get(value) ?? 0) + 1);
+  return [...items].sort(([a], [b]) => a.localeCompare(b, 'zh-CN'));
 }
-const facets=[
-  {key:'category',label:'分类',items:options(posts.map(p=>p.category))},
-  {key:'tag',label:'标签',items:options(posts.flatMap(p=>p.tags))},
-  {key:'month',label:'年月归档',items:options(posts.map(p=>p.publishedAt.slice(0,7))).reverse()}
-];
+const categories = counts(posts.map(p => p.category));
+const tags = counts(posts.flatMap(p => p.tags));
+const months = counts(posts.map(p => p.publishedAt.slice(0, 7))).reverse();
 ---
 <PaperLayout chapter={chapters[1]}>
-{posts.length?<div class="journal-grid">
-  <section id="posts" aria-label="文章列表">
-    {[true,false].map(pin=><section class="post-group"><h2>{pin?'置顶文章':'最新文章'}</h2>
-      {posts.filter(p=>p.pinned===pin).map(p=><article class="post-row" data-text={[p.title,p.summary,p.text].join(' ').toLowerCase()} data-category={p.category} data-month={p.publishedAt.slice(0,7)} data-tags={JSON.stringify(p.tags)}>
-        <div class="post-meta"><time>{p.publishedAt.slice(0,10)}</time>{p.category && <span>{p.category}</span>}</div>
-        <h3><a href={'/blog/'+p.slug+'/'}>{p.title}</a></h3>{p.summary && <p>{p.summary}</p>}
-      </article>)}</section>)}
-    <p hidden id="no-posts">没有符合条件的文章。</p>
-    <nav class="post-pages" hidden aria-label="文章分页"><button type="button" id="prev-page">上一页</button><output></output><button type="button" id="next-page">下一页</button></nav>
-  </section>
-  <aside class="journal-tools"><details open><summary>检索与归档</summary><form class="post-search" role="search">
-    <label>搜索文章<input name="q" type="search" placeholder="标题、摘要或正文"/></label>
-    {facets.map(f=><label>{f.label}<select name={f.key} aria-label={f.label}><option value="">全部</option>{f.items.map(([v,n])=><option value={v}>{v}（{n}）</option>)}</select></label>)}
-    <button type="reset">清除条件</button>
-  </form></details>{siteOrigin() && <a href="/rss.xml">RSS 订阅</a>}</aside></div>:<p class="pending">暂无公开文章。</p>}
+  {posts.length ? <div class="journal-grid">
+    <section id="posts" aria-label="文章列表">
+      {[true, false].map(pinned => {
+        const group = posts.filter(p => p.pinned === pinned);
+        return group.length > 0 && <section class="post-group">
+          <h2 class="group-heading">{pinned ? '置顶文章' : '最新文章'}</h2>
+          {group.map(p => <article class:list={['post-row', {featured:pinned, illustrated:p.cover}]}
+            data-text={[p.title, p.summary, p.text].join(' ').toLowerCase()}
+            data-category={p.category} data-month={p.publishedAt.slice(0,7)} data-tags={JSON.stringify(p.tags)}>
+            {p.cover && <img class="post-cover" src={p.cover.medium} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading={pinned ? 'eager' : 'lazy'}/>}
+            <div class="post-copy">
+              <div class="post-meta"><time datetime={p.publishedAt}>{p.publishedAt.slice(0,10)}</time>{p.category && <span>{p.category}</span>}</div>
+              <h3><a href={'/blog/'+p.slug+'/'}>{p.title}</a></h3>
+              {p.summary && <p>{p.summary}</p>}
+              <span class="read-entry" aria-hidden="true">阅读全文 <ArrowRight size={17}/></span>
+            </div>
+          </article>)}
+        </section>;
+      })}
+      <p hidden id="no-posts">没有符合条件的文章。</p>
+      <nav class="post-pages" hidden aria-label="文章分页"><button type="button" id="prev-page">上一页</button><output></output><button type="button" id="next-page">下一页</button></nav>
+    </section>
+    <aside class="journal-tools" hidden><details open><summary>检索与归档</summary>
+      <form class="post-search" role="search">
+        <label class="search-field"><Search size={17}/><input name="q" aria-label="搜索文章" type="search" placeholder="搜索文章"/></label>
+        {categories.length > 0 && <fieldset class="category-index"><legend>分类</legend>
+          {categories.map(([name,n]) => <button type="button" data-facet="category" value={name} aria-pressed="false">{name}<small>{n}</small></button>)}
+        </fieldset>}
+        {tags.length > 0 && <fieldset class="tag-index"><legend>标签</legend>
+          {tags.map(([name]) => <button type="button" data-facet="tag" value={name} aria-pressed="false">#{name}</button>)}
+        </fieldset>}
+        <details class="month-index"><summary>年月归档</summary>
+          {months.map(([month,n]) => <button type="button" data-facet="month" value={month} aria-pressed="false">{month}<small>{n}</small></button>)}
+        </details>
+        <div class="filter-status"><output aria-live="polite"></output><button type="reset">清除条件</button></div>
+      </form>
+    </details></aside>
+  </div> : <p class="pending">暂无公开文章。</p>}
+  {siteOrigin() && posts.length > 0 && <a class="rss-link" href="/rss.xml">RSS 订阅</a>}
 </PaperLayout>
-<script>
-const form=document.querySelector<HTMLFormElement>('.post-search');
-if(form){
-  const rows=[...document.querySelectorAll<HTMLElement>('.post-row')],pages=document.querySelector<HTMLElement>('.post-pages')!;
-  const prev=document.querySelector<HTMLButtonElement>('#prev-page')!,next=document.querySelector<HTMLButtonElement>('#next-page')!;
-  const filters=[...form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')];
-  let page=1;
-  function draw(){
-    const [q,category,tag,month]=filters.map(f=>f.value.trim());
-    const matches=rows.filter(r=>(r.dataset.text??'').includes(q.toLowerCase())&&(!category||r.dataset.category===category)&&(!tag||JSON.parse(r.dataset.tags!).includes(tag))&&(!month||r.dataset.month===month));
-    const count=Math.max(1,Math.ceil(matches.length/8));page=Math.min(page,count);
-    const shown=new Set(matches.slice((page-1)*8,page*8));rows.forEach(r=>r.hidden=!shown.has(r));
-    document.querySelectorAll<HTMLElement>('.post-group').forEach(g=>g.hidden=!g.querySelector('.post-row:not([hidden])'));
-    document.querySelector<HTMLElement>('#no-posts')!.hidden=matches.length>0;
-    pages.hidden=count===1;pages.querySelector('output')!.textContent=page+' / '+count;prev.disabled=page===1;next.disabled=page===count;
-  }
-  function read(){const params=new URLSearchParams(location.search);filters.forEach(f=>f.value=params.get(f.name)??'');
-    const n=Number(params.get('page'));page=Number.isSafeInteger(n)&&n>0?n:1;draw();}
-  function update(push:boolean){
-    draw();const url=new URL(location.href);
-    filters.forEach(f=>f.value?url.searchParams.set(f.name,f.value):url.searchParams.delete(f.name));
-    if(page>1)url.searchParams.set('page',String(page));else url.searchParams.delete('page');
-    if(url.href!==location.href)history[push?'pushState':'replaceState'](null,'',url);
-  }
-  form.oninput=e=>{page=1;update(e.target instanceof HTMLSelectElement);};
-  form.onsubmit=e=>{e.preventDefault();page=1;update(true);};
-  form.onreset=()=>{setTimeout(()=>{page=1;update(true);},0);};
-  prev.onclick=()=>{page--;update(true);};next.onclick=()=>{page++;update(true);};
-  document.querySelector<HTMLDetailsElement>('.journal-tools details')!.open=!matchMedia('(max-width:48rem)').matches;
-  read();window.addEventListener('popstate',read);window.addEventListener('pageshow',read);
-}
-</script>
+<script src="../../lib/blog/index.ts"></script>
