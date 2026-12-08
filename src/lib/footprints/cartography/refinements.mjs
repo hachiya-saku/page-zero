@@ -27,6 +27,11 @@ const sized=(low,a,high,b)=>['interpolate',['linear'],['zoom'],low,a,high,b];
 export function refineLayers(style,key,dark){
   const proof=refinements[key],p=proof.colors;
   style.name=proof.name;
+  if(key==='C1'){
+    const peak=style.layers.find(layer=>layer.id==='mountain-names');
+    const name=['get','name'];
+    peak.layout['text-field']=['step',['zoom'],name,10,['case',['has','ele'],['concat',name,'\n',['to-string',['get','ele']],' m'],name]];
+  }
   if(dark)return style;
   for(const layer of style.layers){
     const {id,paint}=layer;

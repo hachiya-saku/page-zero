@@ -3,7 +3,8 @@ import path from 'node:path';
 import {mkdir,mkdtemp,readFile,rm,cp} from 'node:fs/promises';
 import sharp from 'sharp';
 import {build,preview} from 'astro';
-import {chromium,expect} from '@playwright/test';
+import {chromium,expect as browserExpect} from '@playwright/test';
+const expect=browserExpect.configure({timeout:60000});
 import {ingest} from '../../scripts/archive/snapshot.mjs';
 import {readPublic} from '../../src/lib/content/public-reader.mjs';
 

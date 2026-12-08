@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
-import {ArrowLeft,MapPin,X} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,MapPin,X} from 'lucide-react';
+import {AtlasLegend} from './AtlasLegend';
 import PhotoDialog from '../photo/PhotoDialog';
 import AtlasMap from './AtlasMap';
 import {recentItems,timeline,type Atlas,type Position,type MapPhoto} from '../../lib/footprints/model';
@@ -28,6 +29,17 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
   const place=data.places.find(p=>p.id===placeId);
   const history=useMemo(()=>placeId?timeline(data,placeId):null,[data,placeId]);
   const panel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=panel.current?.querySelector<HTMLElement>('.record-scroll');
+    if(!el)return;
+    let timer:number;
+    const onScroll=()=>{
+      el.dataset.scrolling='';
+      clearTimeout(timer);timer=window.setTimeout(()=>delete el.dataset.scrolling,450);
+    };
+    el.addEventListener('scroll',onScroll,{passive:true});
+    return ()=>{clearTimeout(timer);el.removeEventListener('scroll',onScroll);};
+  },[place?.id,hasRecords]);
   useEffect(()=>{
     const viewport=window.visualViewport;
     const resize=()=>panel.current?.style.setProperty('--visual-height',Math.round((viewport?.height??innerHeight)*.82)+'px');
@@ -87,34 +99,34 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
     {notice && <p role="status">{notice}</p>}
     <AtlasControls all={all} view={data} period={period} onPeriod={changePeriod} onPlace={choosePlace}/>
     <div ref={panel} className={'atlas'+(place?' has-place':'')} style={{'--drawer':(hasRecords?drawer:0)+'%'} as CSSProperties}>
-      <div className="atlas-stage"><AtlasMap data={mapped} initialData={all} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
+      <div className="atlas-stage"><AtlasMap data={mapped} filteredData={data} initialData={all} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
         onLeaves={ids=>setStack(ids.map(id=>photoById.get(id)!))} onError={()=>setFailed(true)}/>
-        <fieldset className="atlas-legend"><legend>凡例</legend>
-          <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/><i className="key-dot" aria-hidden="true"/>地点圆点</label>
-          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/>{data.photos[0]?<img className="key-photo" alt="" src={data.photos[0].thumb}/>:<i className="key-pin" aria-hidden="true"/>}照片气泡</label>
-          <small><i className="key-cluster" aria-hidden="true">3</i>照片聚合 · 张数</small></fieldset>
+        <AtlasLegend layers={layers} thumb={data.photos[0]?.thumb} onToggle={toggleLayer}/>
         {failed && <p className="atlas-error" role="status">{hasRecords?'地图暂不可用，可从记录列表浏览。':'地图暂不可用。'}</p>}
         {stack.length>0 && <section className="atlas-stack" aria-label="聚合照片"><header><strong>此处照片 · {stack.length}</strong>
           <button aria-label="收起照片列表" title="收起照片列表" onClick={()=>setStack([])}><X size={17}/></button></header>{thumbnails(stack)}</section>}
       </div>
       <aside className="atlas-side" aria-label="足迹记录">{hasRecords && <><DrawerHandle height={drawer} onHeight={setDrawer}/><div className="drawer-body">
         {place && history ? <>
-          <button className="atlas-back" onClick={()=>{setPlace(null);setStack([]);}}><ArrowLeft size={16}/>最近新增</button>
-          <h2>{place.name}</h2><p className="atlas-count">{history.entries.length} 次到访 · {history.photos.length} 张照片</p>
+          <header className="atlas-side-heading"><button className="atlas-back" onClick={()=>{setPlace(null);setStack([]);}}><ArrowLeft size={16}/>最近新增</button>
+          <h2>{place.name}</h2><p className="atlas-count">{history.entries.length} 次到访 · {history.photos.length} 张照片</p></header>
+          <div key={place.id} className="record-scroll" role="region" aria-label="到访时间轴" tabIndex={0}>
           <ol className="atlas-timeline">{history.entries.map(({visit,number,photos})=><li id={'visit-'+visit.id} key={visit.id} aria-current={visit.id===linkedVisit?'location':undefined}>
             <div><time>{visit.visitedOn}</time><small>第 {number} 次到访</small></div>
             <div>{visit.note && <p>{visit.note}</p>}{photos.length?thumbnails(photos):<small>此次没有照片</small>}</div>
           </li>)}</ol>
           {history.photos.some(p=>!history.entries.some(e=>e.visit.id===p.visitId)) && <><h3>其他地点照片</h3>{thumbnails(history.photos.filter(p=>!history.entries.some(e=>e.visit.id===p.visitId)))}</>}
-        </> : <><h2>最近新增</h2><ol className="atlas-recent">{recent.slice(0,limit).map(r=><li key={r.id}><button onClick={()=>{
+          </div>
+        </> : <><header className="atlas-side-heading"><small lang="en">RECENT MEMORIES</small><h2>最近新增</h2><p className="atlas-count">{recent.length} 条记录</p></header>
+          <div className="record-scroll" role="region" aria-label="最近新增记录" tabIndex={0}><ol className="atlas-recent">{recent.slice(0,limit).map(r=><li key={r.id}><button onClick={()=>{
           setStack([]);setPlace(data.places.some(p=>p.id===r.placeId)?r.placeId:null);setTarget({id:r.id,position:r.position});
         }}>{r.thumb?<img src={r.thumb} alt="" loading="lazy"/>:<MapPin size={20}/>}
-          <span><strong>{r.title}</strong>{r.type==='照片' && photoById.get(r.id)?.place && <small>{photoById.get(r.id)?.place}</small>}<small>{r.type} · {r.createdAt.slice(0,10)}</small></span></button></li>)}</ol>
+          <span><strong>{r.title}</strong>{r.type==='照片' && photoById.get(r.id)?.place && <small>{photoById.get(r.id)?.place}</small>}<small>{r.type} · <time dateTime={r.createdAt}>{r.createdAt.slice(0,10)}</time></small></span><ArrowUpRight size={14} aria-hidden="true"/></button></li>)}</ol>
           {recent.length>limit && <button className="atlas-more" onClick={()=>setLimit(n=>n+40)}>显示更多记录</button>}
           {!recent.length && <p>暂无可定位记录。</p>}
           {failed && data.photos.length>0 && <><h3>公开照片</h3>{thumbnails(data.photos)}</>}
           {data.places.some(p=>failed||!p.position) && <><h3>到访地点</h3>{data.places.filter(p=>failed||!p.position).map(p=><button className="atlas-back" key={p.id} onClick={()=>choosePlace(p.id)}>{p.name}</button>)}</>}
-        </>}
+          </div></>}
       </div></>}</aside>
     </div>
     {dialog && <PhotoDialog photos={dialog.photos} initial={dialog.index} onClose={()=>setDialog(null)}

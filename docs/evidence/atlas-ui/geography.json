@@ -1,0 +1,179 @@
+{
+  "tiles": [
+    "6/56/25",
+    "8/227/101",
+    "8/226/101",
+    "8/226/100",
+    "10/908/405",
+    "10/906/406",
+    "10/906/404",
+    "10/906/403",
+    "10/907/404",
+    "12/3633/1621",
+    "12/3624/1624",
+    "12/3626/1617",
+    "12/3626/1615",
+    "12/3629/1619"
+  ],
+  "fields": [
+    "mountain_peak:peak",
+    "mountain_peak:saddle",
+    "mountain_peak:volcano",
+    "place:city",
+    "place:country",
+    "place:island",
+    "place:province",
+    "place:town",
+    "place:village",
+    "transportation:aerialway",
+    "transportation:ferry",
+    "transportation:minor",
+    "transportation:motorway",
+    "transportation:motorway_construction",
+    "transportation:path",
+    "transportation:primary",
+    "transportation:primary_construction",
+    "transportation:rail",
+    "transportation:secondary",
+    "transportation:secondary_construction",
+    "transportation:tertiary",
+    "transportation:track",
+    "transportation:trunk",
+    "transportation:trunk_construction",
+    "transportation_name:aerialway",
+    "transportation_name:ferry",
+    "transportation_name:minor",
+    "transportation_name:motorway",
+    "transportation_name:motorway_construction",
+    "transportation_name:primary",
+    "transportation_name:secondary",
+    "transportation_name:tertiary",
+    "transportation_name:trunk",
+    "transportation_name:trunk_construction",
+    "water_name:bay",
+    "water_name:lake",
+    "water_name:sea",
+    "water_name:strait"
+  ],
+  "samples": [
+    {
+      "layer": "place",
+      "tile": "6/56/25",
+      "name": "山梨県",
+      "class": "province",
+      "elevation": null
+    },
+    {
+      "layer": "place",
+      "tile": "6/56/25",
+      "name": "静岡県",
+      "class": "province",
+      "elevation": null
+    },
+    {
+      "layer": "place",
+      "tile": "6/56/25",
+      "name": "神奈川県",
+      "class": "province",
+      "elevation": null
+    },
+    {
+      "layer": "mountain_peak",
+      "tile": "8/227/101",
+      "name": "富士山",
+      "class": "peak",
+      "elevation": 183
+    },
+    {
+      "layer": "mountain_peak",
+      "tile": "8/226/101",
+      "name": "富士山",
+      "class": "volcano",
+      "elevation": 3776
+    },
+    {
+      "layer": "mountain_peak",
+      "tile": "8/226/101",
+      "name": "真富士山",
+      "class": "peak",
+      "elevation": 1343
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "8/226/101",
+      "name": "伊豆縦貫自動車道;東駿河湾環状道路",
+      "class": "motorway",
+      "elevation": null
+    },
+    {
+      "layer": "water_name",
+      "tile": "10/908/405",
+      "name": "相模湾",
+      "class": "bay",
+      "elevation": null
+    },
+    {
+      "layer": "water_name",
+      "tile": "10/908/405",
+      "name": "駿河湾",
+      "class": "bay",
+      "elevation": null
+    },
+    {
+      "layer": "place",
+      "tile": "10/908/405",
+      "name": "御殿場市",
+      "class": "city",
+      "elevation": null
+    },
+    {
+      "layer": "water_name",
+      "tile": "10/906/404",
+      "name": "河口湖",
+      "class": "lake",
+      "elevation": null
+    },
+    {
+      "layer": "place",
+      "tile": "10/906/404",
+      "name": "富士河口湖町",
+      "class": "town",
+      "elevation": null
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "10/906/403",
+      "name": "河口湖ＩＣ",
+      "class": "motorway",
+      "elevation": null
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "12/3626/1617",
+      "name": "富士山スカイライン",
+      "class": "secondary",
+      "elevation": null
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "12/3626/1615",
+      "name": "富士河口湖富士線",
+      "class": "secondary",
+      "elevation": null
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "12/3626/1615",
+      "name": "河口湖上九一色線",
+      "class": "primary",
+      "elevation": null
+    },
+    {
+      "layer": "transportation_name",
+      "tile": "12/3626/1615",
+      "name": "富士河口湖芦川線",
+      "class": "secondary",
+      "elevation": null
+    }
+  ]
+}

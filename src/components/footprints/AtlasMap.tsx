@@ -1,16 +1,17 @@
 import {useEffect,useRef,useState} from 'react';
-import {Map as LibreMap,Marker,NavigationControl,ScaleControl,LngLatBounds,type GeoJSONSource,type StyleSpecification} from 'maplibre-gl';
+import {Map as LibreMap,Marker,NavigationControl,type GeoJSONSource,type StyleSpecification} from 'maplibre-gl';
+import {fitRecords,MapFurniture} from './MapFurniture';
 import {editions,scenes,paperStyle} from '../../lib/footprints/cartography/styles.mjs';
 import {refinements} from '../../lib/footprints/cartography/refinements.mjs';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {Atlas,Position} from '../../lib/footprints/model';
 
-type Props={data:Atlas; initialData:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
+type Props={data:Atlas; filteredData:Atlas; initialData:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
 const maxZoom=16;
 type Edition=keyof typeof editions;
 type Scene=keyof typeof scenes;
 const initialParams=()=>new URLSearchParams(typeof window==='undefined'?'':window.location.search);
-const initialEdition=()=>{const id=initialParams().get('atlas');return id && Object.hasOwn(editions,id)?id as Edition:null;};
+const initialEdition=()=>{const id=initialParams().get('atlas');return import.meta.env.PUBLIC_ATLAS_PROOFS==='1' && id && Object.hasOwn(editions,id)?id as Edition:null;};
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark';
 export default function AtlasMap(props:Props) {
   const host=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),latest=useRef(props);
@@ -18,7 +19,7 @@ export default function AtlasMap(props:Props) {
   const [ready,setReady]=useState(false);
   const [edition,setEdition]=useState(initialEdition);
   const [scene,setScene]=useState<Scene>(()=>{const id=initialParams().get('view');return id && Object.hasOwn(scenes,id)?id as Scene:'region';});
-  const editionRef=useRef(edition);
+  const editionRef=useRef<Edition|null>(edition??'C1');
   const [degraded,setDegraded]=useState('');
   const restyle=useRef<()=>void>(()=>{});
   function selectEdition(next:Edition) {
@@ -37,12 +38,9 @@ export default function AtlasMap(props:Props) {
     } catch {latest.current.onError();return;}
     mapRef.current=map;
     let alive=true;
-    const extent=new LngLatBounds();
-    for(const p of [...props.initialData.photos,...props.initialData.places]) if(p.position)extent.extend(p.position);
-    if(editionRef.current)selectScene(scene);
-    else if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
+    if(edition)selectScene(scene);
+    else fitRecords(map,props.initialData,true);
     map.addControl(new NavigationControl({showCompass:false}),'top-right');
-    map.addControl(new ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
     const report=(event:{sourceId?:string;error:Error})=>{
       if(!alive)return;
       if(editionRef.current && (event.sourceId==='elevation'||event.error.message.includes('terrarium'))){
@@ -161,7 +159,9 @@ export default function AtlasMap(props:Props) {
     map.easeTo({center:target.position,zoom:Math.max(map.getZoom(),9),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
     return ()=>{marker.remove();};
   },[props.target]);
-  return <><div ref={host} className="atlas-map" data-refined={edition!==null && Object.hasOwn(refinements,edition)} aria-label="足迹地图"/>
+  return <><div ref={host} className="atlas-map" data-refined={Object.hasOwn(refinements,edition??'C1')} aria-label="足迹地图"/>
+    {mapRef.current && <MapFurniture map={mapRef.current} records={props.filteredData}/>}
+    {!edition && degraded && <small role="status" className="atlas-source-status">{degraded}</small>}
     {edition && <div className="atlas-editions"><select aria-label="候选地图" value={edition} onChange={e=>selectEdition(e.target.value as Edition)}>
       {Object.entries(editions).map(([id,name])=><option key={id} value={id}>{id} · {name}</option>)}</select>
       <select aria-label="地图视角" value={scene} onChange={e=>selectScene(e.target.value as Scene)}>

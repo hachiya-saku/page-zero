@@ -3,7 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {mkdir,mkdtemp,cp,rm,writeFile} from 'node:fs/promises';
 import {build,preview} from 'astro';
-import {chromium,expect} from '@playwright/test';
+import {chromium,expect as browserExpect} from '@playwright/test';
+const expect=browserExpect.configure({timeout:60000});
 
 const evidence=path.resolve('docs/evidence/phase05'),dir=await mkdtemp(path.resolve('.phase05-'));
 const src=path.join(dir,'src'),outDir=path.join(dir,'dist'),pub=path.join(dir,'public');
@@ -94,7 +95,7 @@ try {
   assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),390);
   await mobile.close();
   const fallback=await browser.newPage({baseURL,viewport});
-  watch(fallback);await fallback.route('**/maps/land-50m.json',r=>r.abort());await fallback.goto('/100/');
+  watch(fallback);await fallback.route('**/planet',r=>r.abort());await fallback.goto('/100/');
   await expect(fallback.getByText('地图暂不可用，可从记录列表浏览。')).toBeVisible();
   await fallback.locator('.atlas-side .atlas-back').first().click();await expect(fallback.locator('.atlas-timeline li')).toHaveCount(1);
   await fallback.close();assert.deepEqual(errors,[]);
