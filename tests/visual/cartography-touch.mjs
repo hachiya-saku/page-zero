@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {chromium,expect} from '@playwright/test';
+const [baseURL,output]=process.argv.slice(2);
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+try{
+  const page=await browser.newPage({baseURL,viewport:{width:390,height:844},colorScheme:'dark',hasTouch:true,reducedMotion:'reduce'});
+  await page.goto('/footprints/?atlas=C');
+  const map=page.locator('.atlas-map');
+  await expect(map).toHaveAttribute('data-photos','24',{timeout:60000});
+  await expect(map).toHaveAttribute('data-theme','dark');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.screenshot({path:path.join(output,'C-390-dark.jpg'),quality:85});
+  await page.getByLabel('日期范围').selectOption('year');
+  await page.getByLabel('年份').selectOption('2025');
+  await page.getByRole('searchbox').fill('箱根');
+  await page.locator('.place-results button').first().tap();
+  await expect(page.locator('.atlas-timeline li')).toHaveCount(1);
+  const center=await map.getAttribute('data-center');
+  await page.getByLabel('候选地图').selectOption('B');
+  await page.getByRole('button',{name:'深色主题',pressed:true}).tap();
+  await expect(map).toHaveAttribute('data-theme','light');
+  await expect(page.locator('.atlas-timeline li')).toHaveCount(1);
+  await expect(page.getByLabel('年份')).toHaveValue('2025');
+  await page.getByRole('button',{name:'重置日期'}).tap();
+  await expect(map).toHaveAttribute('data-photos','24',{timeout:60000});
+  await expect(page.locator('.atlas-side h2')).toContainText('箱根');
+  await page.getByLabel('照片气泡').uncheck();await expect(map.locator('.atlas-pin')).toHaveCount(0);
+  await page.getByLabel('照片气泡').check();await expect.poll(()=>map.locator('.atlas-pin').count(),{timeout:60000}).toBeGreaterThan(0);
+  await page.screenshot({path:path.join(output,'B-390-selected.jpg'),quality:85});
+  console.log('PASS mobile themes, filters, timeline and regenerated photo layer',center);
+}finally{await browser.close();}

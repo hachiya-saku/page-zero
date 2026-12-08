@@ -6,12 +6,18 @@ import {readPublic} from '../../src/lib/content/public-reader.mjs';
 
 const titles=['洞窟天光','山脊之间','溪上的石桥','雨后虹光','高地小径','谷地公路','跨谷高架桥','山坡的纹理','山谷尽头','丘陵的曲线','林线以上','峡湾暮色','山间列车','雪后湖岸','风蚀地貌','山坡礼拜堂','沿林间小路','岩洞深处','湖面日出','晨光中的田野'];
 const articles=['沿着等高线阅读一张照片','雨后，光线留下了什么','同一座桥的两种距离','山脊上的留白','窗外的慢速快门','把一段路写成手记','一张照片的边缘','暮色与水面之间','相机旁边的笔记本'];
-export async function auditLibrary(root,cache) {
+export async function auditLibrary(root,cache,japan=false) {
   const sources=JSON.parse(await readFile('tests/fixtures/visual-audit/photos.json','utf8'));
   const local=['camera','astronaut','coffee','rocket'];
   const places=['北岸','谷口','山脊','林间'].map((name,i)=>({id:'sample_place_'+i,name:'样点 · '+name,
     countryCode:null,city:null,coordinates:{longitude:135+i*.7,latitude:35+i*.23},publicCoordinates:null,locationVisibility:'exact',status:'published'}));
   const visits=Array.from({length:8},(_,i)=>({id:'sample_visit_'+i,placeId:places[i%4].id,visitedOn:(2024+Math.floor(i/4))+'-10-0'+(i+1),endedOn:null,note:'虚构到访，仅用于检验记录排版。',status:'published'}));
+  if(japan){
+    const sites=[['箱根汤本',139.1035,35.2335],['富士山麓',138.786,35.449],['静冈海岸',138.47,34.99],['东京',139.761,35.68]];
+    for(const [i,[name,longitude,latitude]] of sites.entries()){
+      Object.assign(places[i],{name:'样点 · '+name,countryCode:'JP',coordinates:{longitude,latitude}});
+    }
+  }
   const files=[];
   await mkdir(path.join(root,'reserved-ids'),{recursive:true});
   for(let i=0;i<sources.length+local.length;i++){
@@ -26,6 +32,7 @@ export async function auditLibrary(root,cache) {
       placeId:place.id,visitId:visit.id,location:{source:'manual',locationVisibility:'exact',name:place.name,coordinates:i<12?places[0].coordinates:place.coordinates}}});
   }
   const stamp='2026-01-01T00:00:00Z';
+  if(japan)files.unshift(...files.splice(sources.length));
   const {photos}=await ingest(root,{schemaVersion:1,files,entities:{places,visits}},cache);
   const projects=['光线笔记','步行索引','纸上目录'].map((title,i)=>({id:'sample_project_'+i,slug:'sample-project-'+i,title,status:'published',startedOn:'2025-10-0'+(i+1),
     summary:['摄影观察记录工具的排版样本。','把地点与到访串成可检索的目录。','一份以文字为主的项目档案。'][i],description:'开发预览作品，用于比较有无长文、日志与技术信息的布局。',stage:i?'筹备中':'原型',techStack:i===2?[]:['Astro','TypeScript'],coverPhotoId:null,repositoryUrl:null,demoUrl:null}));

@@ -82,6 +82,26 @@
 .atlas .maplibregl-ctrl-scale { color:var(--ink); background:var(--raised); border-color:var(--muted); font:12px/1.4 var(--sans); }
 .atlas-linked.public-location { display:flex; align-items:center; gap:8px; padding:12px 0; flex-wrap:wrap; }
 .drawer-handle { display:none; }
+.atlas-map button.atlas-pin { --diameter:52px; width:var(--diameter); height:var(--diameter); }
+.atlas-pin img { width:100%; height:100%; outline:0; box-shadow:0 1px 4px #28322555; }
+.atlas-pin::after { left:calc(50% - 7px); border-width:22px 7px 0; border-top-color:var(--marker-edge); }
+.atlas-pin span { bottom:auto; top:-3px; right:-4px; display:grid; place-items:center; min-width:21px; height:21px; background:#f8f5ec; color:#394237; border-color:#d3d0c5; }
+.atlas-pin:focus-visible img,.atlas-pin:hover img { outline:2px solid var(--marker); }
+.key-cluster { display:inline-grid; place-items:center; width:18px; height:18px; margin-right:5px; border-radius:50%; background:var(--marker); color:white; font:12px var(--sans); }
+.key-photo { width:18px; height:18px; border-radius:50%; border:1px solid var(--marker-edge); object-fit:cover; }
+.paper .atlas-legend label { min-height:30px; }
+.atlas-legend label input { order:1; margin-inline-start:auto!important; }
+.atlas-legend label { justify-content:space-between; }
+.atlas-map .atlas-pin[data-count="1"] { --diameter:48px; }
+@media(max-width:48rem) { .atlas-map .atlas-pin[data-count="1"] { --diameter:44px; } }
+.atlas-editions { position:absolute; z-index:2; top:10px; left:50%; transform:translateX(-50%); display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+.atlas-editions select { background:var(--raised); color:var(--ink); border:1px solid var(--rule); padding:6px; font:13px var(--sans); }
+.atlas-editions small { background:var(--raised); padding:4px; }
+@media(max-width:48rem) {
+  .atlas-map button.atlas-pin { --diameter:44px; }
+  .atlas-editions { top:auto; bottom:32px; left:8px; transform:none; justify-content:start; max-width:calc(100% - 68px); }
+  .atlas-legend .key-cluster { display:inline-grid; }
+}
 @media(max-width:48rem) {
   .paper[data-chapter="footprints"] main { padding-top:12px; }
   .paper[data-chapter="footprints"] .section-top { padding-bottom:8px; }

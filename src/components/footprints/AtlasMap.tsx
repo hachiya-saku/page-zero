@@ -1,49 +1,72 @@
 import {useEffect,useRef,useState} from 'react';
-import {Map as LibreMap,Marker,NavigationControl,ScaleControl,LngLatBounds,type GeoJSONSource} from 'maplibre-gl';
+import {Map as LibreMap,Marker,NavigationControl,ScaleControl,LngLatBounds,type GeoJSONSource,type StyleSpecification} from 'maplibre-gl';
+import {editions,scenes,paperStyle} from '../../lib/footprints/cartography/styles.mjs';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {Atlas,Position} from '../../lib/footprints/model';
 
 type Props={data:Atlas; initialData:Atlas; target:{position:Position;id:string}|null; onPlace:(id:string)=>void; onPhoto:(id:string)=>void; onLeaves:(ids:string[])=>void; onError:()=>void};
 const maxZoom=16;
-const palettes={
-  light:{water:'#c9d8d5',land:'#e8e6d9',shore:'#9fae9e'},
-  dark:{water:'#293b3c',land:'#454a42',shore:'#667568'},
-};
+type Edition=keyof typeof editions;
+type Scene=keyof typeof scenes;
+const initialParams=()=>new URLSearchParams(typeof window==='undefined'?'':window.location.search);
+const initialEdition=()=>{const id=initialParams().get('atlas');return id && Object.hasOwn(editions,id)?id as Edition:null;};
+const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark';
 export default function AtlasMap(props:Props) {
   const host=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),latest=useRef(props);
   latest.current=props;
   const [ready,setReady]=useState(false);
+  const [edition,setEdition]=useState(initialEdition);
+  const [scene,setScene]=useState<Scene>(()=>{const id=initialParams().get('view');return id && Object.hasOwn(scenes,id)?id as Scene:'region';});
+  const editionRef=useRef(edition);
+  const [degraded,setDegraded]=useState('');
+  const restyle=useRef<()=>void>(()=>{});
+  function selectEdition(next:Edition) {
+    editionRef.current=next;setEdition(next);setDegraded('');restyle.current();
+  }
+  function selectScene(next:Scene) {
+    setScene(next);const camera=scenes[next];
+    mapRef.current?.jumpTo({center:camera.center as Position,zoom:camera.zoom});
+  }
   useEffect(()=>{
     if(!host.current)return;
     let map:LibreMap;
     try {
-      map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,
-        style:{version:8,transition:{duration:0,delay:0},sources:{land:{type:'geojson',data:'/maps/land-50m.json',attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
-          layers:[{id:'water',type:'background',paint:{'background-color':palettes.light.water}},
-            {id:'land',type:'fill',source:'land',paint:{'fill-color':palettes.light.land,'fill-outline-color':palettes.light.shore}}]}});
+      map=new LibreMap({container:host.current,center:[0,15],zoom:1,maxZoom,renderWorldCopies:false,localIdeographFontFamily:false,
+        style:paperStyle(editionRef.current,isDark()) as StyleSpecification});
     } catch {latest.current.onError();return;}
     mapRef.current=map;
     let alive=true;
     const extent=new LngLatBounds();
     for(const p of [...props.initialData.photos,...props.initialData.places]) if(p.position)extent.extend(p.position);
-    if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
+    if(editionRef.current)selectScene(scene);
+    else if(!extent.isEmpty()) map.fitBounds(extent,{padding:52,maxZoom:7,duration:0});
     map.addControl(new NavigationControl({showCompass:false}),'top-right');
     map.addControl(new ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
-    const report=()=>{if(alive)latest.current.onError();};
+    const report=(event:{sourceId?:string;error:Error})=>{
+      if(!alive)return;
+      if(editionRef.current && (event.sourceId==='elevation'||event.error.message.includes('terrarium'))){
+        if(editionRef.current==='C'){editionRef.current='B';setDegraded('高程暂不可用，显示无晕渲版本。');restyle.current();}
+      } else if(editionRef.current){
+        editionRef.current=null;setDegraded('在线底图暂不可用，显示离线海岸线。');restyle.current();latest.current.onError();
+      } else latest.current.onError();
+    };
     map.on('error',report);
     const theme=()=>{
-      if(!map.getLayer('land'))return;
-      const dark=getComputedStyle(document.documentElement).colorScheme==='dark';
-      const palette=dark?palettes.dark:palettes.light;
-      map.setPaintProperty('water','background-color',palette.water);
-      map.setPaintProperty('land','fill-color',palette.land);
-      map.setPaintProperty('land','fill-outline-color',palette.shore);
+      const dark=isDark();
+      map.setStyle(paperStyle(editionRef.current,dark) as StyleSpecification,{transformStyle:(previous,next)=>{
+        for(const id of ['places','photos']){
+          if(previous?.sources[id])next.sources[id]=previous.sources[id];
+          const layer=previous?.layers.find(l=>l.id===id);if(layer)next.layers.push(layer);
+        }
+        return next;
+      }});
       if(host.current)host.current.dataset.theme=dark?'dark':'light';
     };
+    restyle.current=theme;
     const observer=new MutationObserver(theme),scheme=matchMedia('(prefers-color-scheme: dark)');
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     scheme.addEventListener('change',theme);
-    map.on('load',()=>{theme();setReady(true);});
+    map.on('load',()=>{if(host.current)host.current.dataset.theme=isDark()?'dark':'light';setReady(true);});
     const resize=new ResizeObserver(()=>map.resize());resize.observe(host.current);
     return ()=>{alive=false;resize.disconnect();observer.disconnect();scheme.removeEventListener('change',theme);map.remove();mapRef.current=null;};
   },[props.initialData]);
@@ -121,5 +144,10 @@ export default function AtlasMap(props:Props) {
     map.easeTo({center:target.position,zoom:Math.max(map.getZoom(),9),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
     return ()=>{marker.remove();};
   },[props.target]);
-  return <div ref={host} className="atlas-map" aria-label="足迹地图"/>;
+  return <><div ref={host} className="atlas-map" aria-label="足迹地图"/>
+    {edition && <div className="atlas-editions"><select aria-label="候选地图" value={edition} onChange={e=>selectEdition(e.target.value as Edition)}>
+      {Object.entries(editions).map(([id,name])=><option key={id} value={id}>{id} · {name}</option>)}</select>
+      <select aria-label="地图视角" value={scene} onChange={e=>selectScene(e.target.value as Scene)}>
+        {Object.entries(scenes).map(([id,v])=><option value={id} key={id}>{v.name}</option>)}</select>
+      {degraded && <small role="status">{degraded}</small>}</div>}</>;
 }

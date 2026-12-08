@@ -10,7 +10,7 @@ await mkdir(folder);
 const root=await mkdtemp(path.join(os.tmpdir(),'page-zero-audit-'));
 process.env.PAGE_ZERO_ARCHIVE=root;
 try{
-  const {view,site}=await auditLibrary(root,path.resolve(cache));
+  const {view,site}=await auditLibrary(root,path.resolve(cache),process.argv[4]==='atlas');
   await build({outDir:folder,cacheDir:path.join(root,'cache'),logLevel:'silent',vite:{define:{'import.meta.env.PUBLIC_IMAGE_BASE_URL':'"/objects"'}}});
   await cp(path.join(site,'photos'),path.join(folder,'objects/photos'),{recursive:true});
   const manifest=JSON.parse(await readFile('tests/fixtures/visual-audit/photos.json','utf8'));

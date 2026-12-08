@@ -1,0 +1,76 @@
+{
+  "labels": [
+    {
+      "city": "箱根",
+      "labels": [
+        "中の沢",
+        "明星ヶ岳",
+        "駒ヶ岳",
+        "冠ヶ岳"
+      ]
+    },
+    {
+      "city": "台北",
+      "labels": [
+        "臺北市",
+        "南西商圈",
+        "台北站前",
+        "下埤頭",
+        "後車頭",
+        "大稻埕",
+        "朱厝崙",
+        "建成",
+        "雙連",
+        "中崙",
+        "新生地",
+        "西門町",
+        "下崁",
+        "艋舺",
+        "西園"
+      ]
+    },
+    {
+      "city": "London",
+      "labels": [
+        "London",
+        "City of London",
+        "City of Westminster",
+        "Marylebone",
+        "Fitzrovia",
+        "Mayfair",
+        "Soho",
+        "Covent Garden",
+        "King's Cross",
+        "Clerkenwell",
+        "St Pancras",
+        "Bloomsbury",
+        "Finsbury",
+        "Holborn",
+        "Shoreditch"
+      ]
+    }
+  ],
+  "glyphs": [
+    "富",
+    "士",
+    "山",
+    "は",
+    "ね",
+    "カ",
+    "ナ",
+    "東",
+    "京",
+    "臺",
+    "北",
+    "L",
+    "o",
+    "n",
+    "d",
+    "o",
+    "n"
+  ],
+  "fallbacks": [
+    "高程暂不可用",
+    "在线底图暂不可用"
+  ]
+}

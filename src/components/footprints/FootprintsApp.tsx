@@ -91,8 +91,8 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
         onLeaves={ids=>setStack(ids.map(id=>photoById.get(id)!))} onError={()=>setFailed(true)}/>
         <fieldset className="atlas-legend"><legend>凡例</legend>
           <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/><i className="key-dot" aria-hidden="true"/>地点圆点</label>
-          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/><i className="key-pin" aria-hidden="true"/>照片气泡</label>
-          <small>气泡数字为照片数</small></fieldset>
+          <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/>{data.photos[0]?<img className="key-photo" alt="" src={data.photos[0].thumb}/>:<i className="key-pin" aria-hidden="true"/>}照片气泡</label>
+          <small><i className="key-cluster" aria-hidden="true">3</i>照片聚合 · 张数</small></fieldset>
         {failed && <p className="atlas-error" role="status">{hasRecords?'地图暂不可用，可从记录列表浏览。':'地图暂不可用。'}</p>}
         {stack.length>0 && <section className="atlas-stack" aria-label="聚合照片"><header><strong>此处照片 · {stack.length}</strong>
           <button aria-label="收起照片列表" title="收起照片列表" onClick={()=>setStack([])}><X size={17}/></button></header>{thumbnails(stack)}</section>}
@@ -109,7 +109,7 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
         </> : <><h2>最近新增</h2><ol className="atlas-recent">{recent.slice(0,limit).map(r=><li key={r.id}><button onClick={()=>{
           setStack([]);setPlace(data.places.some(p=>p.id===r.placeId)?r.placeId:null);setTarget({id:r.id,position:r.position});
         }}>{r.thumb?<img src={r.thumb} alt="" loading="lazy"/>:<MapPin size={20}/>}
-          <span><strong>{r.title}</strong><small>{r.type} · {r.createdAt.slice(0,10)}</small></span></button></li>)}</ol>
+          <span><strong>{r.title}</strong>{r.type==='照片' && photoById.get(r.id)?.place && <small>{photoById.get(r.id)?.place}</small>}<small>{r.type} · {r.createdAt.slice(0,10)}</small></span></button></li>)}</ol>
           {recent.length>limit && <button className="atlas-more" onClick={()=>setLimit(n=>n+40)}>显示更多记录</button>}
           {!recent.length && <p>暂无可定位记录。</p>}
           {failed && data.photos.length>0 && <><h3>公开照片</h3>{thumbnails(data.photos)}</>}

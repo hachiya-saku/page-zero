@@ -1,0 +1,80 @@
+[
+  {
+    "edition": "A",
+    "width": 1440,
+    "height": 900,
+    "regionalMs": 7091,
+    "regionalRequests": {
+      "vector": 6,
+      "font": 101,
+      "dem": 0,
+      "metadata": 1,
+      "bytes": 14125045
+    }
+  },
+  {
+    "edition": "B",
+    "width": 1440,
+    "height": 900,
+    "regionalMs": 14181,
+    "regionalRequests": {
+      "vector": 6,
+      "font": 136,
+      "dem": 0,
+      "metadata": 1,
+      "bytes": 18795849
+    }
+  },
+  {
+    "edition": "C",
+    "width": 1440,
+    "height": 900,
+    "regionalMs": 8455,
+    "regionalRequests": {
+      "vector": 6,
+      "font": 136,
+      "dem": 20,
+      "metadata": 1,
+      "bytes": 20747621
+    }
+  },
+  {
+    "edition": "A",
+    "width": 1920,
+    "height": 1080,
+    "regionalMs": 14465,
+    "regionalRequests": {
+      "vector": 8,
+      "font": 101,
+      "dem": 0,
+      "metadata": 1,
+      "bytes": 14126098
+    }
+  },
+  {
+    "edition": "B",
+    "width": 1920,
+    "height": 1080,
+    "regionalMs": 13483,
+    "regionalRequests": {
+      "vector": 8,
+      "font": 136,
+      "dem": 0,
+      "metadata": 1,
+      "bytes": 18794337
+    }
+  },
+  {
+    "edition": "C",
+    "width": 1920,
+    "height": 1080,
+    "regionalMs": 25467,
+    "regionalRequests": {
+      "vector": 8,
+      "font": 136,
+      "dem": 24,
+      "metadata": 1,
+      "bytes": 21269045
+    }
+  }
+]
