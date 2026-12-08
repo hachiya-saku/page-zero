@@ -36,6 +36,14 @@ try{
     const page=await browser.newPage({baseURL:'http://127.0.0.1:'+server.port,viewport:{width,height},hasTouch:device==='mobile',permissions:['clipboard-read','clipboard-write']});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/samples/unavailable.webp',r=>r.abort());
+    await page.goto('/footprints/');
+    const map=page.locator('.atlas-map');
+    await expect(map).toHaveAttribute('data-photos','0',{timeout:15000});
+    await expect(page.locator('.atlas-side')).toBeEmpty();
+    await expect(map.locator('.atlas-pin,.atlas-dot')).toHaveCount(0);
+    const zoom=Number(await map.getAttribute('data-zoom'));
+    await page.locator('.maplibregl-ctrl-zoom-in').click();
+    await expect.poll(async()=>Number(await map.getAttribute('data-zoom'))).toBeGreaterThan(zoom);
     await page.goto('/projects/');await expect(page.locator('.project-cover')).toHaveJSProperty('naturalWidth',snapshot.view.photos[0].image.variants.medium.width);
     await expect(page.locator('#project-project_plain')).toContainText('未发布');
     await expect(page.locator('.project-links a')).toHaveCount(0);

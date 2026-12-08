@@ -8,6 +8,7 @@ import {allDates,filterAtlas,type Period} from '../../lib/footprints/filter';
 import './footprints.css';
 
 export default function FootprintsApp({data:all}:{data:Atlas}) {
+  const hasRecords=all.places.length>0 || all.photos.length>0 || all.visits.length>0;
   const [period,setPeriod]=useState<Period>(allDates);
   const data=useMemo(()=>filterAtlas(all,period),[all,period]);
   const [layers,setLayers]=useState({places:true,photos:true});
@@ -84,20 +85,19 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
   }
   return <>
     {notice && <p role="status">{notice}</p>}
-    {!all.photos.length && !all.places.length ? <p className="pending">暂无公开足迹。</p> :
-    <><AtlasControls all={all} view={data} period={period} onPeriod={changePeriod} onPlace={choosePlace}/>
-    <div ref={panel} className={'atlas'+(place?' has-place':'')} style={{'--drawer':drawer+'%'} as CSSProperties}>
+    <AtlasControls all={all} view={data} period={period} onPeriod={changePeriod} onPlace={choosePlace}/>
+    <div ref={panel} className={'atlas'+(place?' has-place':'')} style={{'--drawer':(hasRecords?drawer:0)+'%'} as CSSProperties}>
       <div className="atlas-stage"><AtlasMap data={mapped} initialData={all} target={target} onPlace={choosePlace} onPhoto={choosePhoto}
         onLeaves={ids=>setStack(ids.map(id=>photoById.get(id)!))} onError={()=>setFailed(true)}/>
         <fieldset className="atlas-legend"><legend>图例</legend>
           <label><input type="checkbox" checked={layers.places} onChange={e=>toggleLayer('places',e.target.checked)}/>地点圆点</label>
           <label><input type="checkbox" checked={layers.photos} onChange={e=>toggleLayer('photos',e.target.checked)}/>照片气泡</label>
           <small>数字为照片数</small></fieldset>
-        {failed && <p className="atlas-error" role="status">地图暂不可用，可从记录列表浏览。</p>}
+        {failed && <p className="atlas-error" role="status">{hasRecords?'地图暂不可用，可从记录列表浏览。':'地图暂不可用。'}</p>}
         {stack.length>0 && <section className="atlas-stack" aria-label="聚合照片"><header><strong>此处照片 · {stack.length}</strong>
           <button aria-label="收起照片列表" title="收起照片列表" onClick={()=>setStack([])}><X size={17}/></button></header>{thumbnails(stack)}</section>}
       </div>
-      <aside className="atlas-side" aria-label="足迹记录"><DrawerHandle height={drawer} onHeight={setDrawer}/><div className="drawer-body">
+      <aside className="atlas-side" aria-label="足迹记录">{hasRecords && <><DrawerHandle height={drawer} onHeight={setDrawer}/><div className="drawer-body">
         {place && history ? <>
           <button className="atlas-back" onClick={()=>{setPlace(null);setStack([]);}}><ArrowLeft size={16}/>最近新增</button>
           <h2>{place.name}</h2><p className="atlas-count">{history.entries.length} 次到访 · {history.photos.length} 张照片</p>
@@ -115,8 +115,8 @@ export default function FootprintsApp({data:all}:{data:Atlas}) {
           {failed && data.photos.length>0 && <><h3>公开照片</h3>{thumbnails(data.photos)}</>}
           {data.places.some(p=>failed||!p.position) && <><h3>到访地点</h3>{data.places.filter(p=>failed||!p.position).map(p=><button className="atlas-back" key={p.id} onClick={()=>choosePlace(p.id)}>{p.name}</button>)}</>}
         </>}
-      </div></aside>
-    </div></>}
+      </div></>}</aside>
+    </div>
     {dialog && <PhotoDialog photos={dialog.photos} initial={dialog.index} onClose={()=>setDialog(null)}
       visitAction={p=>{const id=photoById.get(p.id)?.placeId;return id && data.places.some(v=>v.id===id)?()=>{setDialog(null);choosePlace(id);}:null;}}/>}
   </>;
