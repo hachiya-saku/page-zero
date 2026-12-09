@@ -1,0 +1,15 @@
+{
+  "directoryIntro": "从这里出发，去读另一本个人杂志。",
+  "interests": [
+    {"title":"创造","english":"Create","photoId":"photo_060aa078-5117-6ec9-1fe1-a3ba7c21f757"},
+    {"title":"观察","english":"Observe","photoId":"photo_4eb56cff-1f83-ce0f-0c89-3db40d69af38"},
+    {"title":"探索","english":"Explore","photoId":"photo_d24558d8-e228-65c0-ee7c-e385b5781b4d"}
+  ],
+  "origin": "我想拥有一个不受时间和平台限制的地方，保存那些曾经经历过的事情。",
+  "preface": [
+    "这里收藏着一些沿途的风景、偶然的思考，以及生活中那些值得记下的片刻。",
+    "有些被写成文字，有些被留在照片里，还有一些，只是地图上一个不起眼的坐标。",
+    "不为讲述多么精彩的人生，只希望在未来的某一天回望时，依然能够记得自己曾经如何看待这个世界，又是如何一步步走到这里。"
+  ],
+  "lastLine": "故事尚未写完，而这里是第零页。"
+}

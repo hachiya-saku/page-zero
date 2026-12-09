@@ -1,0 +1,60 @@
+/* Palette roles are defined alongside the shared type and spacing tokens. */
+.paper .mast a[aria-current], .paper .section-heading p,
+.paper .post-group:has(.featured) > .group-heading,
+.paper .exhibit .folio b, .paper .photo-chapter {color: var(--maple)}
+.paper .theme-toggle:hover, .paper .mobile-nav summary:hover,
+.paper .post-pages button:hover:enabled {color: var(--action); background: var(--hover)}
+.paper :is(input,select,button,summary,a):focus-visible {outline-color: var(--focus)}
+.paper :is(.search-field,.place-search):focus-within {border-color: var(--focus)}
+.paper .read-entry, .paper .return-blog, .paper .post-tags a,
+.paper .project-links a, .paper .photo-links :is(a,button) {color: var(--action)}
+.paper .journal-tools button[data-facet][aria-pressed=true],
+.paper .reading-toc nav a[aria-current] {color: var(--maple); background: var(--linen); border-color: currentColor}
+.paper .rss-link {background: var(--linen); color: var(--action); padding: .65rem 1rem}
+.paper .prose blockquote {background: var(--linen); color: var(--ink); border-color: var(--moss); padding-block: .2rem}
+.paper .reading-toc {border-top-color: var(--moss)}
+.paper .gallery-filters {
+  --bar-surface: var(--raised); --bar-text: var(--action); --bar-edge: var(--rule);
+  --chip-surface: var(--linen); --chip-selected: var(--action); --chip-type: var(--on-action);
+  background: var(--bar-surface); color: var(--bar-text); padding-inline: .6rem;
+}
+:root[data-toolbar="forest"] .paper .gallery-filters {
+  --bar-surface: var(--forest); --bar-text: var(--on-forest);
+  --bar-edge: color-mix(in srgb,var(--forest) 55%,var(--on-forest));
+  --chip-surface: transparent; --chip-selected: var(--on-forest); --chip-type: var(--forest);
+}
+.paper .gallery-filters details > summary {background: var(--chip-surface); border-color: var(--bar-edge); color: var(--bar-text)}
+.paper .gallery-filters details > summary[data-active=true], .paper .gallery-filters details[open] > summary {
+  background: var(--chip-selected); color: var(--chip-type); border-color: currentColor;
+}
+.paper .gallery-filters :is(summary,button):focus-visible {outline-color: var(--bar-text)}
+.paper .gallery-filters output {color: var(--bar-text)}
+.paper .gallery-filters fieldset {color: var(--ink); background: var(--raised)}
+.paper .gallery-filters input[type=checkbox]:checked,
+.paper .exchange button[data-text] {background: var(--action); color: var(--on-action); border-color: var(--action)}
+.paper .gallery-filters > button:hover:enabled {color: var(--chip-type); background: var(--chip-selected)}
+.paper .photo-tools span {color: var(--maple)}
+.paper .caption-list dd {color: var(--moss)}
+.paper .atlas, .paper .atlas:has(.atlas-map[data-theme="dark"]) {--atlas-green: var(--moss); --atlas-panel: var(--raised)}
+.paper .atlas-stats dd, .paper .place-search svg, .paper .atlas-controls select {color: var(--action)}
+.paper .atlas-side-heading {background: var(--linen)}
+.paper .place-results button:hover, .paper .atlas-recent button:focus-visible {background: var(--active)}
+.paper .exhibit:not(.with-cover) {border-inline-start-color: var(--moss)}
+.paper .directory .site-arrow, .paper .correspondence a {color: var(--moss)}
+.paper .friend-group li a:is(:hover,:focus-visible) {background: var(--hover)}
+.paper .directory .exchange {background: var(--linen); color: var(--ink)}
+.paper .exchange :is(.folio,dt,.exchange-status) {color: var(--muted)}
+.paper .exchange .exchange-brand img {filter: none}
+:root[data-theme=dark] .paper .exchange .exchange-brand img {filter: brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .paper .exchange .exchange-brand img {filter: brightness(0) invert(1)}}
+.paper .exchange-columns {border-color: var(--rule)}
+.paper .exchange button[data-text]:hover {background: var(--ink); color: var(--paper); border-color: var(--ink)}
+.paper .exchange-channels a {color: var(--action); border-color: currentColor}
+.paper .exchange-channels a:hover {color: var(--ink); background: var(--active)}
+.paper .interest-feature {background: var(--hover); padding-inline: 1rem; border-top-color: var(--moss); display: flow-root}
+.paper .origin-spread {background: transparent}
+.paper .back-cover {background: var(--forest)}
+.paper .back-cover small {color: var(--on-forest)}
+@media(forced-colors:active) {
+  .paper :is(a,button,summary,input,select):focus-visible {outline-color: Highlight}
+}

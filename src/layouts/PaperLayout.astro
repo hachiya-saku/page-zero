@@ -6,6 +6,7 @@ import Footer from '../components/site/Footer.astro';
 import SectionHeading from '../components/site/SectionHeading.astro';
 import type { Chapter } from '../lib/chapters';
 import '../styles/site.css';
+import '../styles/edition-colour.css';
 import BrandHead from '../components/site/BrandHead.astro';
 interface Props { chapter: Chapter; title?: string; description?:string; showSectionHeading?: boolean }
 const { chapter, title = chapter.title, description, showSectionHeading = true } = Astro.props;

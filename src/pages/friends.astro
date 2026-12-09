@@ -5,50 +5,62 @@ import {chapterView,friendGroups} from '../lib/content/chapters';
 import {siteOrigin} from '../lib/blog/journal.mjs';
 import {applicationTemplate,exchangeChannels} from '../lib/content/link-exchange.mjs';
 import {Copy} from 'lucide-react';
-import '../styles/closing.css';
+import '../styles/editorial.css';
+import '../styles/friend-directory.css';
+import edition from '../lib/editorial.json';
 import {brand} from '../lib/brand';
 const groups=friendGroups((await chapterView()).friends),site=siteOrigin();
 const fields=[['名称',brand.name],['简介',brand.subtitle],['网址',site],['头像',site ? new URL(brand.mark,site).href : null]];
 const siteText=fields.filter(([,value])=>value).map(([label,value])=>label+'：'+value).join('\n');
 const {issuesUrl,emailUrl}=await exchangeChannels();
 ---
-<PaperLayout chapter={chapters[5]} description={brand.name+'的友链目录与本站信息。'}>
-{groups.length ? groups.map(([name,rows],i) => <section class="friend-group address-book">
+<PaperLayout chapter={chapters[5]} showSectionHeading={false} description={brand.name+'的友链目录与本站信息。'}>
+<div class="closing-page">
+<div class="page-measure directory book-spread">
+  <header class="book-lead">
+    <span class="numeral" aria-hidden="true">05</span>
+    <small class="folio" lang="en">CONNECTIONS</small>
+    <h1>友链</h1><p>{edition.directoryIntro}</p>
+    <nav aria-label="友链分组"><small class="folio">站点索引 / INDEX</small>
+      {groups.map(([name, rows], i) => <a href={'#group-'+(i+1)}>{name}<span>{String(rows.length).padStart(2,'0')}</span></a>)}
+    </nav>
+  </header>
+  <div class="address-book">
+{groups.map(([name,rows],i) => <section id={'group-'+(i+1)} class="friend-group">
   <header><span class="group-number">{String(i+1).padStart(2,'0')}</span><h2>{name}</h2><small>{rows.length} 个站点</small></header>
-  <ul>{rows.map(f => <li><a href={f.url} target="_blank" rel="noopener noreferrer">
+  {rows.length ? <ul>{rows.map((f,j) => <li><a href={f.url} target="_blank" rel="noopener noreferrer">
+    <small class="entry-number" aria-hidden="true">{String(j+1).padStart(2,'0')}</small>
     <span aria-hidden="true" class="friend-avatar">{Array.from(f.name.trim())[0]??'·'}{f.avatar && <img src={f.avatar} loading="lazy" alt="" referrerpolicy="no-referrer"/>}</span>
-    <span class="friend-entry"><strong>{f.name}</strong>{f.description && <small>{f.description}</small>}<span class="site-url">{f.url}</span></span>
+    <span class="friend-entry"><strong>{f.name}</strong>{f.description && <small>{f.description}</small>}</span>
     <span class="site-arrow" aria-hidden="true">↗</span>
-  </a></li>)}</ul>
-</section>) : <p class="pending">暂无公开友链。</p>}
-<section class="exchange" aria-labelledby="exchange-heading">
-  <header><span lang="en">EXCHANGE LINKS</span><h2 id="exchange-heading">交换友链</h2></header>
-  <div class="exchange-columns">
-    <section><header class="exchange-brand"><img width="54" height="54" src={brand.mark} alt=""/><h3>本站资料</h3></header>
-      <dl>{fields.map(([label,value])=><div><dt>{label}</dt><dd>{value || '尚未提供'}</dd></div>)}</dl>
-      <button hidden type="button" id="copy-site" data-text={siteText}><Copy size={15} aria-hidden="true"/>复制友链信息</button>
-    </section>
-    <section><h3>申请收录</h3>
-      <p>申请时请提供可访问的站点地址、头像地址和简短介绍。站长会逐条查看，确认后手动收录到友链列表。</p>
-      {issuesUrl || emailUrl ? <nav class="exchange-channels" aria-label="申请方式">
-        {issuesUrl && <a href={issuesUrl} target="_blank" rel="noopener noreferrer">通过 GitHub Issues 申请 ↗</a>}
-        {emailUrl && <a href={emailUrl}>通过邮件申请 →</a>}
-      </nav> : <p class="exchange-status">暂未开放申请。</p>}
-      <details class="exchange-template"><summary>申请信息模板</summary>
-        <pre>{applicationTemplate}</pre>
-        <button hidden type="button" data-text={applicationTemplate}><Copy size={15} aria-hidden="true"/>复制申请模板</button>
-      </details>
-    </section>
-  </div>
-  <output aria-live="polite"></output>
-</section>
+  </a></li>)}</ul> : <p class="directory-empty">{name==='旧识' ? '这一页，留给熟悉的朋友。' : '还在等第一封来信。'}</p>}
+</section>)}
+</div></div>
+  <section class="open-letter green-band" aria-labelledby="letter-title"><div class="page-measure">
+    <div class="letter-grid"><header><small class="kicker">EXCHANGE LINKS — OPEN LETTER</small>
+      <h2 id="letter-title">下一页，<br/>会是你的故事吗？</h2><p>欢迎与{brand.name}交换友链。</p>
+    </header>
+    <div class="letter-actions">
+      {issuesUrl && <a class="apply-link" href={issuesUrl} target="_blank" rel="noopener noreferrer">通过 GitHub Issues 申请 ↗</a>}
+      {emailUrl && <a class="apply-link" href={emailUrl}>通过邮件申请 ↗</a>}
+      {!issuesUrl && !emailUrl && <p class="apply-status">暂未开放申请</p>}
+      <button id="copy-site" hidden data-text={siteText} type="button"><Copy size={16} aria-hidden="true"/>复制本站资料</button>
+      <div class="letter-disclosures">
+        <details><summary>本站资料</summary><dl>{fields.map(([label,value])=><div><dt>{label}</dt><dd>{value || '尚未提供'}</dd></div>)}</dl></details>
+        <details><summary>申请须知</summary><p>来信请附上站点和头像的公开地址，再写几句介绍。每份申请都会由站长亲自阅读，确认后收录。</p></details>
+        <details class="exchange-template"><summary>申请信息模板</summary><pre>{applicationTemplate}</pre><button type="button" hidden data-text={applicationTemplate}><Copy size={16} aria-hidden="true"/>复制申请模板</button></details>
+      </div><output aria-live="polite"></output>
+    </div></div>
+    <footer lang="en">WE ARE NOT ALONE ON THE INTERNET.</footer>
+  </div></section>
+</div>
 </PaperLayout>
 <script>
 for(const img of document.querySelectorAll<HTMLImageElement>('.friend-avatar img')){
   const hide=()=>{img.hidden=true;};img.addEventListener('error',hide);if(img.complete&&!img.naturalWidth)hide();
 }
-const output=document.querySelector<HTMLOutputElement>('.exchange output')!;
-for(const button of document.querySelectorAll<HTMLButtonElement>('.exchange button[data-text]')){
+const output=document.querySelector<HTMLOutputElement>('.open-letter output')!;
+for(const button of document.querySelectorAll<HTMLButtonElement>('.open-letter button[data-text]')){
 button.hidden=false;
 button.onclick=async()=>{
   const text=button.dataset.text!;

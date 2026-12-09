@@ -1,32 +1,54 @@
 ---
 import PaperLayout from '../layouts/PaperLayout.astro';
 import {chapters} from '../lib/chapters';
-import {chapterView,publicProfile} from '../lib/content/chapters';
+import {chapterView, publicProfile} from '../lib/content/chapters';
 import {photoAsset} from '../lib/content/projection.mjs';
-import {imageBase} from '../lib/blog/journal.mjs';
-import '../styles/closing.css';
+import {imageBase,siteOrigin} from '../lib/blog/journal.mjs';
 import {brand} from '../lib/brand';
-import BrandLogo from '../components/site/BrandLogo.astro';
-const p=await publicProfile();
-const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null;
+import edition from '../lib/editorial.json';
+import {Camera,CodeXml,Compass,GitFork,Link,Mail,Rss} from 'lucide-react';
+import '../styles/editorial.css';
+
+const [profile, view] = await Promise.all([publicProfile(), chapterView()]);
+const photo = profile.photoId && view.photos.some(p => p.id===profile.photoId)
+  ? photoAsset(view,profile.photoId,imageBase()) : null;
+const contacts = [...profile.contacts ?? []];
+if (siteOrigin() && !contacts.some(c=>new URL(c.url).pathname==='/rss.xml')) contacts.push({name:'RSS',url:'/rss.xml'});
+const interests = [
+  {title:'编程',english:'CREATION',caption:'将想法变成可以触碰的现实。',Icon:CodeXml},
+  {title:'摄影',english:'OBSERVATION',caption:'拾起时间遗落的片刻。',Icon:Camera},
+  {title:'旅行',english:'EXPLORATION',caption:'去往那些尚未抵达的地方。',Icon:Compass}
+];
 ---
-<PaperLayout chapter={chapters[6]} showSectionHeading={false} description={'关于'+brand.name+'，作者后记与栏目索引。'}>
-<div class="epilogue letter"><div class:list={['epilogue-intro',{'with-photo':photo}]}>
-{photo && <img {...photo} loading="eager"/>}
-<div class="letter-intro"><small>06 / EPILOGUE · 作者后记</small><h1>你好，陌生人。</h1><p>{p.intro??brand.name+'是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
-</div></div>
-{p.interests && <div class="author-notes"><section><h2>个人兴趣</h2><p>{p.interests}</p></section></div>}
-{p.contacts && p.contacts.length>0 && <section class="letter-contact"><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
-<details class="letter-index"><summary>栏目索引</summary><nav aria-label="栏目索引" class="chapter-index"><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}<small lang="en">{c.en}</small></a></li>)}</ol></nav></details>
-<footer class="colophon" id="the-beginning">
-  <section class="letter-origin" aria-labelledby="origin-heading">
-    <small lang="en">02 — THE BEGINNING</small>
-    <h2 id="origin-heading">为什么是{brand.name}？</h2>
-    <p>{p.origin || '我想拥有一个不受时间和平台限制的地方，保存那些曾经经历过的事情。'}</p>
-  </section>
-  <div class="letter-signature">
-    <div class="signature-logo"><BrandLogo/></div>
-    <div><p>翻过这一页，故事还在继续。</p><small lang="en">THE STORY CONTINUES.</small></div>
+<PaperLayout chapter={chapters[6]} showSectionHeading={false} description={brand.name+'的作者后记与建站初衷。'}>
+<article class="closing-page">
+  <div class="page-measure">
+    <header class="author-opening">
+      <small class="kicker">06 — EPILOGUE</small>
+      <div class:list={['author-spread',{'has-image':photo}]}>
+        {photo && <figure><img {...photo} fetchpriority="high"/><figcaption><span>FIG. 01</span>{photo.alt}</figcaption></figure>}
+        <div class="author-words"><small class="kicker">A FEW WORDS ABOUT ME</small>
+          <h1 class="ruled-title">你好，陌生人。</h1>
+          <p>一个写代码的人，一个偶尔拿起相机的人，也是一个喜欢独自去看看世界的人。</p>
+          <p>这里没有什么宏大的故事，只是想给自己的生活留下一点痕迹。</p>
+          {!!contacts.length && <nav class="author-contacts" aria-label="公开联系">{contacts.map(c=>{
+            const Icon = c.url.startsWith('mailto:') ? Mail : c.url.endsWith('/rss.xml') ? Rss : new URL(c.url).hostname==='github.com' ? GitFork : Link;
+            return <a href={c.url} title={c.name} aria-label={c.name}><Icon size={20} strokeWidth={1.5} aria-hidden="true"/></a>;
+          })}</nav>}
+        </div>
+      </div>
+    </header>
+    <section class="interest-section"><small class="kicker">01 — WHAT I LOVE</small><h2>我所热爱的事物.</h2>
+      <div class="interest-strip">{interests.map(({title,english,caption,Icon},i)=><section>
+        <div><span>0{i+1}</span><Icon size={23} strokeWidth={1.45} aria-hidden="true"/></div>
+        <h3>{title}</h3><small lang="en">{english}</small><p>{caption}</p>
+      </section>)}</div>
+    </section>
+    <section class="origin-text" id="the-beginning">
+      <header><small class="kicker">02 — THE BEGINNING</small><h2 class="ruled-title">为什么是{brand.name}？</h2></header>
+      <div><p>{profile.origin || edition.origin}</p>{edition.preface.map(line=><p>{line}</p>)}<p class="last-line">{edition.lastLine}</p></div>
+    </section>
   </div>
-</footer></div>
+  <footer class="green-band final-signature"><img src={brand.mark} alt={brand.name}/><p>翻过这一页，故事还在继续。</p><small lang="en">THE STORY CONTINUES.</small></footer>
+</article>
 </PaperLayout>

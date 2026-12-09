@@ -23,7 +23,7 @@ test('cover layout, navigation, paper theme and keyboard', async ({ page, hasTou
   for (const name of ['摄影','足迹','作品','友链','关于']) {
     if (hasTouch) await page.locator('.mast summary').click();
     await page.locator('header').getByRole('link',{name,exact:true}).click();
-    await expect(page.getByRole('heading',{name:name==='关于'?'你好，陌生人。':name,exact:true})).toBeVisible();
+    await expect(page.getByRole('heading',{name:name==='关于'?/^你好，\s*陌生人。$/:name,exact:true})).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   }
   await page.screenshot({path:'docs/evidence/phase02/' + info.project.name + '-paper-dark.jpg',quality:86});

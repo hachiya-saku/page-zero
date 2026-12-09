@@ -19,7 +19,7 @@ export function webLink(value:string){
   return url.href;
 }
 export function friendGroups(rows:Friend[]){
-  const groups=new Map<string,Friend[]>();
+  const groups=new Map<string,Friend[]>([['旧识',[]],['来信',[]]]);
   for(const f of [...rows].sort((a,b)=>a.order-b.order||a.id.localeCompare(b.id,'en'))){
     const key=f.group?.trim()||'未分组';
     if(!groups.has(key))groups.set(key,[]);

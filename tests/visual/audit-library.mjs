@@ -47,7 +47,7 @@ export async function auditLibrary(root,cache,japan=false,closingEdition=false) 
     ]},cache);
     Object.assign(projects[2],{title:'寻迹地图册',summary:'把旅途中的抵达、停留和照片放回地图。',description:'从一个地点出发，沿着时间轴翻看几次到访之间的变化。此处用已实现的地图界面演示作品档案。',coverPhotoId:covers.photos[0].id,techStack:['MapLibre GL JS','TypeScript'],stage:'预览',repositoryUrl:'https://github.com/hachiya-saku/page-zero'});
     Object.assign(projects[1],{title:'纸上目录',summary:'为文字和摄影编一本持续更新的目录。',description:'把长篇手记、拍摄笔记和短文按主题归档。',coverPhotoId:covers.photos[1].id,techStack:['Astro','Markdown']});
-    friends[0].group='来信';
+    for(const friend of friends)friend.group='旧识';
     friends[0].description='在信纸上记下一天。';
     if(process.env.PAGE_ZERO_SITE_URL){
       const assets=(await readPublic(root)).view.photos;
@@ -56,7 +56,7 @@ export async function auditLibrary(root,cache,japan=false,closingEdition=false) 
       }
     }
     for (const [i,name] of ['山麓通信','远岸印刷室','早窗','手帖存档','风向笔记','街角暗房','湖畔阅览室','夜车小报','慢门手记'].entries()){
-      friends.push({...friends[1],id:'edition_friend_'+i,name,order:i+10,group:'阅读',url:'https://example.org/journal/'+(i+1),description:i%2?'文字与摄影的个人手记。':'收集散步途中的光线、街区的旧招牌和读到一半的书，把这些细节整理成每月寄出的通信。'});
+      friends.push({...friends[1],id:'edition_friend_'+i,name,order:i+10,group:'来信',url:'https://example.org/journal/'+(i+1),description:i%2?'文字与摄影的个人手记。':'收集散步途中的光线、街区的旧招牌和读到一半的书，把这些细节整理成每月寄出的通信。'});
     }
   }
   await ingest(root,{schemaVersion:1,entities:{projects,articles:posts,friends}},cache);
