@@ -23,6 +23,8 @@ try{
   await ingest(root,{schemaVersion:1,entities},dir);
   await assert.rejects(ingest(root,{schemaVersion:1,entities:{friends:[friend('bad','无效',1,null,{url:'javascript:void(0)'})]}},dir),/url/);
   await writeFile(path.join(root,'public-profile.json'),JSON.stringify({intro:'这是一篇虚构后记，用来预览照片和文字的排版。',interests:'阅读、影像与沿途的观察。',origin:'从一本随身手札开始，慢慢写成这里的章节。',closing:'下一页，留给下一次出发。',photoId:photo,contacts:[{name:'样本主页',url:'https://example.org/'}]}));
+  const issuesUrl='https://github.com/fixture-org/separate-inbox/issues/new';
+  await writeFile(path.join(root,'link-exchange.json'),JSON.stringify({issuesUrl,email:'editor@example.org'}));
   await build({outDir:out,cacheDir:path.join(dir,'cache'),logLevel:'silent',vite:{define:{'import.meta.env.PUBLIC_IMAGE_BASE_URL':'"/objects"'}}});
   const snapshot=await readPublic(root);
   await cp(path.join(snapshot.site,'photos'),path.join(out,'objects/photos'),{recursive:true});
@@ -61,6 +63,16 @@ try{
         await expect(page.locator('.friend-group a').first()).toHaveAttribute('rel','noopener noreferrer');
         await page.getByRole('button',{name:'复制友链信息'}).click();
         await expect(page.locator('output')).toHaveText('已复制');assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),'名称：第零页\n简介：一切的开始\n网址：'+site);
+        await expect(page.getByRole('link',{name:/GitHub Issues/})).toHaveAttribute('href',issuesUrl);
+        await expect(page.getByRole('link',{name:/邮件申请/})).toHaveAttribute('href',/^mailto:editor@example\.org\?/);
+        await page.locator('.exchange-template summary').click();
+        await page.getByRole('button',{name:'复制申请模板'}).click();
+        assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),'站点名称：\n站点地址：\n站点头像：\n站点简介：');
+        const layout=await page.locator('.exchange-columns > section').evaluateAll(nodes=>nodes.map(n=>({x:n.offsetLeft,y:n.offsetTop})));
+        assert.equal(layout[0].x===layout[1].x,device==='mobile');
+        const exchangeEvidence=path.resolve('docs/evidence/phase075g-exchange');
+        await mkdir(exchangeEvidence,{recursive:true});
+        await page.locator('.exchange').screenshot({path:path.join(exchangeEvidence,device+'.jpg'),quality:85});
       }
       if(section==='about'){
         await expect(page.locator('.epilogue-intro img')).toBeVisible();await expect(page.getByRole('link',{name:'样本主页'})).toHaveCount(1);

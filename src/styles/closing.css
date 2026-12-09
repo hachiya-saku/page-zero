@@ -15,4 +15,20 @@
 .exchange dl{margin:0 0 1rem}.exchange dl div{display:flex;gap:1.2rem}.exchange dt{color:var(--muted)}.exchange dd{margin:0;overflow-wrap:anywhere}
 .exchange button:not([hidden]){display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .65rem;border:1px solid var(--rule);background:var(--paper);color:inherit;cursor:pointer}
 .exchange output {margin-inline-start:.6rem}.chapter-index {margin-block:2rem;padding-top:1rem}.chapter-index a{display:flex;gap:1.2rem;align-items:center;padding:.65rem 0;text-decoration:none}.chapter-index span{color:var(--muted);font:.82rem var(--sans)}.epilogue {max-width:60rem;margin:auto}.afterword{padding-top:1rem}
+.exchange header span {font:.78rem/1.5 var(--latin);color:var(--muted)}
+.exchange header h2 {font-size:2rem;margin:.35rem 0 1.4rem}
+.exchange-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
+.exchange-columns section+section {border-inline-start:var(--paper-line);padding-inline-start:2.5rem}
+.exchange-columns h3 {font:500 1.2rem/1.6 var(--serif);margin:0 0 .8rem}
+.exchange dl div {display:grid;grid-template-columns:3rem minmax(0,1fr);padding:.3rem 0}
+.exchange-columns p {margin:.55rem 0;max-width:36em;line-height:1.85}
+.exchange-channels {display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;margin:.8rem 0}
+.exchange-channels a {color:inherit;text-underline-offset:.25em;padding-block:.4rem}
+.exchange-status {color:var(--muted)}
+.exchange-template {margin-top:1rem;border-top:var(--paper-line)}
+.exchange-template summary {cursor:pointer;padding:.7rem 0}
+.exchange-template pre {margin:0 0 .7rem;padding-left:.9rem;border-left:var(--paper-line);font:inherit}
+.exchange textarea {display:block;max-width:100%;min-height:6rem;color:var(--ink);background:var(--paper)}
+.exchange output:not(:empty) {display:block;color:var(--muted);margin:.7rem 0 0}
+@media(max-width:48rem){.exchange-columns{grid-template-columns:minmax(0,1fr);gap:1.5rem}.exchange-columns section+section{border-inline-start:0;border-top:var(--paper-line);padding:1.25rem 0 0}}
 @media(max-width:48rem){.project-row.with-cover,.epilogue-intro.with-photo,.friend-group ul{grid-template-columns:minmax(0,1fr);gap:1rem}.friend-group ul{row-gap:0}.project-row,.friend-group,.exchange{padding-block:1.25rem}.chapter-index ol{column-gap:1rem}}
