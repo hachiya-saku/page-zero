@@ -1,9 +1,10 @@
 ---
 interface Props { title: string }
+import BrandHead from '../components/site/BrandHead.astro';
 const { title } = Astro.props;
 ---
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>{title} · 第零页实验</title></head>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><BrandHead title={title+' · 实验'}/></head>
 <body><main><slot /></main></body></html>
 <style is:global>
 :root { color: #252522; background: #f5f2eb; font-family: system-ui, sans-serif; }

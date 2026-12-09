@@ -34,10 +34,10 @@ try {
         assert.equal(await page.locator('.site-url').count(),15);
         assert.ok(await page.locator('.friend-avatar img').count()>0);
       }else if(route==='about'){
-        assert.equal(await page.locator('.colophon img').count(),1);
+        assert.equal(await page.locator('.colophon img:visible').count(),1);
         assert.equal(await page.locator('.letter-index').getAttribute('open'),null);
       }else{
-        assert.equal(await page.locator('.mast img').getAttribute('src'),'/brand/page-zero-header.webp');
+        assert.equal(await page.locator('.mast img').getAttribute('src'),'/brand/logo-horizontal-light.svg');
       }
       const file=[route||'home',width,theme].join('-')+'.jpg';
       await page.screenshot({path:path.join(output,file),quality:90,fullPage:true});

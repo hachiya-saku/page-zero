@@ -1,6 +1,7 @@
 ---
 import Lab from '../../layouts/Lab.astro';
+import {brand} from '../../lib/brand';
 ---
-<Lab title="Phase 00"><h1>第零页 · 技术验证</h1>
+<Lab title="Phase 00"><h1>{brand.name} · 技术验证</h1>
 <nav aria-label="实验入口"><ul><li><a href="/lab/article/">MDX 照片引用</a></li><li><a href="/lab/map/">地图交互实验</a></li></ul></nav>
 <a href="/">返回首页</a></Lab>

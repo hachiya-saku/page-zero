@@ -125,10 +125,10 @@
 .colophon small {font:.78rem/1.4 var(--sans);color:var(--muted)}
 .letter-origin h2 {margin:.7rem 0 .55rem;font:600 1.35rem/1.45 var(--serif)}
 .letter-origin p {max-width:none;margin:0;color:var(--muted);font:.94rem/1.8 var(--sans)}
-.letter-signature {display:grid;justify-items:center;text-align:center;margin-top:2rem}
-.letter-signature img {width:3.5rem;height:3.5rem;object-fit:contain}
-.letter-signature p {margin:1rem 0 .6rem;font:600 1.12rem/1.6 var(--serif)}
-.letter-signature::after {content:'';width:1px;height:2rem;background:var(--muted);margin-top:.8rem}
+.letter-signature {display:flex;align-items:center;justify-content:center;gap:2.25rem;text-align:center;margin-top:2rem}
+.signature-logo{width:min(14rem,100%)}
+.letter-signature p {margin:0 0 .6rem;font:600 1.12rem/1.6 var(--serif)}
+@media(max-width:36rem){.letter-signature{flex-direction:column;gap:1.25rem}}
 @media(max-width:64rem){.address-book ul{grid-template-columns:repeat(2,minmax(0,1fr))}.letter h1{font-size:2.6rem}}
 @media(max-width:48rem){
   .exhibit.with-cover,.exhibit.reverse.with-cover,.exhibit:not(.with-cover) .exhibit-copy {display:flex;flex-direction:column;align-items:stretch;gap:1rem}

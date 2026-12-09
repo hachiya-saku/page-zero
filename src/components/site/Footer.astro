@@ -1,4 +1,5 @@
 ---
 import {siteOrigin} from '../../lib/blog/journal.mjs';
+import {brand} from '../../lib/brand';
 ---
-<footer class="paper-footer"><a href="/">第零页</a>{siteOrigin() && <a href="/rss.xml" lang="en">RSS</a>}</footer>
+<footer class="paper-footer"><a href="/">{brand.name}</a>{siteOrigin() && <a href="/rss.xml" lang="en">RSS</a>}</footer>

@@ -5,14 +5,15 @@ import {chapterView,publicProfile} from '../lib/content/chapters';
 import {photoAsset} from '../lib/content/projection.mjs';
 import {imageBase} from '../lib/blog/journal.mjs';
 import '../styles/closing.css';
-import {brandSubtitle} from '../lib/brand';
+import {brand} from '../lib/brand';
+import BrandLogo from '../components/site/BrandLogo.astro';
 const p=await publicProfile();
 const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null;
 ---
-<PaperLayout chapter={chapters[6]} subtitle={brandSubtitle} showSectionHeading={false} description="关于第零页，作者后记与栏目索引。">
+<PaperLayout chapter={chapters[6]} showSectionHeading={false} description={'关于'+brand.name+'，作者后记与栏目索引。'}>
 <div class="epilogue letter"><div class:list={['epilogue-intro',{'with-photo':photo}]}>
 {photo && <img {...photo} loading="eager"/>}
-<div class="letter-intro"><small>06 / EPILOGUE · 作者后记</small><h1>你好，陌生人。</h1><p>{p.intro??'第零页是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
+<div class="letter-intro"><small>06 / EPILOGUE · 作者后记</small><h1>你好，陌生人。</h1><p>{p.intro??brand.name+'是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
 </div></div>
 {p.interests && <div class="author-notes"><section><h2>个人兴趣</h2><p>{p.interests}</p></section></div>}
 {p.contacts && p.contacts.length>0 && <section class="letter-contact"><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
@@ -20,12 +21,12 @@ const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null
 <footer class="colophon" id="the-beginning">
   <section class="letter-origin" aria-labelledby="origin-heading">
     <small lang="en">02 — THE BEGINNING</small>
-    <h2 id="origin-heading">为什么是第零页？</h2>
+    <h2 id="origin-heading">为什么是{brand.name}？</h2>
     <p>{p.origin || '我想拥有一个不受时间和平台限制的地方，保存那些曾经经历过的事情。'}</p>
   </section>
   <div class="letter-signature">
-    <img src="/brand/page-zero-mark.webp" width="160" height="160" alt="第零页"/>
-    <p>{p.closing || brandSubtitle}</p><small lang="en">THE STORY CONTINUES.</small>
+    <div class="signature-logo"><BrandLogo/></div>
+    <div><p>翻过这一页，故事还在继续。</p><small lang="en">THE STORY CONTINUES.</small></div>
   </div>
 </footer></div>
 </PaperLayout>

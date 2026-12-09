@@ -1,18 +1,18 @@
 ---
 import PaperLayout from '../layouts/PaperLayout.astro';
 import {chapters} from '../lib/chapters';
-import {chapterView,friendGroups,publicProfile} from '../lib/content/chapters';
+import {chapterView,friendGroups} from '../lib/content/chapters';
 import {siteOrigin} from '../lib/blog/journal.mjs';
 import {applicationTemplate,exchangeChannels} from '../lib/content/link-exchange.mjs';
 import {Copy} from 'lucide-react';
 import '../styles/closing.css';
-import {brandSubtitle} from '../lib/brand';
-const groups=friendGroups((await chapterView()).friends),profile=await publicProfile(),site=siteOrigin();
-const fields=[['名称','第零页'],['简介',brandSubtitle],['网址',site],['头像',profile.avatar ?? (site ? new URL('/brand/page-zero-mark.webp',site).href : null)]];
+import {brand} from '../lib/brand';
+const groups=friendGroups((await chapterView()).friends),site=siteOrigin();
+const fields=[['名称',brand.name],['简介',brand.subtitle],['网址',site],['头像',site ? new URL(brand.mark,site).href : null]];
 const siteText=fields.filter(([,value])=>value).map(([label,value])=>label+'：'+value).join('\n');
 const {issuesUrl,emailUrl}=await exchangeChannels();
 ---
-<PaperLayout chapter={chapters[5]} subtitle={brandSubtitle} description="第零页的友链目录与本站信息。">
+<PaperLayout chapter={chapters[5]} description={brand.name+'的友链目录与本站信息。'}>
 {groups.length ? groups.map(([name,rows],i) => <section class="friend-group address-book">
   <header><span class="group-number">{String(i+1).padStart(2,'0')}</span><h2>{name}</h2><small>{rows.length} 个站点</small></header>
   <ul>{rows.map(f => <li><a href={f.url} target="_blank" rel="noopener noreferrer">
@@ -24,7 +24,7 @@ const {issuesUrl,emailUrl}=await exchangeChannels();
 <section class="exchange" aria-labelledby="exchange-heading">
   <header><span lang="en">EXCHANGE LINKS</span><h2 id="exchange-heading">交换友链</h2></header>
   <div class="exchange-columns">
-    <section><header class="exchange-brand"><img width="54" height="54" src="/brand/page-zero-mark.webp" alt=""/><h3>本站资料</h3></header>
+    <section><header class="exchange-brand"><img width="54" height="54" src={brand.mark} alt=""/><h3>本站资料</h3></header>
       <dl>{fields.map(([label,value])=><div><dt>{label}</dt><dd>{value || '尚未提供'}</dd></div>)}</dl>
       <button hidden type="button" id="copy-site" data-text={siteText}><Copy size={15} aria-hidden="true"/>复制友链信息</button>
     </section>

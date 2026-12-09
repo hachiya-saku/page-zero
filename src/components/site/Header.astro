@@ -1,22 +1,21 @@
 ---
 import {Sun,Moon,Menu} from 'lucide-react';
 import NavLinks from './NavLinks.astro';
-interface Props { subtitle?: string; logo?: boolean }
-const {subtitle = '一切的开始', logo = false} = Astro.props;
+import BrandLogo from './BrandLogo.astro';
+import {brand} from '../../lib/brand';
+interface Props { onPhoto?: boolean }
+const {onPhoto=false}=Astro.props;
 ---
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast">
-  <a class:list={['brand', {'brand-image':logo}]} href="/" aria-label={'第零页，'+subtitle+' 首页'}>{logo
-    ? <img src="/brand/page-zero-header.webp" width="725" height="220" alt="第零页"/>
-    : <><strong>第零页</strong><small>{subtitle}</small></>}</a>
+  <a class="brand brand-image" href="/" aria-label={brand.name+'，'+brand.subtitle+' 首页'}><BrandLogo onPhoto={onPhoto}/></a>
   <div class="mast-actions"><div class="desktop-nav"><NavLinks /></div>
   <details class="mobile-nav"><summary aria-label="目录" title="目录"><Menu size={20} aria-hidden="true"/></summary><NavLinks /></details>
   <button hidden type="button" class="theme-toggle" aria-label="深色主题" aria-pressed="false"><Sun className="sun" size={18} aria-hidden="true"/><Moon className="moon" size={18} aria-hidden="true"/></button></div>
 </header>
 <style>
-  .brand.brand-image {border:0;padding:0}
-  .brand-image img {display:block;width:11.25rem;height:auto}
-  @media(max-width:54rem){.brand-image img{width:8rem}}
+  .brand.brand-image {border:0;padding:0;width:11.25rem}
+  @media(max-width:54rem){.brand.brand-image{width:8rem}}
 </style>
 <script>
   const toggle=document.querySelector<HTMLButtonElement>('.theme-toggle')!;

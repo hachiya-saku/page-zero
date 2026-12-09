@@ -1,0 +1,19 @@
+---
+import {brand} from '../../lib/brand';
+interface Props { onPhoto?: boolean }
+const {onPhoto=false}=Astro.props;
+---
+<span class="lockup">
+  <img class:list={{ink:!onPhoto}} src={onPhoto ? brand.light : brand.horizontal} width="706" height="204" alt={brand.name+' · '+brand.subtitle}/>
+  {!onPhoto && <img class="white" src={brand.light} width="706" height="204" alt={brand.name+' · '+brand.subtitle}/>}
+</span>
+<style>
+  .lockup,.lockup img{display:block;width:100%;height:auto}
+  .lockup .white{display:none}
+  :global(html[data-theme=dark]) .lockup .ink{display:none}
+  :global(html[data-theme=dark]) .lockup .white{display:block}
+  @media(prefers-color-scheme:dark){
+    :global(html:not([data-theme=light])) .lockup .ink{display:none}
+    :global(html:not([data-theme=light])) .lockup .white{display:block}
+  }
+</style>

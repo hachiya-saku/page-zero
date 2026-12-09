@@ -1,0 +1,21 @@
+---
+import {brand} from '../../lib/brand';
+import {siteOrigin} from '../../lib/blog/journal.mjs';
+interface Props { title?:string; description?:string }
+const {title,description=brand.subtitle}=Astro.props;
+const pageTitle=title ? title+' · '+brand.name : brand.name+' · '+brand.subtitle;
+const origin=siteOrigin();
+---
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:site_name" content={brand.name+' / '+brand.english}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content="website"/>
+{origin && <>
+  <meta property="og:url" content={new URL(Astro.url.pathname,origin).href}/>
+  <meta property="og:image" content={new URL(brand.shareImage,origin).href}/>
+  <meta property="og:image:alt" content={brand.name+' · '+brand.subtitle}/>
+</>}
+<link rel="icon" type="image/svg+xml" sizes="any" href={brand.favicon}/>
+<link rel="apple-touch-icon" sizes="180x180" href={brand.touchIcon}/>

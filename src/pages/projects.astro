@@ -4,10 +4,10 @@ import {chapters} from '../lib/chapters';
 import {chapterView,projectRows} from '../lib/content/chapters';
 import {imageBase} from '../lib/blog/journal.mjs';
 import '../styles/closing.css';
-import {brandSubtitle} from '../lib/brand';
+import {brand} from '../lib/brand';
 const rows=projectRows(await chapterView(),imageBase());
 ---
-<PaperLayout chapter={chapters[4]} subtitle={brandSubtitle} description="第零页的作品、制作记录和相关开发日志。">
+<PaperLayout chapter={chapters[4]} description={brand.name+'的作品、制作记录和相关开发日志。'}>
 <div class="exhibition">
 {rows.length ? rows.map((p, index) => <article class:list={['exhibit', {'with-cover':p.cover, reverse:index%2===1}]} id={'project-'+p.id}>
   <div class="exhibit-copy">

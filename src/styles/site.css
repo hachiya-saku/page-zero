@@ -19,7 +19,7 @@ body{margin:0;font-family:var(--sans);letter-spacing:0}h1,h2,h3{font-family:var(
 .brand strong{font:500 31px/1.05 var(--display)}.brand small{font:12px/1.4 var(--sans)}
 .mast-actions,.mast ul{display:flex;align-items:center}.mast-actions{gap:var(--s6)}.mast ul{list-style:none;margin:0;padding:0}
 .mast nav a{display:inline-flex;align-items:center;min-height:44px;position:relative;font:16px/1.5 var(--sans)}
-.desktop-nav li+li::before{content:'';display:inline-block;height:10px;vertical-align:middle;border-left:1px solid;opacity:.35;margin:0 var(--s4)}
+.desktop-nav li+li::before{content:'';display:inline-block;width:7px;height:12px;vertical-align:middle;margin-inline:calc(var(--s4) - 3px);opacity:.55;background:linear-gradient(115deg,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px))}
 .mast a[aria-current]::after{content:'';position:absolute;left:0;bottom:5px;width:16px;height:1px;background:currentColor}
 .theme-toggle,.mobile-nav summary{border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;padding:0}
 .theme-toggle{border-inline-start:1px solid color-mix(in srgb,currentColor 30%,transparent);width:48px}
@@ -30,6 +30,14 @@ body{margin:0;font-family:var(--sans);letter-spacing:0}h1,h2,h3{font-family:var(
 .cover { background: #211d18; color: white; color-scheme: dark; }
 .cover .mast { position: absolute; inset: 0 0 auto; }
 .cover-surface { isolation: isolate; position: relative; min-height:100vh;min-height:100svh; display: grid; align-items: center; }
+.to-preface{position:absolute;bottom:max(.4rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:.5rem;font:.8rem/1.5 var(--sans);color:#fff}
+.preface {color:var(--ink);background:var(--paper) url('/paper-grain.png');padding:4rem max(var(--margin),1.25rem)}
+.preface-text{max-width:45rem;margin:auto}.preface-text small,.preface-text footer{font:.82rem/1.5 var(--latin);color:var(--muted)}
+.preface-text h2{font:500 2.25rem/1.45 var(--serif);margin:.75rem 0 1.5rem;text-wrap:balance}
+.preface-text p{font:1.1rem/1.95 var(--serif);margin:.85rem 0}
+.preface-text .preface-ending{margin:1.65rem 0;font-weight:600}
+.preface-text footer{border-top:var(--paper-line);padding-top:.8rem;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+@media(max-width:36rem){.preface{padding-block:2.5rem}.preface-text h2{font-size:1.65rem}.preface-text p{font-size:1rem}}
 .cover-media, .cover-media img, .scrim {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cover-media { z-index: -2; }
 .cover-media img { object-fit: cover; display: block; }
