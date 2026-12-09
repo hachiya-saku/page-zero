@@ -13,24 +13,37 @@ const shot=async (target,file,title)=>{
   items.push('<li><a href="'+file+'">'+title+'</a></li>');
 };
 try{
-  for(const [width,height] of [[1440,900],[390,844]]){
+  for(const [width,height] of [[1440,900],[390,844],[844,390],[568,320]]){
     const page=await browser.newPage({baseURL,viewport:{width,height},colorScheme:'light'});
     await page.goto('/');
     await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
     const cover=await page.locator('.cover-surface').boundingBox();
     assert.equal(cover.height,height);
-    assert.equal((await page.locator('.preface').boundingBox()).y,height);
+    assert.equal(await page.locator('#preface, a[href="#preface"]').count(),0);
+    assert.equal(await page.evaluate(()=>document.scrollingElement.scrollHeight),height);
+    assert.equal(await page.locator('.cover-note').innerText(),'记录沿途所见，写下心中所想。\n收藏散落在时间里的片刻，\n以及那些尚未写完的故事。');
+    const copy=await page.locator('.cover-line').boundingBox();
+    const mast=await page.locator('.mast').boundingBox();
+    const foot=await page.locator('.cover-foot').boundingBox();
+    assert.ok(copy.y>=mast.y+mast.height && copy.y+copy.height<=foot.y,JSON.stringify({width,height,copy,mast,foot}));
     assert.equal(await page.locator('h1').innerText(),'时间自顾向前，\n我拾起沿途的片刻。');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-    await shot(page,'home-'+width+'.png',width+' · 首页第一屏');
-    await page.getByRole('link',{name:'读序言'}).click();
-    assert.equal(new URL(page.url()).hash,'#preface');
-    await shot(page.locator('.preface'),'preface-'+width+'.png',width+' · 序言');
+    await shot(page,'home-'+width+'.png',width+' × '+height+' · 首页封面');
+    if(width>height && width<1000){await page.close();continue;}
     await page.goto('/about/');
+    assert.equal(await page.locator('.letter-signature p').innerText(),'翻过这一页，故事还在继续。');
+    assert.equal(await page.locator('.letter-signature small').innerText(),'THE STORY CONTINUES.');
     await shot(page.locator('#the-beginning'),'closing-'+width+'.png',width+' · 关于页结语');
     if(width===1440){
       for(const route of ['blog','photography','footprints','projects','friends','about']){
         await page.goto('/'+route+'/');
+        assert.equal(await page.locator('.mast .lockup img:visible').getAttribute('alt'),'第零页 · 所见，所想，和未完的故事。');
+        assert.ok(!(await page.locator('body').innerText()).includes('一切的开始'));
+        if(route==='friends'){
+          const text=await page.locator('#copy-site').getAttribute('data-text');
+          assert.ok(text.includes('简介：所见，所想，和未完的故事。'));
+          assert.ok(text.includes('头像：'+new URL('/brand/logo-mark.svg',baseURL).href));
+        }
         assert.equal(await page.locator('.mast .lockup img:visible').getAttribute('src'),'/brand/logo-horizontal.svg');
         assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'/favicon.svg');
         assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('content'),'第零页 / PAGE ZERO');

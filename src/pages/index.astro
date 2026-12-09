@@ -1,21 +1,7 @@
 ---
 import CoverLayout from '../layouts/CoverLayout.astro';
 import Cover from '../components/site/Cover.astro';
-import {brand} from '../lib/brand';
 import { readCovers } from '../lib/content/covers.mjs';
 const pool = await readCovers(import.meta.env.PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:4400');
 ---
-<CoverLayout>
-  <Cover pool={pool}/>
-  <section id="preface" class="preface" aria-labelledby="preface-title" tabindex="-1">
-    <div class="preface-text">
-      <small lang="en">00 — A FEW WORDS</small>
-      <h2 id="preface-title">{brand.subtitle}</h2>
-      <p>这里收藏着一些沿途的风景、偶然的思考，以及生活中那些值得记下的片刻。</p>
-      <p>有些被写成文字，有些被留在照片里，还有一些，只是地图上一个不起眼的坐标。</p>
-      <p>不为讲述多么精彩的人生，只希望在未来的某一天回望时，依然能够记得自己曾经如何看待这个世界，又是如何一步步走到这里。</p>
-      <p class="preface-ending">故事尚未写完，而这里是{brand.name}。</p>
-      <footer lang="en"><span>{brand.english} — PROLOGUE</span><span>TO BE CONTINUED.</span></footer>
-    </div>
-  </section>
-</CoverLayout>
+<CoverLayout><Cover pool={pool}/></CoverLayout>

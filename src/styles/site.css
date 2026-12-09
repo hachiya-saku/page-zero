@@ -29,20 +29,13 @@ body{margin:0;font-family:var(--sans);letter-spacing:0}h1,h2,h3{font-family:var(
 .cover{font-family:var(--serif);--margin:4.25%}
 .cover { background: #211d18; color: white; color-scheme: dark; }
 .cover .mast { position: absolute; inset: 0 0 auto; }
-.cover-surface { isolation: isolate; position: relative; min-height:100vh;min-height:100svh; display: grid; align-items: center; }
-.to-preface{position:absolute;bottom:max(.4rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:.5rem;font:.8rem/1.5 var(--sans);color:#fff}
-.preface {color:var(--ink);background:var(--paper) url('/paper-grain.png');padding:4rem max(var(--margin),1.25rem)}
-.preface-text{max-width:45rem;margin:auto}.preface-text small,.preface-text footer{font:.82rem/1.5 var(--latin);color:var(--muted)}
-.preface-text h2{font:500 2.25rem/1.45 var(--serif);margin:.75rem 0 1.5rem;text-wrap:balance}
-.preface-text p{font:1.1rem/1.95 var(--serif);margin:.85rem 0}
-.preface-text .preface-ending{margin:1.65rem 0;font-weight:600}
-.preface-text footer{border-top:var(--paper-line);padding-top:.8rem;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-@media(max-width:36rem){.preface{padding-block:2.5rem}.preface-text h2{font-size:1.65rem}.preface-text p{font-size:1rem}}
+.cover-surface { isolation: isolate; position: relative; min-height:100vh;min-height:100dvh; display: grid; align-items: center; }
+.cover-note {margin:1rem 0 0;color:rgb(255 255 255 / 84%);font:1rem/1.8 var(--serif)}
 .cover-media, .cover-media img, .scrim {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cover-media { z-index: -2; }
 .cover-media img { object-fit: cover; display: block; }
 .scrim {z-index:-1;background:linear-gradient(90deg,#000b 0%,#0008 25%,#0003 52%,transparent 76%),linear-gradient(180deg,#000a 0%,#0004 15%,transparent 37%),radial-gradient(ellipse 90% 21% at 50% 105%,#0009,transparent 100%),linear-gradient(0deg,#0007,transparent 19%)}
-.cover-line {position:relative;bottom:3svh;justify-self:start;margin-inline:max(var(--margin),env(safe-area-inset-left)) var(--margin);border-left:1px solid #fffc;padding:30px 0 26px 44px}
+.cover-line {position:relative;justify-self:start;margin-inline:max(var(--margin),env(safe-area-inset-left)) var(--margin);border-left:1px solid #fffc;padding:24px 0 18px 44px}
 .cover-line::before { content: ''; position: absolute; width: 8px; height: 8px; background: white; left: -4.5px; top: 2.45rem; }
 .chapter-mark, .signature, .section-heading p { margin: 0; font-family: Georgia, var(--serif); }
 .chapter-mark {font-size:14px;word-spacing:.6em}.chapter-mark span{font-size:19px;font-variant-numeric:tabular-nums}
@@ -95,15 +88,22 @@ body{margin:0;font-family:var(--sans);letter-spacing:0}h1,h2,h3{font-family:var(
 @media (max-width: 36rem) {
   .cover h1 {font-size:34px;line-height:1.5;margin:16px 0 20px}
   .chapter-mark { font-size: 1rem; } .signature { font-size: .8rem; }
-  .rule {width:100%}.cover-line{padding-block:20px;bottom:2svh}.cover-line::before{width:6px;height:6px;left:-3.5px;top:29px}
+  .rule {width:100%}.cover-line{padding-block:16px}.cover-line::before{width:6px;height:6px;left:-3.5px;top:25px}
+  .cover-note{font-size:15px}
   .cover-foot { bottom: max(2rem,env(safe-area-inset-bottom)); }
   .frame { width: 24px; height: 24px; } .credit { gap: .5rem; }
   .credit-text { padding-left: .55rem; max-width: 38vw; } .credit-text p,.enter { font-size: 1.05rem; }
   .credit-text small { font-size: .82rem; } .enter { gap: .6rem; }
 }
 @media (max-width: 22rem) { .cover h1 { font-size: 1.6rem; } }
-@media (max-height: 32rem) and (min-width: 36rem) {
-  .cover-surface { min-height:max(21rem,100svh); }
-  .cover-line { padding-block: .8rem; } .cover h1 { font-size: 1.9rem; margin-block: .6rem; }
-  .signature { margin-top: .5rem; } .cover-foot { bottom: 1rem; }
+@media (max-height: 32rem) and (orientation: landscape) {
+  .cover-line { padding-block:.25rem; } .cover h1 { font-size:1.7rem;line-height:1.2;margin-block:.3rem; }
+  .cover-line::before{top:10px}.signature{margin-top:.35rem}.cover-note{font-size:15px;margin-top:.4rem}
+  .cover-foot { bottom:max(.5rem,env(safe-area-inset-bottom)); }
+}
+@media(max-height:360px) and (orientation:landscape){
+  .cover-line{padding-block:0;top:5px}
+  .chapter-mark,.chapter-mark span,.signature{font-size:12px}
+  .cover h1{font-size:24px;margin-block:3px}
+  .cover-note{margin-top:4px;line-height:1.65}
 }
