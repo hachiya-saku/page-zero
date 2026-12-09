@@ -62,7 +62,7 @@ export async function auditLibrary(root,cache,japan=false,closingEdition=false) 
   await ingest(root,{schemaVersion:1,entities:{projects,articles:posts,friends}},cache);
   await writeFile(path.join(root,'public-profile.json'),JSON.stringify({intro:'这里用一张公开授权的风景样片检验后记的图文比例。',origin:'本页是视觉审计预览。',interests:'影像、阅读与写作的栏目排版。',closing:'翻过这一页。',photoId:photos[4].id}));
   if(closingEdition)await writeFile(path.join(root,'public-profile.json'),JSON.stringify({
-    intro:'欢迎翻到这本小杂志的最后一页。这里留给摄影之外的几句话，也留给下一次相遇。',origin:'让散落的文字、照片和旅行记录，在同一本档案里相遇。',interests:'在一张照片前停留，在一段文字旁做笔记。',closing:'翻过这一页，故事还在继续。',photoId:photos[15].id,contacts:[{name:'项目仓库',url:'https://github.com/hachiya-saku/page-zero'}]
+    intro:'欢迎翻到这本小杂志的最后一页。这里留给摄影之外的几句话，也留给下一次相遇。',interests:'在一张照片前停留，在一段文字旁做笔记。',photoId:photos[15].id,contacts:[{name:'项目仓库',url:'https://github.com/hachiya-saku/page-zero'}]
   }));
   return readPublic(root);
 }

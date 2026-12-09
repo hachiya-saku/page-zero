@@ -14,12 +14,18 @@ const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null
 {photo && <img {...photo} loading="eager"/>}
 <div class="letter-intro"><small>06 / EPILOGUE · 作者后记</small><h1>你好，陌生人。</h1><p>{p.intro??'第零页是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
 </div></div>
-{(p.interests || p.origin) && <div class="author-notes">
-  {p.interests && <section><h2>个人兴趣</h2><p>{p.interests}</p></section>}
-  {p.origin && <section><h2>本站由来</h2><p>{p.origin}</p></section>}
-</div>}
+{p.interests && <div class="author-notes"><section><h2>个人兴趣</h2><p>{p.interests}</p></section></div>}
 {p.contacts && p.contacts.length>0 && <section class="letter-contact"><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
 <details class="letter-index"><summary>栏目索引</summary><nav aria-label="栏目索引" class="chapter-index"><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}<small lang="en">{c.en}</small></a></li>)}</ol></nav></details>
-<footer class="colophon"><img src="/brand/page-zero.webp" width="1080" height="360" alt={'第零页 · '+brandSubtitle}/>
-<div><p>{p.closing || brandSubtitle}</p><small lang="en">THE STORY CONTINUES.</small></div></footer></div>
+<footer class="colophon" id="the-beginning">
+  <section class="letter-origin" aria-labelledby="origin-heading">
+    <small lang="en">02 — THE BEGINNING</small>
+    <h2 id="origin-heading">为什么是第零页？</h2>
+    <p>{p.origin || '我想拥有一个不受时间和平台限制的地方，保存那些曾经经历过的事情。'}</p>
+  </section>
+  <div class="letter-signature">
+    <img src="/brand/page-zero-mark.webp" width="160" height="160" alt="第零页"/>
+    <p>{p.closing || brandSubtitle}</p><small lang="en">THE STORY CONTINUES.</small>
+  </div>
+</footer></div>
 </PaperLayout>

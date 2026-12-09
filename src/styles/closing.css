@@ -121,9 +121,14 @@
 .letter-contact h2 {font-size:1.35rem}
 .letter-index {border-block:var(--paper-line);color:var(--muted)}
 .letter-index .chapter-index {display:block;margin:.3rem 0 1rem;border:0;padding:0}
-.colophon {display:flex;align-items:center;justify-content:center;gap:5%;border-top:1px solid var(--ink);margin-top:2.5rem;padding:2rem 3%;background:var(--raised);text-align:center}
-.colophon img {width:min(48%,27rem);height:auto}
-.colophon p {margin:0 0 .6rem;font:1.3rem/1.6 var(--serif)}
+.colophon {max-width:54rem;margin:2rem auto 0;padding:2rem 1.25rem;background:color-mix(in srgb,var(--paper) 74%,var(--hover));border-radius:4px}
+.colophon small {font:.78rem/1.4 var(--sans);color:var(--muted)}
+.letter-origin h2 {margin:.7rem 0 .55rem;font:600 1.35rem/1.45 var(--serif)}
+.letter-origin p {max-width:none;margin:0;color:var(--muted);font:.94rem/1.8 var(--sans)}
+.letter-signature {display:grid;justify-items:center;text-align:center;margin-top:2rem}
+.letter-signature img {width:3.5rem;height:3.5rem;object-fit:contain}
+.letter-signature p {margin:1rem 0 .6rem;font:600 1.12rem/1.6 var(--serif)}
+.letter-signature::after {content:'';width:1px;height:2rem;background:var(--muted);margin-top:.8rem}
 @media(max-width:64rem){.address-book ul{grid-template-columns:repeat(2,minmax(0,1fr))}.letter h1{font-size:2.6rem}}
 @media(max-width:48rem){
   .exhibit.with-cover,.exhibit.reverse.with-cover,.exhibit:not(.with-cover) .exhibit-copy {display:flex;flex-direction:column;align-items:stretch;gap:1rem}
@@ -133,6 +138,6 @@
   .exhibit.with-cover .project-heading {order:0}.exhibit.with-cover .exhibit-plate {order:1}.exhibit.with-cover .project-notes {order:2}
   .letter .epilogue-intro.with-photo {display:flex;flex-direction:column-reverse;align-items:stretch;gap:1rem}
   .letter-intro{padding:0}.letter h1{margin:.5rem 0}.letter .author-notes {gap:1.25rem}
-  .colophon {flex-direction:column;gap:1rem}.colophon img{width:min(95%,20rem)}
+  .colophon {padding:1.5rem 1rem}
 }
 @media(max-width:36rem){.address-book ul{grid-template-columns:minmax(0,1fr)}}
