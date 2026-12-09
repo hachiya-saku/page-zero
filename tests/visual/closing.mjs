@@ -49,6 +49,7 @@ try{
     await page.goto('/projects/');await expect(page.locator('.project-cover')).toHaveJSProperty('naturalWidth',snapshot.view.photos[0].image.variants.medium.width);
     await expect(page.locator('#project-project_plain')).toContainText('未发布');
     await expect(page.locator('.project-links a')).toHaveCount(0);
+    await page.locator('.project-logs summary').first().click();
     await page.getByRole('link',{name:post.title}).click();
     await page.getByRole('link',{name:project.title,exact:true}).click();await expect(page).toHaveURL(/projects\/#project-project_notes$/);
     for(const section of ['projects','friends','about']){
@@ -62,7 +63,7 @@ try{
         await expect(page.locator('.friend-avatar').first()).toHaveText('沿');
         await expect(page.locator('.friend-group a').first()).toHaveAttribute('rel','noopener noreferrer');
         await page.getByRole('button',{name:'复制友链信息'}).click();
-        await expect(page.locator('output')).toHaveText('已复制');assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),'名称：第零页\n简介：一切的开始\n网址：'+site);
+        await expect(page.locator('output')).toHaveText('已复制');assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),'名称：第零页\n简介：所见，所想，和未完的故事。\n网址：'+site+'\n头像：'+new URL('/brand/page-zero-mark.webp',site).href);
         await expect(page.getByRole('link',{name:/GitHub Issues/})).toHaveAttribute('href',issuesUrl);
         await expect(page.getByRole('link',{name:/邮件申请/})).toHaveAttribute('href',/^mailto:editor@example\.org\?/);
         await page.locator('.exchange-template summary').click();

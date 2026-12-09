@@ -1,8 +1,9 @@
 ---
 import ThemeInit from '../components/site/ThemeInit.astro';
 import Header from '../components/site/Header.astro';
+import {brandSubtitle} from '../lib/brand';
 import '../styles/site.css';
 ---
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><title>第零页 · 一切的开始</title><ThemeInit/></head>
-<body class="cover"><Header /><main id="main" tabindex="-1"><slot /></main></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><title>第零页 · {brandSubtitle}</title><ThemeInit/></head>
+<body class="cover"><Header logo subtitle={brandSubtitle}/><main id="main" tabindex="-1"><slot /></main></body></html>

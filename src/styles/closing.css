@@ -69,3 +69,70 @@
   .project-row,.friend-group,.exchange,.epilogue {padding-block:1.25rem}
 }
 @media(max-width:36rem){.friend-group ul,.chapter-index ol {grid-template-columns:minmax(0,1fr)}}
+
+/* Exhibition spreads */
+.exhibition {max-width:80rem;margin:auto}
+.exhibit {padding:2.5rem 0 3rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.exhibit.with-cover {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4%;align-items:center}
+.exhibit.reverse.with-cover {grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.exhibit.reverse.with-cover .exhibit-copy {grid-column:2;grid-row:1}
+.exhibit.reverse.with-cover .exhibit-plate {grid-column:1;grid-row:1}
+.exhibit .folio {display:flex;align-items:baseline;gap:.75rem;margin-bottom:1rem;color:var(--muted)}
+.folio b {order:-1;font:normal 4.7rem/.9 var(--latin);color:var(--ink)}
+.folio span {font:.78rem var(--latin)}
+.exhibit .project-heading h2 {font:500 2.65rem/1.25 var(--serif);margin:.65rem 0}
+.exhibit .project-lead {max-width:35em;font:1.13rem/1.8 var(--serif);margin:.65rem 0}
+.exhibit .project-description {margin:.7rem 0;line-height:1.85;color:var(--muted);white-space:pre-line}
+.exhibit .project-logs {border-top:var(--paper-line);margin-top:1rem}
+.exhibit .project-logs summary,.letter-index summary {cursor:pointer;min-height:44px;align-content:center}
+.exhibit-plate {margin:0;min-width:0;background:var(--hover);border:var(--paper-line);padding:clamp(12px,3%,38px)}
+.exhibit .project-cover {display:block;width:100%;height:auto;max-height:32rem;object-fit:contain;object-position:center}
+.exhibit:not(.with-cover) .exhibit-copy {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;align-items:center}
+.exhibit:not(.with-cover) {border-inline-start:3px solid var(--ink);padding-inline:4%;margin:1.5rem 0;background:var(--raised)}
+
+/* Grouped address book */
+.address-book {display:block;border-top:0;padding:1.4rem 0 1rem}
+.address-book header {display:flex;align-items:baseline;gap:.8rem;margin-bottom:.9rem}
+.address-book header h2 {font-size:1.55rem}.address-book header small {margin-left:auto}
+.group-number {font:italic 1.5rem var(--latin);color:var(--muted)}
+.address-book ul {grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.address-book li {border:var(--paper-line);background:var(--raised)}
+.address-book a {height:100%;align-items:flex-start;gap:.85rem;padding:1.2rem}
+.address-book a:hover {background:var(--hover)}
+.address-book .friend-avatar {width:2.8rem;height:2.8rem}
+.friend-entry strong {display:block}.site-url {display:block;margin-top:.65rem;color:var(--muted);font:.78rem/1.5 var(--sans);overflow-wrap:anywhere}
+.address-book + .exchange {margin-top:2rem}
+.exchange-columns>section:first-child {background:var(--raised);border:var(--paper-line);padding:1.4rem}
+.exchange-brand {display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.exchange-brand img {background:#f7f4ed;padding:6px}
+.exchange-brand h3 {margin:0}
+
+/* Author's afterword */
+.epilogue.letter {max-width:78rem;padding:1rem 0}
+.letter .epilogue-intro {border-bottom:1px solid var(--ink);padding-bottom:2rem}
+.letter .epilogue-intro.with-photo {grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4%}
+.letter .epilogue-intro img {aspect-ratio:7/5;max-height:36rem;object-fit:cover}
+.letter-intro {padding:1.5rem 0}
+.letter-intro small,.colophon small {color:var(--muted);font:.85rem var(--latin)}
+.letter h1 {font:500 3.5rem/1.35 var(--serif);margin:1.1rem 0}
+.letter .author-notes {max-width:54rem;margin:2rem auto;border:0;padding:0;gap:3rem}
+.letter .author-notes section {border-inline-start:var(--paper-line);padding-left:1.25rem}
+.letter-contact,.letter-index {max-width:54rem;margin:1.25rem auto}
+.letter-contact h2 {font-size:1.35rem}
+.letter-index {border-block:var(--paper-line);color:var(--muted)}
+.letter-index .chapter-index {display:block;margin:.3rem 0 1rem;border:0;padding:0}
+.colophon {display:flex;align-items:center;justify-content:center;gap:5%;border-top:1px solid var(--ink);margin-top:2.5rem;padding:2rem 3%;background:var(--raised);text-align:center}
+.colophon img {width:min(48%,27rem);height:auto}
+.colophon p {margin:0 0 .6rem;font:1.3rem/1.6 var(--serif)}
+@media(max-width:64rem){.address-book ul{grid-template-columns:repeat(2,minmax(0,1fr))}.letter h1{font-size:2.6rem}}
+@media(max-width:48rem){
+  .exhibit.with-cover,.exhibit.reverse.with-cover,.exhibit:not(.with-cover) .exhibit-copy {display:flex;flex-direction:column;align-items:stretch;gap:1rem}
+  .exhibit {padding:1.35rem 0 2rem}.exhibit .folio {margin-bottom:.55rem}.folio b{font-size:3.35rem}
+  .exhibit .project-heading h2{font-size:2rem}
+  .exhibit.with-cover .exhibit-copy {display:contents}
+  .exhibit.with-cover .project-heading {order:0}.exhibit.with-cover .exhibit-plate {order:1}.exhibit.with-cover .project-notes {order:2}
+  .letter .epilogue-intro.with-photo {display:flex;flex-direction:column-reverse;align-items:stretch;gap:1rem}
+  .letter-intro{padding:0}.letter h1{margin:.5rem 0}.letter .author-notes {gap:1.25rem}
+  .colophon {flex-direction:column;gap:1rem}.colophon img{width:min(95%,20rem)}
+}
+@media(max-width:36rem){.address-book ul{grid-template-columns:minmax(0,1fr)}}

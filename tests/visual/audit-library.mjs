@@ -6,7 +6,7 @@ import {readPublic} from '../../src/lib/content/public-reader.mjs';
 
 const titles=['洞窟天光','山脊之间','溪上的石桥','雨后虹光','高地小径','谷地公路','跨谷高架桥','山坡的纹理','山谷尽头','丘陵的曲线','林线以上','峡湾暮色','山间列车','雪后湖岸','风蚀地貌','山坡礼拜堂','沿林间小路','岩洞深处','湖面日出','晨光中的田野'];
 const articles=['沿着等高线阅读一张照片','雨后，光线留下了什么','同一座桥的两种距离','山脊上的留白','窗外的慢速快门','把一段路写成手记','一张照片的边缘','暮色与水面之间','相机旁边的笔记本'];
-export async function auditLibrary(root,cache,japan=false) {
+export async function auditLibrary(root,cache,japan=false,closingEdition=false) {
   const sources=JSON.parse(await readFile('tests/fixtures/visual-audit/photos.json','utf8'));
   const local=['camera','astronaut','coffee','rocket'];
   const places=['北岸','谷口','山脊','林间'].map((name,i)=>({id:'sample_place_'+i,name:'样点 · '+name,
@@ -40,7 +40,29 @@ export async function auditLibrary(root,cache,japan=false) {
     publishedAt:'2026-0'+(i%6+1)+'-12T09:00:00Z',createdAt:stamp,updatedAt:stamp,coverPhotoId:i%3===0?photos[i].id:null,photoIds:[photos[i].id],relatedPlaceIds:[],relatedVisitIds:[],relatedProjectIds:[projects[i%3].id],
     body:['## 观看的位置','','在这张样片里，视线先沿着明暗交界移动，然后停在边缘。试着把屏幕移远一点，同一幅画面的重心也会改变。','','> 一页之内，图像和文字需要各自的呼吸。','','<Photo id="'+photos[i].id+'" />','','## 写在图像之后','','图注与段落使用不同的阅读节奏。摄影参数保留来源记录。','','~~~js','const frame = { width: 4, height: 3 };','~~~','','## 回看','','观察止于画面，余下的一部分交给下一页。'].join('\n')}));
   const friends=['潮汐书房','半山画册','夜航笔记','林间索引','纸上风景','沿河通讯'].map((name,i)=>({id:'sample_friend_'+i,status:'published',name,group:i<3?'阅读':'影像',order:i,enabled:true,description:'虚构推荐站点 · 编辑式索引样本',avatar:null,url:'https://example.org/'+i}));
+  if(closingEdition){
+    const covers=await ingest(root,{schemaVersion:1,files:[
+      {file:path.resolve('docs/evidence/atlas-ui/1440-light.jpg'),edit:{status:'published',title:'寻迹地图界面',alt:'寻迹地图的实际页面截图'}},
+      {file:path.resolve('docs/evidence/phase075f/1440-light-index-after.jpg'),edit:{status:'published',title:'博客目录界面',alt:'博客图文目录的实际页面截图'}}
+    ]},cache);
+    Object.assign(projects[2],{title:'寻迹地图册',summary:'把旅途中的抵达、停留和照片放回地图。',description:'从一个地点出发，沿着时间轴翻看几次到访之间的变化。此处用已实现的地图界面演示作品档案。',coverPhotoId:covers.photos[0].id,techStack:['MapLibre GL JS','TypeScript'],stage:'预览',repositoryUrl:'https://github.com/hachiya-saku/page-zero'});
+    Object.assign(projects[1],{title:'纸上目录',summary:'为文字和摄影编一本持续更新的目录。',description:'把长篇手记、拍摄笔记和短文按主题归档。',coverPhotoId:covers.photos[1].id,techStack:['Astro','Markdown']});
+    friends[0].group='来信';
+    friends[0].description='在信纸上记下一天。';
+    if(process.env.PAGE_ZERO_SITE_URL){
+      const assets=(await readPublic(root)).view.photos;
+      for(const [i,friend] of friends.entries()){
+        if(i%2===0)friend.avatar=new URL('/objects/'+assets[i].image.variants.medium.path,process.env.PAGE_ZERO_SITE_URL).href;
+      }
+    }
+    for (const [i,name] of ['山麓通信','远岸印刷室','早窗','手帖存档','风向笔记','街角暗房','湖畔阅览室','夜车小报','慢门手记'].entries()){
+      friends.push({...friends[1],id:'edition_friend_'+i,name,order:i+10,group:'阅读',url:'https://example.org/journal/'+(i+1),description:i%2?'文字与摄影的个人手记。':'收集散步途中的光线、街区的旧招牌和读到一半的书，把这些细节整理成每月寄出的通信。'});
+    }
+  }
   await ingest(root,{schemaVersion:1,entities:{projects,articles:posts,friends}},cache);
   await writeFile(path.join(root,'public-profile.json'),JSON.stringify({intro:'这里用一张公开授权的风景样片检验后记的图文比例。',origin:'本页是视觉审计预览。',interests:'影像、阅读与写作的栏目排版。',closing:'翻过这一页。',photoId:photos[4].id}));
+  if(closingEdition)await writeFile(path.join(root,'public-profile.json'),JSON.stringify({
+    intro:'欢迎翻到这本小杂志的最后一页。这里留给摄影之外的几句话，也留给下一次相遇。',origin:'让散落的文字、照片和旅行记录，在同一本档案里相遇。',interests:'在一张照片前停留，在一段文字旁做笔记。',closing:'翻过这一页，故事还在继续。',photoId:photos[15].id,contacts:[{name:'项目仓库',url:'https://github.com/hachiya-saku/page-zero'}]
+  }));
   return readPublic(root);
 }

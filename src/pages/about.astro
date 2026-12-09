@@ -5,19 +5,21 @@ import {chapterView,publicProfile} from '../lib/content/chapters';
 import {photoAsset} from '../lib/content/projection.mjs';
 import {imageBase} from '../lib/blog/journal.mjs';
 import '../styles/closing.css';
+import {brandSubtitle} from '../lib/brand';
 const p=await publicProfile();
 const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null;
 ---
-<PaperLayout chapter={chapters[6]} description="关于第零页，作者后记与栏目索引。">
-<div class="epilogue"><div class:list={['epilogue-intro',{'with-photo':photo}]}>
-{photo && <img {...photo} loading="lazy"/>}
-<div><h2>{p.intro?'作者后记':'关于本站'}</h2><p>{p.intro??'第零页是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
+<PaperLayout chapter={chapters[6]} subtitle={brandSubtitle} showSectionHeading={false} description="关于第零页，作者后记与栏目索引。">
+<div class="epilogue letter"><div class:list={['epilogue-intro',{'with-photo':photo}]}>
+{photo && <img {...photo} loading="eager"/>}
+<div class="letter-intro"><small>06 / EPILOGUE · 作者后记</small><h1>你好，陌生人。</h1><p>{p.intro??'第零页是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
 </div></div>
 {(p.interests || p.origin) && <div class="author-notes">
   {p.interests && <section><h2>个人兴趣</h2><p>{p.interests}</p></section>}
   {p.origin && <section><h2>本站由来</h2><p>{p.origin}</p></section>}
 </div>}
-<nav aria-label="栏目索引" class="chapter-index"><h2>栏目索引</h2><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}<small lang="en">{c.en}</small></a></li>)}</ol></nav>
-{p.contacts && p.contacts.length>0 && <section><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
-{p.closing && <p class="afterword">{p.closing}</p>}</div>
+{p.contacts && p.contacts.length>0 && <section class="letter-contact"><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
+<details class="letter-index"><summary>栏目索引</summary><nav aria-label="栏目索引" class="chapter-index"><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}<small lang="en">{c.en}</small></a></li>)}</ol></nav></details>
+<footer class="colophon"><img src="/brand/page-zero.webp" width="1080" height="360" alt={'第零页 · '+brandSubtitle}/>
+<div><p>{p.closing || brandSubtitle}</p><small lang="en">THE STORY CONTINUES.</small></div></footer></div>
 </PaperLayout>

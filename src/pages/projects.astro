@@ -4,23 +4,29 @@ import {chapters} from '../lib/chapters';
 import {chapterView,projectRows} from '../lib/content/chapters';
 import {imageBase} from '../lib/blog/journal.mjs';
 import '../styles/closing.css';
+import {brandSubtitle} from '../lib/brand';
 const rows=projectRows(await chapterView(),imageBase());
 ---
-<PaperLayout chapter={chapters[4]} description="第零页的作品、制作记录和相关开发日志。">
-{rows.length ? rows.map((p, index) => <article class:list={['project-row', {'with-cover':p.cover}]} id={'project-'+p.id}>
+<PaperLayout chapter={chapters[4]} subtitle={brandSubtitle} description="第零页的作品、制作记录和相关开发日志。">
+<div class="exhibition">
+{rows.length ? rows.map((p, index) => <article class:list={['exhibit', {'with-cover':p.cover, reverse:index%2===1}]} id={'project-'+p.id}>
+  <div class="exhibit-copy">
   <header class="project-heading">
-    <div class="closing-meta"><span class="project-folio" lang="en">PROJECT / {String(index+1).padStart(2,'0')}</span>
+    <div class="folio"><span lang="en">PROJECT</span><b>{String(index+1).padStart(2,'0')}</b></div>
+    <div class="closing-meta">
       {p.startedOn && <time datetime={p.startedOn}>{p.startedOn}</time>}{p.stage && <span>{p.stage}</span>}
     </div>
     <h2>{p.title}</h2>
     {p.summary && <p class="project-lead">{p.summary}</p>}
   </header>
-  {p.cover && <img class="project-cover" loading="lazy" {...p.cover}/>}
   <div class="project-notes">
     {p.description && <p class="project-description">{p.description}</p>}
     {p.techStack.length>0 && <p class="project-stack"><span>技术栈</span>{p.techStack.join(' · ')}</p>}
     {(p.repositoryUrl||p.demoUrl) && <div class="project-links">{p.repositoryUrl && <a href={p.repositoryUrl} target="_blank" rel="noopener noreferrer">代码仓库 ↗</a>}{p.demoUrl && <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">在线体验 ↗</a>}</div>}
-    {p.logs.length>0 && <section class="project-logs"><h3>相关日志</h3><ul>{p.logs.map(a=><li><a href={'/blog/'+a.slug+'/'}><time datetime={a.publishedAt}>{a.publishedAt.slice(0,10)}</time><span>{a.title}</span></a></li>)}</ul></section>}
+    {p.logs.length>0 && <details class="project-logs"><summary>开发日志 · {p.logs.length}</summary><ul>{p.logs.map(a=><li><a href={'/blog/'+a.slug+'/'}><time datetime={a.publishedAt}>{a.publishedAt.slice(0,10)}</time><span>{a.title}</span></a></li>)}</ul></details>}
   </div>
+  </div>
+  {p.cover && <figure class="exhibit-plate"><img class="project-cover" loading={index===0?'eager':'lazy'} {...p.cover}/></figure>}
 </article>) : <p class="pending">暂无公开作品。</p>}
+</div>
 </PaperLayout>
