@@ -12,9 +12,12 @@ const photo=p.photoId?photoAsset(await chapterView(),p.photoId,imageBase()):null
 <div class="epilogue"><div class:list={['epilogue-intro',{'with-photo':photo}]}>
 {photo && <img {...photo} loading="lazy"/>}
 <div><h2>{p.intro?'作者后记':'关于本站'}</h2><p>{p.intro??'第零页是一本由文章、影像、足迹和作品组成的个人数字档案。'}</p>
-{p.interests && <section><h3>兴趣</h3><p>{p.interests}</p></section>}
-{p.origin && <section><h3>本站由来</h3><p>{p.origin}</p></section>}</div></div>
-<nav aria-label="栏目索引" class="chapter-index"><h2>栏目索引</h2><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}</a></li>)}</ol></nav>
+</div></div>
+{(p.interests || p.origin) && <div class="author-notes">
+  {p.interests && <section><h2>个人兴趣</h2><p>{p.interests}</p></section>}
+  {p.origin && <section><h2>本站由来</h2><p>{p.origin}</p></section>}
+</div>}
+<nav aria-label="栏目索引" class="chapter-index"><h2>栏目索引</h2><ol>{chapters.map(c=><li><a href={c.path} aria-current={c.number==='06'?'page':undefined}><span>{c.number}</span>{c.title}<small lang="en">{c.en}</small></a></li>)}</ol></nav>
 {p.contacts && p.contacts.length>0 && <section><h2>公开联系</h2><div class="project-links">{p.contacts.map(c=><a href={c.url}>{c.name}</a>)}</div></section>}
 {p.closing && <p class="afterword">{p.closing}</p>}</div>
 </PaperLayout>

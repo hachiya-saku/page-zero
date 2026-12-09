@@ -21,7 +21,7 @@ test('cover layout, navigation, paper theme and keyboard', async ({ page, hasTou
   await page.screenshot({path:'docs/evidence/phase02/' + info.project.name + '-paper-light.jpg',quality:86});
   await page.getByRole('button',{name:'深色主题'}).click();
   for (const name of ['摄影','足迹','作品','友链','关于']) {
-    if (hasTouch) await page.locator('summary').click();
+    if (hasTouch) await page.locator('.mast summary').click();
     await page.locator('header').getByRole('link',{name,exact:true}).click();
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme','dark');

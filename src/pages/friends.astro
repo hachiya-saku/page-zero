@@ -12,8 +12,14 @@ const siteText=fields.filter(([,value])=>value).map(([label,value])=>label+'：'
 const {issuesUrl,emailUrl}=await exchangeChannels();
 ---
 <PaperLayout chapter={chapters[5]} description="第零页的友链目录与本站信息。">
-{groups.length?groups.map(([name,rows])=><section class="friend-group"><h2>{name}</h2><ul>
-{rows.map(f=><li><a href={f.url} target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="friend-avatar">{Array.from(f.name.trim())[0]??'·'}{f.avatar && <img src={f.avatar} loading="lazy" alt="" referrerpolicy="no-referrer"/>}</span><span><strong>{f.name}</strong>{f.description && <small>{f.description}</small>}</span></a></li>)}</ul></section>):<p class="pending">暂无公开友链。</p>}
+{groups.length ? groups.map(([name,rows]) => <section class="friend-group">
+  <header><h2>{name}</h2><small>{rows.length} 个站点</small></header>
+  <ul>{rows.map(f => <li><a href={f.url} target="_blank" rel="noopener noreferrer">
+    <span aria-hidden="true" class="friend-avatar">{Array.from(f.name.trim())[0]??'·'}{f.avatar && <img src={f.avatar} loading="lazy" alt="" referrerpolicy="no-referrer"/>}</span>
+    <span class="friend-entry"><strong>{f.name}</strong>{f.description && <small>{f.description}</small>}</span>
+    <span class="site-arrow" aria-hidden="true">↗</span>
+  </a></li>)}</ul>
+</section>) : <p class="pending">暂无公开友链。</p>}
 <section class="exchange" aria-labelledby="exchange-heading">
   <header><span lang="en">EXCHANGE LINKS</span><h2 id="exchange-heading">交换友链</h2></header>
   <div class="exchange-columns">
