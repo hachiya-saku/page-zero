@@ -7,7 +7,7 @@ const {subtitle = '一切的开始', logo = false} = Astro.props;
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast">
   <a class:list={['brand', {'brand-image':logo}]} href="/" aria-label={'第零页，'+subtitle+' 首页'}>{logo
-    ? <img src="/brand/page-zero-header.webp" width="560" height="203" alt="第零页"/>
+    ? <img src="/brand/page-zero-header.webp" width="725" height="220" alt="第零页"/>
     : <><strong>第零页</strong><small>{subtitle}</small></>}</a>
   <div class="mast-actions"><div class="desktop-nav"><NavLinks /></div>
   <details class="mobile-nav"><summary aria-label="目录" title="目录"><Menu size={20} aria-hidden="true"/></summary><NavLinks /></details>
@@ -15,7 +15,7 @@ const {subtitle = '一切的开始', logo = false} = Astro.props;
 </header>
 <style>
   .brand.brand-image {border:0;padding:0}
-  .brand-image img {display:block;width:10rem;height:auto}
+  .brand-image img {display:block;width:11.25rem;height:auto}
   @media(max-width:54rem){.brand-image img{width:8rem}}
 </style>
 <script>
